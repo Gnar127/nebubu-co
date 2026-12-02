@@ -1,5 +1,11 @@
 (() => {
   'use strict';
+  const base = document.documentElement.dataset.assetBase || '';
+  const toFileIndex = u => (window.location.protocol === 'file:' && u && !/^https?:\/\//.test(u) && u.endsWith('/')) ? `${u}index.html` : u;
+  const withBase = url => toFileIndex((!url || /^https?:\/\//.test(url) || url.startsWith('/')) ? url : base + url);
+  if (window.location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(a => a.setAttribute('href', toFileIndex(a.getAttribute('href'))));
+  }
   const projects = window.PORTFOLIO_PROJECTS;
   const grid = document.getElementById('project-grid');
   const featured = document.getElementById('featured-project');
@@ -13,14 +19,15 @@
     button.querySelector('span').textContent = String(total).padStart(2, '0');
   });
   function actions(p) {
-    const entry = p.url ? `<a class="${p.featured ? 'button primary' : 'text-link'}" href="${safe(p.url)}"${external(p.url)}>${safe(p.action)} <span aria-hidden="true">↗</span></a>` : '<span class="pending">子站筹备中</span>';
+    const entryUrl = withBase(p.url);
+    const entry = entryUrl ? `<a class="${p.featured ? 'button primary' : 'text-link'}" href="${safe(entryUrl)}"${external(entryUrl)}>${safe(p.action)} <span aria-hidden="true">↗</span></a>` : '<span class="pending">子站筹备中</span>';
     const repo = p.repo ? `<a class="text-link" href="${safe(p.repo)}" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>` : '';
     const pendingVideo = !p.video && !p.film ? '<span class="pending-video">宣传片筹备中</span>' : '';
     return `<div class="project-actions">${entry}${repo}${pendingVideo}</div>`;
   }
   function media(p) {
     const play = p.video || p.film ? `<button type="button" class="play-button" data-play="${safe(p.id)}" aria-label="观看${safe(p.title)}宣传片"${p.film ? ' aria-expanded="false" aria-controls="film-lifesimu"' : ''}><span class="play-icon" aria-hidden="true">▶</span>看宣传片${p.film ? ' · 48 秒' : ''}</button>` : '';
-    return `<div class="project-media" id="media-${safe(p.id)}"><img class="project-cover" src="${safe(p.cover)}" alt="${safe(p.alt)}" width="1280" height="720" loading="lazy">${play}${p.concept ? '<span class="media-note">概念封面</span>' : ''}</div>`;
+    return `<div class="project-media" id="media-${safe(p.id)}"><img class="project-cover" src="${safe(withBase(p.cover))}" alt="${safe(p.alt)}" width="1280" height="720" loading="lazy">${play}${p.concept ? '<span class="media-note">概念封面</span>' : ''}</div>`;
   }
   function render(filter = 'all') {
     pauseMedia();
@@ -59,21 +66,23 @@
     if (p.video) {
       const container = document.getElementById(`media-${p.id}`);
       const video = document.createElement('video');
-      video.controls = true; video.playsInline = true; video.preload = 'metadata'; video.poster = p.cover; video.src = p.video;
+      const videoSrc = withBase(p.video);
+      video.controls = true; video.playsInline = true; video.preload = 'metadata'; video.poster = withBase(p.cover); video.src = videoSrc;
       video.setAttribute('aria-label', `${p.title}宣传片`);
       container.replaceChildren(video);
       video.addEventListener('error', () => {
         const error = document.createElement('p'); error.className = 'media-error'; error.textContent = '视频暂时无法播放。';
-        const link = document.createElement('a'); link.href = p.video; link.textContent = '直接打开视频';
+        const link = document.createElement('a'); link.href = videoSrc; link.textContent = '直接打开视频';
         error.append(link); container.append(error);
       }, {once:true});
       video.focus();
       try { await video.play(); } catch { /* 保留原生控件，允许再次点击。 */ }
     } else if (p.film) {
+      const filmUrl = withBase(p.film);
       button.setAttribute('aria-expanded', 'true');
       const panel = document.createElement('section'); panel.className = 'inline-film'; panel.id = 'film-lifesimu';
       panel.setAttribute('aria-label', '小鸭漫游记宣传片');
-      panel.innerHTML = `<div class="film-heading"><span>河畔来信 · ${safe(p.filmNote)}</span><button class="film-close" type="button">收起 ×</button></div><iframe src="${safe(p.film)}" title="小鸭漫游记：河畔来信，48 秒素材演绎短片" allow="fullscreen" allowfullscreen></iframe><a class="film-fallback" href="${safe(p.film)}" target="_blank" rel="noreferrer">在独立页面观看 ↗</a>`;
+      panel.innerHTML = `<div class="film-heading"><span>河畔来信 · ${safe(p.filmNote)}</span><button class="film-close" type="button">收起 ×</button></div><iframe src="${safe(filmUrl)}" title="小鸭漫游记：河畔来信，48 秒素材演绎短片" allow="fullscreen" allowfullscreen></iframe><a class="film-fallback" href="${safe(filmUrl)}" target="_blank" rel="noreferrer">在独立页面观看 ↗</a>`;
       button.closest('article').after(panel);
       panel.querySelector('.film-close').addEventListener('click', () => { panel.remove(); button.setAttribute('aria-expanded', 'false'); button.focus(); });
       panel.querySelector('.film-close').focus({preventScroll:true});

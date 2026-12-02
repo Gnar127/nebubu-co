@@ -262,7 +262,7 @@
       "artWebp": "assets/art/species_v2/nbb-05-pixel.webp",
       "liveHref": null,
       "prompt": "a 0.8x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D velvety plush fur in vibrant arcade berry-magenta, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in bright neon mint-lime: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) cute stubby ears; chunky magenta plush cat tail, ALWAYS terminating in glowing neon mint-green four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a playful retro handheld-console boxy vest jacket with colorful arcade D-pad buttons, blocky pixel sunglasses pushed up on the nose, and chunky arcade sneakers. cheeky jumping victory pose holding a glowing floating pixel cube, playful wink. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-06-hover",
@@ -340,7 +340,7 @@
       "artWebp": "assets/art/species_v2/nbb-07-clockwork.webp",
       "liveHref": null,
       "prompt": "a 1.0x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D short plush fur in warm antique bronze-chestnut, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in soft warm butter-gold: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) round-tipped cat ears; chestnut plush cat tail with brass clockwork ring, ALWAYS terminating in glowing warm amber-brass four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a vintage steampunk brown leather aviator vest with brass gears, pockets full of mini tools, brass-rimmed steampunk goggles resting on the forehead, and holding a gleaming oversized brass wrench. reliable tinkerer stance checking a tiny pocket gear, warm focused amber eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-08-signal",
@@ -1510,7 +1510,7 @@
       "artWebp": "assets/art/species_v2/nbb-37-angel.webp",
       "liveHref": null,
       "prompt": "a 1.15x scale chibi White British Longhair galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be dense, silky, extra-plush long snow-white British Longhair fur (NEVER ceramic, metal, or transparent skin), featuring extra-plump chubby round British-Longhair cheeks and a luxurious fluffy white chest ruff/mane around the neck. 2) Keep the visible classic Nebubu marking layout in radiant pale champagne-gold: a scalloped patch on the forehead, two small oval eyebrow dots, and soft cheek markings. 3) Enormous luminous blue-gold oval eyes with bright luminescent star-shaped highlights, cute feline 'w' mouth, and soft circular cheek blush marks beneath outer eye corners. 4) Compact thick rounded British-Longhair cat ears; an enormous ultra-fluffy plumed white long-fur cat tail curving gracefully behind, ALWAYS terminating in a glowing heavenly champagne-gold four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a flowing creamy-white and gold-trimmed angel gown with soft glowing white feathered star wings unfolding from her back and a small glowing four-pointed star halo floating overhead, gently cradling a tiny glowing star-wish orb. Serene floating blessing pose. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-38-imp",
@@ -1588,7 +1588,7 @@
       "artWebp": "assets/art/species_v2/nbb-39-mirror.webp",
       "liveHref": null,
       "prompt": "a 1.15x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D sleek silky plush fur in cool platinum-silver grey, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in iridescent indigo-violet: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) poised upright ears; sleek platinum-silver plush tail, ALWAYS terminating in glowing prismatic rainbow-crystal four-pointed star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in an asymmetrical royal court cape in shimmering silver and indigo velvet, wearing a delicate half-face ornate crystal masquerade mask pushed up slightly on one side, holding a floating levitating mirror prism. cool poised analytical stance with sharp luminous prism eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-40-alchemist",
@@ -1627,7 +1627,7 @@
       "artWebp": "assets/art/species_v2/nbb-40-alchemist.webp",
       "liveHref": null,
       "prompt": "a 0.95x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D fluffy slightly tousled plush fur in luminous potion-jade green, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in warm burnished copper-orange: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) fluffy messy-tuft ears; jade-green plush tail, ALWAYS terminating in glowing bubbly neon-lime potion four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a rugged brown leather alchemist apron strapped with colorful glowing mini potion vials, protective brass-rimmed round goggles pushed up on forehead, joyfully holding up a bubbling glass flask swirling with glowing starlight mist. excited eureka discovery pose with wide sparkling copper-gold eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-41-graffiti",
@@ -1705,7 +1705,7 @@
       "artWebp": "assets/art/species_v2/nbb-42-vinyl.webp",
       "liveHref": null,
       "prompt": "a 1.15x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D sleek velvety plush fur in electric neon magenta-pink, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in deep midnight purple-black: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) upright cat ears wearing oversized glowing LED DJ headphones; neon-pink plush tail, ALWAYS terminating in glowing neon electric-pink four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a glossy iridescent cyber-streetwear puffer vest over black tee, cool tinted visor glasses, standing behind a mini glowing vinyl turntable scratching a star-patterned record. energetic rhythmic DJ groove pose with excited open grin. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-43-raincoat",
@@ -1744,7 +1744,7 @@
       "artWebp": "assets/art/species_v2/nbb-43-raincoat.webp",
       "liveHref": null,
       "prompt": "a 0.8x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D short plush fur in sunny bright lemon-yellow, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in clear cobalt sky-blue: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) cute ears inside a clear translucent PVC cat-eared raincoat hood; bright yellow plush tail, ALWAYS terminating in glowing raindrop sky-blue four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a glossy translucent bright lemon-yellow PVC raincoat with cute glossy blue rain boots, standing happily splashing in a tiny shimmering starlight puddle while holding a clear dome umbrella. pure innocent puddle-splashing pose with joyful crescent smiling eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-44-knit",
@@ -1783,7 +1783,7 @@
       "artWebp": "assets/art/species_v2/nbb-44-knit.webp",
       "liveHref": null,
       "prompt": "a 1.0x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D chunky handmade knitted-yarn textured plush fur in cozy warm oat-cream, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in warm terracotta-caramel red: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) soft knitted-texture upright ears; cozy oat-cream plush tail, ALWAYS terminating in glowing warm amber-wool four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a thick chunky colorful patchwork handmade knit cardigan sweater with wooden toggle buttons and a tiny knitted crossbody yarn-ball pouch. warm gentle hug-ready pose with soft tender brown eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-45-denim",
@@ -1822,7 +1822,7 @@
       "artWebp": "assets/art/species_v2/nbb-45-denim.webp",
       "liveHref": null,
       "prompt": "a 1.1x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D short soft plush fur in washed sky-denim blue, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in vintage caramel-leather brown: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) ears peeking under a vintage washed denim bucket hat; denim-blue plush tail, ALWAYS terminating in glowing warm golden-flash four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a stylish vintage washed denim trucker jacket with enamel star pins, tan corduroy collar, and a retro silver-and-brown rangefinder camera hanging around the neck while framing a shot with her paws. observant street-photographer pose framing a view, bright curious eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-46-boxer",
@@ -1861,7 +1861,7 @@
       "artWebp": "assets/art/species_v2/nbb-46-boxer.webp",
       "liveHref": null,
       "prompt": "a 1.15x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D dense athletic plush fur in bold champion crimson-red, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in crisp pure-white: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) alert upright cat ears with a crisp white athletic headband; red plush tail, ALWAYS terminating in glowing fiery champion-gold four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in glossy satin red-and-white boxing trunks with gold star waistband and oversized puffy red plush boxing gloves raised in a cute playful sparring guard. spirited energetic boxing-jab stance with fierce-cute determined grin. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-47-ballet",
@@ -1900,7 +1900,7 @@
       "artWebp": "assets/art/species_v2/nbb-47-ballet.webp",
       "liveHref": null,
       "prompt": "a 1.15x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D silky fine plush fur in delicate sakura blossom-pink, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in warm rose-gold brown: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) graceful ears wrapped loosely with trailing pink satin ribbons; slender pink plush tail, ALWAYS terminating in glowing rose-pearl four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a delicate layered pastel-pink and ivory tulle ballet tutu dress with satin ribbon bodice and pink pointe shoes tied neatly up the ankles. graceful tiptoe pirouette arabesque pose with poised serene eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-48-candy",
@@ -1939,7 +1939,7 @@
       "artWebp": "assets/art/species_v2/nbb-48-candy.webp",
       "liveHref": null,
       "prompt": "a 0.9x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D glossy-sheen soft plush fur in pastel cotton-candy orchid pink-purple, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in bright mint-ice blue: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) cute twin-bun hair puffs beside cat ears; candy-pink plush tail, ALWAYS terminating in glowing iridescent rainbow-candy four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in an adorable iridescent candy-pastel suspender bubble skirt with glossy jelly star hairclips, cheerfully blowing a huge shimmering rainbow starlight bubble. bouncy playful candy-pop pose with sparkling mischievous eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-49-pajama",
@@ -1978,7 +1978,7 @@
       "artWebp": "assets/art/species_v2/nbb-49-pajama.webp",
       "liveHref": null,
       "prompt": "a 1.0x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D cloud-soft long plush fur in pastel lavender-violet, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in deep twilight indigo-purple: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) relaxed cat ears with a glowing pale-gold crescent moon hairclip; soft lavender plush tail, ALWAYS terminating in glowing aurora pink-violet four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in loose cozy star-printed lavender flannel two-piece pajamas with pearl buttons, sitting comfortably hugging a glowing translucent starlight cloud pillow. dreamy half-lidded sleepy cozy pose. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-50-dino",
@@ -2056,7 +2056,7 @@
       "artWebp": "assets/art/species_v2/nbb-51-box.webp",
       "liveHref": null,
       "prompt": "a petite 0.8x scale chibi Fawn and White Devon Rex galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be short, rippled, wavy-curly velvety Devon Rex plush fur (clearly showing soft gentle Rex fur waves!) in bicolor warm soft fawn (light cinnamon-fawn beige) and pure white face cheeks/muzzle/chest/paws (NEVER ceramic, metal, or transparent skin). 2) Keep the visible classic Nebubu marking layout in warm cinnamon-fawn brown: a scalloped patch on the forehead, two small oval eyebrow dots, and rosy cheek blush spots. 3) Huge expressive amber-green oval eyes with bright luminescent star-shaped highlights, cute feline 'w' mouth, and soft circular blush marks. 4) Signature Devon Rex huge wide low-set pixie/elf ears (unmistakably large!) and a slender wavy-furred fawn cat tail curling out from a small cutout behind the box, ALWAYS terminating in a glowing warm golden four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Nestled playfully inside a cozy brown kraft cardboard delivery box decorated with pastel star washi-tape, resting both white wavy-furred paws on the front box rim while wearing a cozy striped knit scarf. Shy ultra-cozy peek-out pose from inside the box. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-52-blanket",
@@ -2095,7 +2095,7 @@
       "artWebp": "assets/art/species_v2/nbb-52-blanket.webp",
       "liveHref": null,
       "prompt": "a 0.95x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D ultra-plush fleece fur in warm milk-tea light brown, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in soft cheesy cream-white: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) snug warm ears peeking out of a thick blanket wrap; milk-tea plush tail, ALWAYS terminating in glowing warm cinnamon-amber four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in wrapped tightly from shoulders to toes like a giant cozy cat burrito inside a thick checkered sherpa fleece blanket, holding a steaming ceramic mug of hot cocoa with tiny star marshmallows. snuggled warm cocooned sitting pose with tender comforted eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-53-bathrobe",
@@ -2134,7 +2134,7 @@
       "artWebp": "assets/art/species_v2/nbb-53-bathrobe.webp",
       "liveHref": null,
       "prompt": "a 1.0x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D towel-soft fluffy plush fur in clean misty slate-white, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in fresh bath-bubble aqua: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) ears tucked snugly beneath a twisted white spa hair-towel wrap; misty-white plush tail, ALWAYS terminating in glowing soap-bubble aqua four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a plush pure-white waffle-knit spa bathrobe tied neatly with a sky-blue belt, cute tiny white foam bubbles dotted on one cheek, holding a bright yellow rubber star-ducky. fresh relaxed post-bath standing pose with bright refreshed smile. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-54-alarm",
@@ -2173,7 +2173,7 @@
       "artWebp": "assets/art/species_v2/nbb-54-alarm.webp",
       "liveHref": null,
       "prompt": "a 0.85x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D soft sleepy plush fur in soft sleepy peach-orange, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in gentle morning-mist violet: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) slightly droopy sleepy ears with a pastel striped sleep mask pushed crookedly onto her forehead; peach plush tail, ALWAYS terminating in glowing sleepy sunrise-rose four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in cozy striped peach-and-cream pajama shirt, lying lazily propped on elbows with one paw resting over a ringing retro pastel mint alarm clock hitting snooze. lazy half-awake sprawl pose with adorable sleepy half-closed eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-55-mailbox",
@@ -2212,7 +2212,7 @@
       "artWebp": "assets/art/species_v2/nbb-55-mailbox.webp",
       "liveHref": null,
       "prompt": "a 1.0x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D gentle soft plush fur in warm natural wood-tan, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in soft forest moss-green: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) slightly tilted sympathetic listening cat ears; wood-tan plush tail, ALWAYS terminating in glowing gentle seafoam-jade four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a cozy sage-green chunky cable-knit cardigan sweater with wooden buttons, warmly hugging a glowing translucent glass wishing-jar mailbox stuffed with tiny folded star letters. kind empathetic seated listening pose with gentle reassuring eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-56-lamp",
@@ -2251,7 +2251,7 @@
       "artWebp": "assets/art/species_v2/nbb-56-lamp.webp",
       "liveHref": null,
       "prompt": "a 1.05x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D soft corduroy-companion plush fur in warm misty taupe-grey, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in cozy amber lantern-gold: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) neat alert ears; taupe plush tail, ALWAYS terminating in glowing warm reading-lamp gold four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in an oversized warm amber corduroy home sweater and round tortoiseshell reading glasses, curled up comfortably beside a glowing warm yellow dome desk lamp holding open a hardcover book. calm absorbed late-night reading pose bathed in warm golden lamp glow. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-57-invest",
@@ -2290,7 +2290,7 @@
       "artWebp": "assets/art/species_v2/nbb-57-invest.webp",
       "liveHref": "https://invest.gnar127.com/",
       "prompt": "a 1.1x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D crisp velvety plush fur in classic warm oat-cream, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in deep ocean slate-navy: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) neat alert upright ears; cream plush tail, ALWAYS terminating in glowing crisp ice-blue four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a sharp tailored dark-navy mini waistcoat suit over crisp white shirt with glowing ice-blue star tie clasp, holding a sleek translucent deep-navy glass tablet displaying a glowing silver rising trend chart. calm analytical standing pose studying the chart with sharp clear sapphire starlit eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-58-diary",
@@ -2327,9 +2327,9 @@
       "worldSpec": "主场担任「Nebubu Diary · 交易决策日记」独立图标与引导主角；客场可作为全宇宙其他小游戏与小程序的替换皮肤/主题包；栖息于星屿学院港。",
       "artPng": "assets/art/species_v2/nbb-58-diary.webp",
       "artWebp": "assets/art/species_v2/nbb-58-diary.webp",
-      "liveHref": "diary/",
+      "liveHref": "diary/index.html",
       "prompt": "a 1.0x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D gentle velvety plush fur in soft parchment-beige, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in deep sage forest-green: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) soft attentive ears; parchment-beige plush tail, ALWAYS terminating in glowing soft sage-mint four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in an academic sage-green knit sweater vest over cream collared shirt with delicate gold-rimmed round glasses and neat bow tie, sitting peacefully holding open a sage-green leather journal with a glowing mint star bookmark. thoughtful warm chronicler pose with tender attentive eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-59-painter",
@@ -2368,7 +2368,7 @@
       "artWebp": "assets/art/species_v2/nbb-59-painter.webp",
       "liveHref": null,
       "prompt": "a 1.05x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D artistic soft plush fur in soft Morandi dusty slate-blue, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in warm apricot-orange: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) ears peeking out beneath a tilted sky-blue wool painter beret; dusty-blue plush tail, ALWAYS terminating in glowing sunlit rainbow-gold four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a paint-speckled cream canvas artist smock apron over striped shirt, holding a wooden artist palette dotted with colorful pastel paints and a glowing paintbrush creating floating starlit paint sparks. lively inspired artist pose with bright imaginative eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-60-detective",
@@ -2446,7 +2446,7 @@
       "artWebp": "assets/art/species_v2/nbb-61-postman.webp",
       "liveHref": null,
       "prompt": "a 1.05x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D crisp short plush fur in vintage postal forest-green, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in bright sunny butter-yellow: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) perked energetic ears under a crisp vintage postman peaked cap; postal-green plush tail, ALWAYS terminating in glowing cheerful sunrise-gold four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a neat vintage forest-green and cream postal courier uniform jacket with brass buttons, carrying a bulging brown leather satchel overflowing with glowing star-sealed envelopes. eager brisk morning delivery stride waving cheerfully with one paw. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-62-magician",
@@ -2485,7 +2485,7 @@
       "artWebp": "assets/art/species_v2/nbb-62-magician.webp",
       "liveHref": null,
       "prompt": "a 1.2x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D sleek velvety plush fur in rich sleek velvet-black, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in vivid crimson rose-red: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) tall pointed cat ears emerging beside a tall glossy black silk magician top hat; sleek black plush tail, ALWAYS terminating in glowing theatrical ruby-silver four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a sharp tuxedo tailcoat with dramatic crimson silk-lined cape and white gloves, gracefully flourishing a wooden wand as an arc of glowing translucent star cards bursts into midair. theatrical charming showman pose with playful confident wink. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-63-scholar",
@@ -2524,7 +2524,7 @@
       "artWebp": "assets/art/species_v2/nbb-63-scholar.webp",
       "liveHref": null,
       "prompt": "a 0.95x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D neat short plush fur in crisp academy heather-grey, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in bright golden-amber: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) upright attentive ears wearing a tiny bright golden lightning-bolt hairclip; heather-grey plush tail, ALWAYS terminating in glowing energetic electric-gold four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a neat navy collegiate blazer with yellow-striped tie and embroidered star academy crest, energetically holding up a glowing sky-blue memory flashcard stamped with a radiant star. enthusiastic study-coach pose with sparkling bright eyes and eager smile. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     },
     {
       "id": "nbb-64-architect",
@@ -2563,7 +2563,7 @@
       "artWebp": "assets/art/species_v2/nbb-64-architect.webp",
       "liveHref": null,
       "prompt": "a 1.3x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D smooth short plush fur in crisp blueprint deep-teal blue, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in bright high-vis safety-orange: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) neat ears wearing a sleek bright-orange architect safety helmet with glowing star headlamp; teal-blue plush tail, ALWAYS terminating in glowing grand cosmic-blueprint gold four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a crisp white architect shirt rolled at sleeves with blueprint drafting utility harness, a rolled glowing blueprint tube strapped across the back, holding a glowing holographic miniature floating star-island model. visionary confident builder stance admiring the floating island model. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
-      "hasArt": false
+      "hasArt": true
     }
   ]
 }

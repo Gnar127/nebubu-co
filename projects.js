@@ -15,7 +15,7 @@ window.PORTFOLIO_PROJECTS = [
     tags: ['动物小镇', '卡牌成长', '叙事冒险'],
     status: '开发中', state: 'development', cover: 'assets/projects/lifesimu.webp',
     alt: '小鸭漫游记宣传画：小鸭站在河畔水车小屋前，画面写着有些地方不用急着成为谁',
-    video: null, film: 'films/lifesimu/', filmNote: '48 秒 · 素材演绎，非游戏实录',
+    video: null, film: 'films/lifesimu/index.html', filmNote: '48 秒 · 素材演绎，非游戏实录',
     url: null, action: null, repo: null
   },
   {
@@ -40,7 +40,7 @@ window.PORTFOLIO_PROJECTS = [
     tags: ['交易日记', 'AI 复盘', '决策记忆'],
     status: '产品介绍页', state: 'local', cover: 'assets/projects/diary.svg',
     alt: '概念封面：翻开的交易手记、彩色日历和一枚温暖的星星', concept: true,
-    video: null, film: null, url: 'diary/', action: '了解 Diary', repo: null
+    video: null, film: null, url: 'diary/index.html', action: '了解 Diary', repo: null
   },
   {
     id: 'asset-calculator', category: 'tools', title: 'Asset Calculator', subtitle: '资产计算器',

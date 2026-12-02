@@ -4,16 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#05060F" />
-    <title>gnar127 × NEBUBU — AI 作品集与 64 星卜卜宇宙</title>
+    <title>NEBUBU — 64 SOULS · 星卜卜</title>
     <link rel="icon" type="image/png" href="assets/logo-128.png" />
     <link rel="canonical" href="https://nebubu.co/" />
     <meta
       name="description"
-      content="gnar127 × NEBUBU（星卜卜）：自由都市、小鸭漫游记、Pet Online、Nebubu Invest / Diary / API、Asset Calculator，以及 64 只星卜卜全屏交互物种宇宙。"
+      content="NEBUBU（星卜卜）：64 种灵魂，同一颗尾尖星核。全屏交互剧场与微信小程序、微信小游戏物种档案。"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="gnar127 × NEBUBU — AI 作品集与 64 星卜卜宇宙" />
-    <meta property="og:description" content="07 个 AI 与互动作品，加上 64 只星卜卜全屏交互剧场与物种档案。" />
+    <meta property="og:title" content="NEBUBU — 64 SOULS · 星卜卜" />
+    <meta property="og:description" content="64 只星卜卜全屏交互剧场与微信小程序、微信小游戏物种档案。" />
     <meta property="og:url" content="https://nebubu.co/" />
     <meta property="og:image" content="assets/nebubu-promo-poster.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -468,72 +468,6 @@
         opacity: 0.18;
       }
 
-      .stage-locked,
-      .cell-locked,
-      .dossier-locked {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 16px;
-        text-align: center;
-        border: 1px solid rgba(255, 224, 130, 0.28);
-        background:
-          radial-gradient(circle at 50% 42%, var(--locked-glow, rgba(124, 231, 255, 0.35)), transparent 68%),
-          linear-gradient(155deg, #14173A 0%, #090B1E 100%);
-        color: #FFE082;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .stage-locked {
-        display: none;
-        gap: 14px;
-      }
-
-      .stage-locked.is-visible {
-        display: flex;
-      }
-
-      .dossier-locked {
-        width: min(380px, 74vw);
-        height: auto;
-        aspect-ratio: 1 / 1;
-        gap: 14px;
-      }
-
-      .locked-star {
-        width: 46px;
-        height: 46px;
-        filter: drop-shadow(0 0 14px rgba(255, 224, 130, 0.62));
-        animation: slow-spin 14s linear infinite;
-      }
-
-      .stage-locked .locked-star,
-      .dossier-locked .locked-star {
-        width: 84px;
-        height: 84px;
-      }
-
-      .locked-badge {
-        font-family: var(--font-mono);
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        color: #FFE082;
-        text-transform: uppercase;
-      }
-
-      .locked-sub {
-        font-size: 0.78rem;
-        color: rgba(244, 240, 230, 0.72);
-        max-width: 85%;
-        line-height: 1.4;
-      }
-
       #sparkCanvas {
         position: absolute;
         inset: -80px;
@@ -680,9 +614,10 @@
         border-top: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px 20px;
       }
 
       .tribe-tabs {
@@ -691,6 +626,8 @@
         gap: 20px;
         overflow-x: auto;
         scrollbar-width: none;
+        min-width: 0;
+        max-width: 100%;
       }
 
       .tribe-tabs::-webkit-scrollbar {
@@ -723,20 +660,94 @@
         background: var(--ink);
       }
 
-      .ready-filter {
+      .index-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 0;
+        min-width: 0;
+      }
+
+      .track-tabs {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line);
+      }
+
+      .track-tab {
         flex: none;
+        padding: 6px 11px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        border-right: 1px solid var(--line);
+        white-space: nowrap;
+        transition: background 160ms ease, color 160ms ease;
+      }
+
+      .track-tab:last-child {
+        border-right: 0;
+      }
+
+      .track-tab:hover {
+        color: var(--ink);
+      }
+
+      .track-tab.is-active {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .species-search {
+        width: 210px;
+        max-width: 100%;
+        min-width: 0;
+        height: 31px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        outline: none;
+        transition: border-color 160ms ease;
+      }
+
+      .species-search::placeholder {
+        color: var(--ink-mute);
+      }
+
+      .species-search:focus {
+        border-color: var(--ink);
+      }
+
+      .index-empty {
+        grid-column: 1 / -1;
+        padding: 64px var(--pad-x);
+        text-align: center;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .index-empty p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.94rem;
+      }
+
+      .reset-filters-btn {
+        padding: 8px 16px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
         font-family: var(--font-mono);
         font-size: 0.74rem;
         font-weight: 700;
-        padding: 7px 12px;
-        border: 1px solid var(--line);
-        color: var(--ink-soft);
-      }
-
-      .ready-filter.is-active {
-        background: var(--ink);
-        color: var(--paper);
-        border-color: var(--ink);
       }
 
       .index-grid {
@@ -789,15 +800,6 @@
 
       .cell:hover .cell-media img {
         transform: translateY(-6px) scale(1.05);
-      }
-
-      .cell:hover .cell-locked {
-        border-color: rgba(255, 224, 130, 0.56);
-      }
-
-      @keyframes slow-spin {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
       }
 
       .cell-name {
@@ -971,381 +973,6 @@
         letter-spacing: 0.06em;
       }
 
-      /* === ACT II: SELECTED WORKS (ZERO-CARD SWISS GRID) === */
-      .act-work {
-        background: var(--paper);
-        color: var(--ink);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .work-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        padding: clamp(44px, 7vw, 84px) var(--pad-x) 24px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .work-head h2 {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(2rem, 5vw, 4.4rem);
-        font-weight: 800;
-        line-height: 0.96;
-        letter-spacing: -0.03em;
-      }
-
-      .work-count {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--ink-mute);
-      }
-
-      .work-featured {
-        display: grid;
-        grid-template-columns: 1.18fr 0.82fr;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .work-featured-copy {
-        padding: clamp(24px, 4vw, 44px) var(--pad-x);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 18px;
-      }
-
-      .work-kicker {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        color: var(--ink-mute);
-      }
-
-      .work-status {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        font-weight: 700;
-        color: var(--ink-soft);
-      }
-
-      .work-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--ink-mute);
-      }
-
-      .work-status.available .work-dot { background: #2B7A54; }
-      .work-status.development .work-dot { background: #C97B2A; }
-      .work-status.local .work-dot { background: #2D6A8E; }
-
-      .work-featured-title {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(1.75rem, 3.6vw, 3rem);
-        font-weight: 800;
-        line-height: 1.04;
-        letter-spacing: -0.025em;
-      }
-
-      .work-featured-title small {
-        display: block;
-        margin-top: 6px;
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: var(--ink-mute);
-        letter-spacing: 0.08em;
-      }
-
-      .work-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .work-card {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 22px 20px 24px;
-        border-right: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        transition: background 180ms ease;
-      }
-
-      .work-card:hover {
-        background: #F4EFE2;
-      }
-
-      .work-media {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        background: #F4EFE2;
-        border: 1px solid var(--line);
-      }
-
-      .work-featured .work-media {
-        border: 0;
-        border-right: 1px solid var(--line);
-        height: 100%;
-        min-height: 260px;
-      }
-
-      .work-media img,
-      .work-media video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      .work-media.is-concept img {
-        object-fit: contain;
-        padding: 16px;
-      }
-
-      .work-concept-note {
-        position: absolute;
-        top: 10px;
-        left: 10px;
-        padding: 3px 8px;
-        background: rgba(250, 246, 236, 0.92);
-        border: 1px solid var(--line);
-        font-family: var(--font-mono);
-        font-size: 0.65rem;
-        font-weight: 700;
-        color: var(--ink-soft);
-      }
-
-      .work-play-btn {
-        position: absolute;
-        right: 12px;
-        bottom: 12px;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 14px;
-        border: 1px solid rgba(255, 255, 255, 0.42);
-        background: rgba(5, 6, 15, 0.84);
-        color: #FFFFFF;
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        transition: background 180ms ease, transform 180ms ease;
-      }
-
-      .work-play-btn:hover {
-        background: #05060F;
-        transform: translateY(-1px);
-      }
-
-      .work-card-head {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 10px;
-        margin-top: 16px;
-      }
-
-      .work-card-title {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: 1.24rem;
-        font-weight: 800;
-        line-height: 1.2;
-      }
-
-      .work-card-title small {
-        margin-left: 6px;
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        font-weight: 600;
-        color: var(--ink-mute);
-      }
-
-      .work-desc {
-        margin: 10px 0 14px;
-        font-size: 0.88rem;
-        line-height: 1.62;
-        color: var(--ink-soft);
-      }
-
-      .work-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        font-family: var(--font-mono);
-        font-size: 0.68rem;
-        color: var(--ink-mute);
-      }
-
-      .work-tags span::before {
-        content: "#";
-        opacity: 0.55;
-      }
-
-      .work-actions {
-        margin-top: 16px;
-        padding-top: 12px;
-        border-top: 1px solid var(--line);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 16px;
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        font-weight: 700;
-      }
-
-      .work-cta-primary {
-        padding: 10px 18px;
-        border: 1px solid var(--ink);
-        background: var(--ink);
-        color: var(--paper);
-        transition: opacity 160ms ease;
-      }
-
-      .work-cta-primary:hover {
-        opacity: 0.86;
-      }
-
-      .work-link {
-        color: var(--ink);
-        padding-bottom: 2px;
-        border-bottom: 1px solid var(--line-strong);
-      }
-
-      .work-link:hover {
-        border-bottom-color: var(--ink);
-      }
-
-      .work-pending {
-        color: var(--ink-mute);
-        font-weight: 500;
-      }
-
-      .work-film-drawer {
-        border-top: 1px solid var(--line);
-        background: #05060F;
-        color: #FFFFFF;
-      }
-
-      .work-film-bar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 12px var(--pad-x);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-      }
-
-      .work-film-bar-actions {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-      }
-
-      .work-film-bar a {
-        color: rgba(255, 255, 255, 0.82);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-      }
-
-      .work-film-close {
-        padding: 6px 12px;
-        border: 1px solid rgba(255, 255, 255, 0.42);
-        color: #FFFFFF;
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 700;
-      }
-
-      .work-film-drawer iframe {
-        display: block;
-        width: 100%;
-        height: min(620px, 62vw);
-        min-height: 260px;
-        border: 0;
-        background: #05060F;
-      }
-
-      /* === ACT V: CREATOR & MASCOT COLOPHON === */
-      .act-about {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        border-bottom: 1px solid var(--line);
-        background: var(--paper);
-      }
-
-      .about-copy {
-        padding: clamp(40px, 6vw, 76px) var(--pad-x);
-        border-right: 1px solid var(--line);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 16px;
-      }
-
-      .about-copy h2 {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(1.7rem, 3.6vw, 2.9rem);
-        font-weight: 800;
-        line-height: 1.08;
-        letter-spacing: -0.025em;
-      }
-
-      .about-copy p {
-        margin: 0;
-        max-width: 38rem;
-        font-size: 0.94rem;
-        line-height: 1.72;
-        color: var(--ink-soft);
-      }
-
-      .about-actions {
-        margin-top: 8px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .about-mascot {
-        padding: clamp(32px, 5vw, 60px) var(--pad-x);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        background: radial-gradient(circle at 50% 48%, rgba(255, 224, 130, 0.2), transparent 68%);
-      }
-
-      .about-mascot img {
-        width: min(360px, 84%);
-        height: auto;
-        object-fit: contain;
-        -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 99%);
-        mask-image: radial-gradient(closest-side, #000 72%, transparent 99%);
-      }
-
       /* === FOOTER & MOBILE BAR === */
       footer {
         padding: 24px var(--pad-x);
@@ -1405,23 +1032,26 @@
         color: #2D6A8E;
       }
 
+      .footer-credit {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--ink-mute);
+        opacity: 0.62;
+        transition: opacity 160ms ease, color 160ms ease;
+      }
+
+      .footer-credit:hover {
+        opacity: 1;
+        color: var(--ink);
+      }
+
       .mobile-bar {
         display: none;
       }
 
       @media (max-width: 1024px) {
-        .work-featured,
         .dossier-body {
           grid-template-columns: 1fr;
-        }
-
-        .work-featured .work-media {
-          border-right: 0;
-          border-bottom: 1px solid var(--line);
-        }
-
-        .work-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .index-grid {
@@ -1447,22 +1077,13 @@
           display: none;
         }
 
-        .act-about {
-          grid-template-columns: 1fr;
-        }
-
-        .about-copy {
-          border-right: 0;
-          border-bottom: 1px solid var(--line);
-        }
-
         .film-hud {
           padding-bottom: calc(74px + env(safe-area-inset-bottom));
         }
 
         .mobile-bar {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           position: fixed;
           left: 0;
           right: 0;
@@ -1505,6 +1126,26 @@
         }
       }
 
+      @media (max-width: 720px) {
+        .filter-bar {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+        }
+
+        .index-tools {
+          width: 100%;
+          padding: 10px 0;
+          border-top: 1px solid var(--line);
+          justify-content: space-between;
+        }
+
+        .species-search {
+          flex: 1 1 160px;
+          width: auto;
+        }
+      }
+
       @media (max-width: 680px) {
         .film-hud {
           flex-direction: column;
@@ -1532,25 +1173,9 @@
           display: none;
         }
 
-        .index-head,
-        .work-head {
+        .index-head {
           flex-direction: column;
           align-items: flex-start;
-        }
-
-        .work-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .filter-bar {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0;
-        }
-
-        .ready-filter {
-          align-self: flex-start;
-          margin: 10px 0;
         }
 
         .index-grid {
@@ -1592,15 +1217,14 @@
     <header class="topbar" id="topbar">
       <a class="brand" href="#film">
         <img src="assets/logo-128.png" alt="Nebubu logo" />
-        <span class="brand-title">NEBUBU × GNAR127</span>
-        <span class="brand-sub">/ 作品与星卜卜 64 灵魂</span>
+        <span class="brand-title">NEBUBU</span>
+        <span class="brand-sub">/ 星卜卜 · 64 SOULS</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="主导航">
-          <a href="#work">WORKS 作品</a>
+          <a href="#film">FILM 宣传片</a>
           <a href="#stage">STAGE 舞台</a>
           <a href="#index">INDEX 64</a>
-          <a href="#about">ABOUT 关于</a>
         </nav>
         <button class="nav-shuffle" id="topShuffleBtn" type="button">SHUFFLE ✦</button>
       </div>
@@ -1629,42 +1253,21 @@
           <div>
             <h1 class="film-title">
               NEBUBU
-              <span>gnar127 的创作宇宙 · 64 种星卜卜灵魂</span>
+              <span>64 种灵魂 · 同一颗尾尖星核</span>
             </h1>
-            <p class="film-sub">07 AI WORKS · INTERACTIVE GAMES · 64 SPECIES</p>
+            <p class="film-sub">WECHAT MINI GAMES · MINI PROGRAMS · OPEN WORLD</p>
           </div>
           <div class="film-controls">
             <div class="film-btns">
               <button class="hair-btn" id="heroFilmToggle" type="button">PAUSE</button>
               <button class="hair-btn" id="heroFilmSound" type="button">SOUND OFF</button>
             </div>
-            <a class="scroll-cue" href="#work">EXPLORE WORKS &amp; 64 SOULS ↓</a>
+            <a class="scroll-cue" href="#stage">SCROLL TO ENTER STAGE ↓</a>
           </div>
         </div>
       </section>
 
-      <!-- ACT II: GNAR127 SELECTED WORKS -->
-      <section class="act-work" id="work" data-section="work" aria-labelledby="worksTitle">
-        <div class="work-head">
-          <h2 id="worksTitle">WORKS 07</h2>
-          <span class="work-count" id="workCount" role="status" aria-live="polite">7 个作品 · 持续生长中</span>
-        </div>
-
-        <div class="filter-bar">
-          <div class="tribe-tabs" id="workFilterTabs" role="group" aria-label="按作品类别筛选">
-            <button class="tribe-tab is-active" type="button" data-work-filter="all" aria-pressed="true">ALL 07</button>
-            <button class="tribe-tab" type="button" data-work-filter="play" aria-pressed="false">PLAY 游戏与陪伴 03</button>
-            <button class="tribe-tab" type="button" data-work-filter="tools" aria-pressed="false">TOOLS 实用工具 03</button>
-            <button class="tribe-tab" type="button" data-work-filter="dev" aria-pressed="false">DEV 开发者 01</button>
-          </div>
-        </div>
-
-        <div id="featuredProject"></div>
-        <div class="work-grid" id="projectGrid"></div>
-        <div id="workFilmSlot"></div>
-      </section>
-
-      <!-- ACT III: FULL-SCREEN INTERACTIVE CHARACTER THEATER -->
+      <!-- ACT II: FULL-SCREEN INTERACTIVE CHARACTER THEATER -->
       <section class="act-stage" id="stage" data-section="stage">
         <div class="stage-ambient" id="stageAmbient"></div>
         <div class="stage-viewport" id="stageViewport">
@@ -1681,14 +1284,6 @@
             <div class="stage-figure-wrap" id="stageFigureWrap" title="点击互动弹跳 / 左右拖拽切换">
               <canvas id="sparkCanvas"></canvas>
               <img class="stage-figure" id="stageImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="01 宇航卜卜" />
-              <div class="stage-locked" id="stageLocked" aria-hidden="true">
-                <svg class="locked-star" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z" />
-                  <circle cx="12" cy="12" r="2.2" fill="#FFF8DC" />
-                </svg>
-                <span class="locked-badge">LOCKED · 未解锁</span>
-                <span class="locked-sub" id="stageLockedSub">尾尖星核孵化中</span>
-              </div>
             </div>
           </div>
 
@@ -1717,10 +1312,10 @@
       <!-- VELOCITY MARQUEE -->
       <div class="marquee-band" aria-hidden="true">
         <div class="marquee-track" id="marqueeTrack">
-          <span class="marquee-item">GNAR127 × NEBUBU · 07 LIVE WORKS · 64 星卜卜灵魂 · ONE TAIL STAR · 自由都市 · 小鸭漫游记 · PET ONLINE · NEBUBU DIARY · </span>
-          <span class="marquee-item">GNAR127 × NEBUBU · 07 LIVE WORKS · 64 星卜卜灵魂 · ONE TAIL STAR · 自由都市 · 小鸭漫游记 · PET ONLINE · NEBUBU DIARY · </span>
-          <span class="marquee-item">GNAR127 × NEBUBU · 07 LIVE WORKS · 64 星卜卜灵魂 · ONE TAIL STAR · 自由都市 · 小鸭漫游记 · PET ONLINE · NEBUBU DIARY · </span>
-          <span class="marquee-item">GNAR127 × NEBUBU · 07 LIVE WORKS · 64 星卜卜灵魂 · ONE TAIL STAR · 自由都市 · 小鸭漫游记 · PET ONLINE · NEBUBU DIARY · </span>
+          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
+          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
+          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
+          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
         </div>
       </div>
 
@@ -1728,66 +1323,48 @@
       <section class="act-index" id="index" data-section="index">
         <div class="index-head">
           <h2>INDEX 64</h2>
-          <span class="index-count" id="indexCount">64 / 64 · 38 READY</span>
+          <span class="index-count" id="indexCount">64 / 64 · ALL COMPLETE</span>
         </div>
 
         <div class="filter-bar">
           <div class="tribe-tabs" id="tribeTabs" role="tablist" aria-label="按族群筛选"></div>
-          <button class="ready-filter" id="onlyReadyToggle" type="button" aria-pressed="false">READY 38</button>
+          <div class="index-tools">
+            <div class="track-tabs" id="trackTabs" role="group" aria-label="按产品形态筛选">
+              <button class="track-tab is-active" type="button" data-track="all" aria-pressed="true">ALL</button>
+              <button class="track-tab" type="button" data-track="minigame" aria-pressed="false">小游戏 48</button>
+              <button class="track-tab" type="button" data-track="miniprogram" aria-pressed="false">小程序 16</button>
+            </div>
+            <input
+              class="species-search"
+              id="speciesSearch"
+              type="search"
+              placeholder="搜名字 / 配色 / 场景…"
+              aria-label="搜索星卜卜"
+            />
+          </div>
         </div>
 
         <div class="index-grid" id="indexGrid"></div>
       </section>
-
-      <!-- ACT V: CREATOR & MASCOT COLOPHON -->
-      <section class="act-about" id="about" data-section="about" aria-labelledby="aboutTitle">
-        <div class="about-copy">
-          <span class="mono" style="font-size:0.74rem;color:var(--ink-mute);">ONE DEVELOPER &amp; 64 STAR-TAIL SOULS</span>
-          <h2 id="aboutTitle">我是 gnar127，旁边是星卜卜（nebubu）。</h2>
-          <p>
-            喜欢把脑海里的一闪而过，做成真正能打开、能玩、能用起来的轻量世界——从 3D 驾驶《自由都市》、互动绘本《小鸭漫游记》、桌面陪伴《Pet Online》，到投资与交易记忆工具 Nebubu Invest / Diary / API。
-          </p>
-          <p>
-            星卜卜是所有作品共同的灵魂搭子：同一颗尾尖星核，演化出 64 种性格与色彩，陪伴每个灵感长成真实产品。
-          </p>
-          <div class="about-actions">
-            <a class="work-cta-primary" href="https://github.com/Gnar127" target="_blank" rel="noreferrer">GITHUB / GNAR127 ↗</a>
-            <button class="footer-copy" id="copyWechatBtn" type="button">WECHAT: NEBUBU</button>
-            <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
-          </div>
-        </div>
-        <div class="about-mascot">
-          <img
-            src="assets/nebubu-mascot.webp"
-            alt="nebubu 星卜卜：蓝色星星眼、尾尖带星星的奶油色小猫吉祥物"
-            width="1000"
-            height="545"
-            loading="lazy"
-          />
-          <span class="mono" style="font-size:0.72rem;color:var(--ink-mute);">NEBUBU · 吉祥物与创作搭子</span>
-        </div>
-      </section>
     </main>
 
     <footer id="footer">
-      <span>© <span id="year"></span> GNAR127 · NEBUBU 星卜卜</span>
+      <span>© <span id="year"></span> NEBUBU · 星卜卜 · 64 SOULS · ONE TAIL STAR</span>
       <div class="footer-links">
-        <a class="footer-link" href="https://cityhd.gnar127.com/" target="_blank" rel="noreferrer">自由都市 ↗</a>
-        <a class="footer-link" href="films/lifesimu/">小鸭短片 ↗</a>
         <a class="footer-link" href="https://invest.gnar127.com/" target="_blank" rel="noreferrer">INVEST ↗</a>
-        <a class="footer-link" href="diary/">DIARY ↗</a>
-        <a class="footer-link" href="https://asset.gnar127.com/" target="_blank" rel="noreferrer">ASSET ↗</a>
+        <a class="footer-link" href="diary/index.html">DIARY ↗</a>
         <a class="footer-link" href="https://api.gnar127.com/" target="_blank" rel="noreferrer">API ↗</a>
-        <a class="footer-link" href="https://github.com/Gnar127" target="_blank" rel="noreferrer">GITHUB ↗</a>
+        <button class="footer-copy" id="copyWechatBtn" type="button">WECHAT: NEBUBU</button>
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+        <a class="footer-credit" href="gnar127/index.html" title="开发者 gnar127 的个人作品集">by gnar127 ↗</a>
       </div>
     </footer>
 
     <!-- Mobile Bottom Hairline Bar -->
     <nav class="mobile-bar" id="mobileBar" aria-label="移动端快捷导航">
       <a class="is-active" href="#film" data-bar="film">FILM</a>
-      <a href="#work" data-bar="work">WORKS</a>
       <a href="#stage" data-bar="stage">STAGE</a>
-      <a href="#index" data-bar="index">64</a>
+      <a href="#index" data-bar="index">INDEX 64</a>
     </nav>
 
     <!-- Full-Screen Editorial Character Dossier -->
@@ -1832,36 +1409,93 @@
       </div>
     </aside>
 
-    <script src="projects.js"></script>
     <script>
       const FALLBACK = {
         tribes: [
-          { key: "cosmos", name: "星际赛博", themeHex: "#2D6A8E" },
-          { key: "eastern", name: "东方国风", themeHex: "#C84B31" },
-          { key: "gourmet", name: "美味甜品", themeHex: "#D96F55" },
-          { key: "nature", name: "自然森海", themeHex: "#3A8F5C" },
-          { key: "arcane", name: "奇幻魔法", themeHex: "#6E5AC4" },
-          { key: "street", name: "街头潮玩", themeHex: "#3B825E" },
-          { key: "cozy", name: "居家睡衣", themeHex: "#7B6AA8" },
-          { key: "academy", name: "职业学院", themeHex: "#4A3F8F" }
+          {"key": "cosmos", "name": "星际与赛博族", "themeHex": "#2D6A8E"},
+          {"key": "eastern", "name": "东方与国风族", "themeHex": "#C84B31"},
+          {"key": "gourmet", "name": "美味与甜品族", "themeHex": "#D96F55"},
+          {"key": "nature", "name": "自然与森海族", "themeHex": "#3A8F5C"},
+          {"key": "arcane", "name": "奇幻与魔法族", "themeHex": "#6E5AC4"},
+          {"key": "street", "name": "街头与潮玩族", "themeHex": "#3B825E"},
+          {"key": "cozy", "name": "居家与睡衣族", "themeHex": "#7B6AA8"},
+          {"key": "academy", "name": "职业与学院族", "themeHex": "#4A3F8F"}
         ],
         species: [
-          { id: "nbb-01-astro", num: 1, code: "NBB-01", tribe: "cosmos", tribeName: "星际与赛博族", trackLabel: "微信小游戏", habitat: "星轨空港", themeHex: "#2D6A8E", name: "宇航卜卜", codename: "Astro", archetype: "好奇收藏派", stats: { energy: 76, logic: 64, calm: 78 }, scale: "1.0×", colorDna: "月尘银灰 × 宇航亮橘", surfaceRole: "星际跳跃 / 失重闯关小游戏", voiceLine: "“舱门已开启，系好星光安全带，准备跳往下一颗小行星！”", visualSpec: "月尘银灰绒毛×宇航亮橘花纹，全套珠光白橙太空服", artPng: "assets/art/species_v2/nbb-01-astro.webp", artWebp: "assets/art/species_v2/nbb-01-astro.webp", hasArt: true },
-          { id: "nbb-09-lion", num: 9, code: "NBB-09", tribe: "eastern", tribeName: "东方与国风族", trackLabel: "微信小游戏", habitat: "朱雀星坊", themeHex: "#C84B31", name: "醒狮卜卜", codename: "Lion", archetype: "热血行动派", stats: { energy: 94, logic: 48, calm: 56 }, scale: "1.4×", colorDna: "暖象牙白 × 朱砂红", surfaceRole: "节庆派对 / 节奏敲鼓小游戏", voiceLine: "“咚咚锵！新年好运和第一名全都由本狮包揽啦！”", visualSpec: "暖象牙长绒×朱砂红花纹，红金醒狮虎头帽披风", artPng: "assets/art/species_v2/nbb-09-lion.webp", artWebp: "assets/art/species_v2/nbb-09-lion.webp", hasArt: true },
-          { id: "nbb-10-porcelain", num: 10, code: "NBB-10", tribe: "eastern", tribeName: "东方与国风族", trackLabel: "微信小游戏", habitat: "朱雀星坊", themeHex: "#C84B31", name: "青花卜卜", codename: "Porcelain", archetype: "冷静推演派", stats: { energy: 44, logic: 95, calm: 68 }, scale: "1.15×", colorDna: "纯雪瓷白 × 青花钴蓝", surfaceRole: "瓷器合成 / 国风拼图小游戏", voiceLine: "“釉色一笔不能乱，这枚星纹青花瓶终于烧制妥当了。”", visualSpec: "纯雪瓷白绒毛×青花钴蓝花纹，宋制青花汉服", artPng: "assets/art/species_v2/nbb-10-porcelain.webp", artWebp: "assets/art/species_v2/nbb-10-porcelain.webp", hasArt: true },
-          { id: "nbb-17-berry", num: 17, code: "NBB-17", tribe: "gourmet", tribeName: "美味与甜品族", trackLabel: "微信小游戏", habitat: "蜜糖烘焙街", themeHex: "#D96F55", name: "草莓奶油卜卜", codename: "Berry", archetype: "古灵精怪派", stats: { energy: 86, logic: 54, calm: 70 }, scale: "0.75×", colorDna: "草莓柔粉 × 奶霜白", surfaceRole: "甜品三消 / 蛋糕店经营", voiceLine: "“刚裱好最后一道奶油花边！甜度百分百！”", visualSpec: "草莓柔粉绒毛×奶霜白花纹，奶油蓬蓬裙", artPng: "assets/art/species_v2/nbb-17-berry.webp", artWebp: "assets/art/species_v2/nbb-17-berry.webp", hasArt: true },
-          { id: "nbb-26-jelly", num: 26, code: "NBB-26", tribe: "nature", tribeName: "自然与森海族", trackLabel: "微信小游戏", habitat: "翠屿珊瑚湾", themeHex: "#3A8F5C", name: "深海水母卜卜", codename: "Jelly", archetype: "深夜慢游派", stats: { energy: 32, logic: 62, calm: 95 }, scale: "0.8×", colorDna: "浅冰海蓝 × 暮夜靛蓝", surfaceRole: "深海探索 / 治愈放置小游戏", voiceLine: "“跟着海流慢慢飘着就好，海底的星光从不催任何人。”", visualSpec: "浅冰海蓝绒毛×暮夜靛蓝花纹，半透明水母欧根纱", artPng: "assets/art/species_v2/nbb-26-jelly.webp", artWebp: "assets/art/species_v2/nbb-26-jelly.webp", hasArt: true },
-          { id: "nbb-41-graffiti", num: 41, code: "NBB-41", tribe: "street", tribeName: "街头与潮玩族", trackLabel: "微信小游戏", habitat: "霓虹滑板场", themeHex: "#3B825E", name: "涂鸦卜卜", codename: "Graffiti", archetype: "古灵精怪派", stats: { energy: 86, logic: 54, calm: 70 }, scale: "1.25×", colorDna: "炭灰烟黑 × 荧光青绿", surfaceRole: "涂鸦创作 / 贴纸手账小程序", voiceLine: "“这面空白墙太单调了，喷两颗荧光星星上去才够酷！”", visualSpec: "炭灰烟黑绒毛×荧光青绿花纹，涂鸦卫衣与喷漆罐", artPng: "assets/art/species_v2/nbb-41-graffiti.webp", artWebp: "assets/art/species_v2/nbb-41-graffiti.webp", hasArt: true }
+          {"id": "nbb-01-astro", "num": 1, "code": "NBB-01", "tribe": "cosmos", "tribeName": "星际与赛博族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星轨空港", "themeHex": "#2D6A8E", "name": "宇航卜卜", "codename": "Astro", "archetype": "好奇收藏派", "stats": {"energy": 76, "logic": 64, "calm": 78}, "scale": "1.0×", "colorDna": "月尘银灰 × 宇航亮橘", "surfaceRole": "星际跳跃 / 失重闯关小游戏", "voiceLine": "“舱门已开启，系好星光安全带，准备跳往下一颗小行星！”", "visualSpec": "体型比例 1.0×｜月尘银灰绒毛×宇航亮橘花纹，全套珠光白橙太空服与透明双耳头盔。", "artPng": "assets/art/species_v2/nbb-01-astro.webp", "artWebp": "assets/art/species_v2/nbb-01-astro.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-02-racer", "num": 2, "code": "NBB-02", "tribe": "cosmos", "tribeName": "星际与赛博族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星轨空港", "themeHex": "#2D6A8E", "name": "燃星赛手卜卜", "codename": "Apex", "archetype": "热血行动派", "stats": {"energy": 94, "logic": 48, "calm": 56}, "scale": "1.2×", "colorDna": "炽烈橘红 × 碳黑金", "surfaceRole": "3D 卡丁车竞速小游戏", "voiceLine": "“弯道再窄也要全速漂移！跟紧我的炽金尾星！”", "visualSpec": "体型比例 1.2×｜炽烈橘红绒毛×碳黑金花纹，红黑赛车服与半推式护目头盔。", "artPng": "assets/art/species_v2/nbb-02-racer.webp", "artWebp": "assets/art/species_v2/nbb-02-racer.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-03-mecha", "num": 3, "code": "NBB-03", "tribe": "cosmos", "tribeName": "星际与赛博族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星轨空港", "themeHex": "#2D6A8E", "name": "机甲卜卜", "codename": "Mecha", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "1.35×", "colorDna": "钛金冷灰 × 霓虹电青", "surfaceRole": "肉鸽割草 / 机甲合成小游戏", "voiceLine": "“全装甲同步率百分百，星核反应炉已进入高能输出。”", "visualSpec": "体型比例 1.35×｜钛金冷灰绒毛×霓虹电青花纹，半身外骨骼机甲与全息目镜。", "artPng": "assets/art/species_v2/nbb-03-mecha.webp", "artWebp": "assets/art/species_v2/nbb-03-mecha.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-04-void", "num": 4, "code": "NBB-04", "tribe": "cosmos", "tribeName": "星际与赛博族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星轨空港", "themeHex": "#2D6A8E", "name": "黑洞卜卜", "codename": "Void", "archetype": "深夜慢游派", "stats": {"energy": 32, "logic": 62, "calm": 95}, "scale": "1.1×", "colorDna": "曜石深黑 × 极光紫", "surfaceRole": "迷宫解谜 / 策略塔防小游戏", "voiceLine": "“别害怕黑暗，所有迷路的光最后都会绕回星环里。”", "visualSpec": "体型比例 1.1×｜曜石深黑绒毛×极光紫花纹，星空高领斗篷与肩后星环。", "artPng": "assets/art/species_v2/nbb-04-void.webp", "artWebp": "assets/art/species_v2/nbb-04-void.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-05-pixel", "num": 5, "code": "NBB-05", "tribe": "cosmos", "tribeName": "星际与赛博族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星轨空港", "themeHex": "#2D6A8E", "name": "像素卜卜", "codename": "Pixel", "archetype": "古灵精怪派", "stats": {"energy": 86, "logic": 54, "calm": 70}, "scale": "0.8×", "colorDna": "电玩洋红 × 荧光青绿", "surfaceRole": "俄罗斯方块 / 2048 消除小游戏", "voiceLine": "“连消四行拿到 S 级评价！再来一局打破最高分！”", "visualSpec": "体型比例 0.8×｜电玩洋红绒毛×荧光青绿花纹，复古掌机背心与像素墨镜。", "artPng": "assets/art/species_v2/nbb-05-pixel.webp", "artWebp": "assets/art/species_v2/nbb-05-pixel.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-06-hover", "num": 6, "code": "NBB-06", "tribe": "cosmos", "tribeName": "星际与赛博族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星轨空港", "themeHex": "#2D6A8E", "name": "霓虹滑手卜卜", "codename": "Hover", "archetype": "热血行动派", "stats": {"energy": 94, "logic": 48, "calm": 56}, "scale": "1.25×", "colorDna": "宝蓝雾绒 × 柠檬亮黄", "surfaceRole": "跑酷 / 滑板冲浪小游戏", "voiceLine": "“地面太慢了，滑板起飞的时候风声听起来才像节奏！”", "visualSpec": "体型比例 1.25×｜宝蓝雾绒×柠檬亮黄花纹，发光磁浮滑板与机能防风衣。", "artPng": "assets/art/species_v2/nbb-06-hover.webp", "artWebp": "assets/art/species_v2/nbb-06-hover.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-07-clockwork", "num": 7, "code": "NBB-07", "tribe": "cosmos", "tribeName": "星际与赛博族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星轨空港", "themeHex": "#2D6A8E", "name": "齿轮匠卜卜", "codename": "Cog", "archetype": "元气管家派", "stats": {"energy": 85, "logic": 66, "calm": 74}, "scale": "1.0×", "colorDna": "古铜栗棕 × 奶油金", "surfaceRole": "机关解谜 / 塔防建造小游戏", "voiceLine": "“螺丝拧紧、齿轮对齐，这座浮空防线稳得像铁桶一样！”", "visualSpec": "体型比例 1.0×｜古铜栗棕绒毛×奶油金花纹，蒸汽朋克皮背心、黄铜护目镜与大扳手。", "artPng": "assets/art/species_v2/nbb-07-clockwork.webp", "artWebp": "assets/art/species_v2/nbb-07-clockwork.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-08-signal", "num": 8, "code": "NBB-08", "tribe": "cosmos", "tribeName": "星际与赛博族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星轨空港", "themeHex": "#2D6A8E", "name": "信号卜卜", "codename": "Signal", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "0.75×", "colorDna": "浅雾薰衣草 × 冰晶蓝", "surfaceRole": "订阅账单 / 提醒雷达小程序", "voiceLine": "“叮咚……收到一条即将到期的提醒信号，我悄悄放在你桌面啦。”", "visualSpec": "体型比例 0.75×｜浅雾薰衣草绒毛×冰晶蓝花纹，透明卫星天线通讯背带装。", "artPng": "assets/art/species_v2/nbb-08-signal.webp", "artWebp": "assets/art/species_v2/nbb-08-signal.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-09-lion", "num": 9, "code": "NBB-09", "tribe": "eastern", "tribeName": "东方与国风族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "朱雀星坊", "themeHex": "#C84B31", "name": "醒狮卜卜", "codename": "Lion", "archetype": "热血行动派", "stats": {"energy": 94, "logic": 48, "calm": 56}, "scale": "1.4×", "colorDna": "暖象牙白 × 朱砂红", "surfaceRole": "节庆派对 / 节奏敲鼓小游戏", "voiceLine": "“咚咚锵！新年好运和第一名全都由本狮包揽啦！”", "visualSpec": "体型比例 1.4×｜暖象牙长绒×朱砂红花纹，红金醒狮虎头帽披风与铜铃。", "artPng": "assets/art/species_v2/nbb-09-lion.webp", "artWebp": "assets/art/species_v2/nbb-09-lion.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-10-porcelain", "num": 10, "code": "NBB-10", "tribe": "eastern", "tribeName": "东方与国风族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "朱雀星坊", "themeHex": "#C84B31", "name": "青花卜卜", "codename": "Porcelain", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "1.15×", "colorDna": "纯雪瓷白 × 青花钴蓝", "surfaceRole": "瓷器合成 / 国风拼图小游戏", "voiceLine": "“釉色一笔不能乱，这枚星纹青花瓶终于烧制妥当了。”", "visualSpec": "体型比例 1.15×｜纯雪瓷白绒毛×青花钴蓝花纹，宋制青花丝绸汉服与瓷瓶。", "artPng": "assets/art/species_v2/nbb-10-porcelain.webp", "artWebp": "assets/art/species_v2/nbb-10-porcelain.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-11-swordsman", "num": 11, "code": "NBB-11", "tribe": "eastern", "tribeName": "东方与国风族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "朱雀星坊", "themeHex": "#C84B31", "name": "侠客卜卜", "codename": "Blade", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "1.25×", "colorDna": "水墨烟灰 × 竹叶青", "surfaceRole": "武侠闯关 / 割草动作小游戏", "voiceLine": "“江湖路远风急，不过剑上有星光，走夜路倒也敞亮。”", "visualSpec": "体型比例 1.25×｜水墨烟灰绒毛×竹叶青花纹，竹编斗笠、水墨侠客袍与木剑。", "artPng": "assets/art/species_v2/nbb-11-swordsman.webp", "artWebp": "assets/art/species_v2/nbb-11-swordsman.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-12-fortune", "num": 12, "code": "NBB-12", "tribe": "eastern", "tribeName": "东方与国风族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "朱雀星坊", "themeHex": "#C84B31", "name": "招财卜卜", "codename": "Fortune", "archetype": "古灵精怪派", "stats": {"energy": 86, "logic": 54, "calm": 70}, "scale": "0.85×", "colorDna": "琥珀金黄 × 柿子朱红", "surfaceRole": "攒钱打卡 / 记账理财小程序", "voiceLine": "“招招爪爪财气到！今天又替你守住了一笔零花钱！”", "visualSpec": "体型比例 0.85×｜琥珀金黄绒毛×柿子朱红花纹，红金绣纹肚兜、金元宝冠与招财手势。", "artPng": "assets/art/species_v2/nbb-12-fortune.webp", "artWebp": "assets/art/species_v2/nbb-12-fortune.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-13-lantern", "num": 13, "code": "NBB-13", "tribe": "eastern", "tribeName": "东方与国风族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "朱雀星坊", "themeHex": "#C84B31", "name": "灯笼卜卜", "codename": "Lantern", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "1.0×", "colorDna": "暖杏蜜桃 × 黛墨深蓝", "surfaceRole": "夜游寻物 / 叙事解谜小游戏", "voiceLine": "“天黑以后路边灯笼一盏盏亮起来，走散的故事也会找到家。”", "visualSpec": "体型比例 1.0×｜暖杏蜜桃绒毛×黛墨深蓝花纹，古风画师长衫与星纹纸灯笼。", "artPng": "assets/art/species_v2/nbb-13-lantern.webp", "artWebp": "assets/art/species_v2/nbb-13-lantern.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-14-moonrabbit", "num": 14, "code": "NBB-14", "tribe": "eastern", "tribeName": "东方与国风族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "朱雀星坊", "themeHex": "#C84B31", "name": "月兔卜卜", "codename": "Lunar", "archetype": "深夜慢游派", "stats": {"energy": 32, "logic": 62, "calm": 95}, "scale": "0.95×", "colorDna": "月桂奶黄 × 银月灰", "surfaceRole": "助眠冥想 / 中秋限定皮肤", "voiceLine": "“桂花落进玉臼里啦，听完这一段轻音乐就安心睡吧。”", "visualSpec": "体型比例 0.95×｜月桂奶黄绒毛×银月灰花纹，超长垂落月兔耳、仙气飘带裙与玉杵。", "artPng": "assets/art/species_v2/nbb-14-moonrabbit.webp", "artWebp": "assets/art/species_v2/nbb-14-moonrabbit.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-15-koi", "num": 15, "code": "NBB-15", "tribe": "eastern", "tribeName": "东方与国风族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "朱雀星坊", "themeHex": "#C84B31", "name": "锦鲤卜卜", "codename": "Koi", "archetype": "好奇收藏派", "stats": {"energy": 76, "logic": 64, "calm": 78}, "scale": "1.05×", "colorDna": "绯红珊瑚 × 珍珠白", "surfaceRole": "抽奖决定 / 每日一签小程序", "voiceLine": "“锦鲤游过的地方全是上上签！犹豫的话就让我替你抽一张！”", "visualSpec": "体型比例 1.05×｜绯红珊瑚绒毛×珍珠白花纹，绯金水波荷叶褂与游动小锦鲤光影。", "artPng": "assets/art/species_v2/nbb-15-koi.webp", "artWebp": "assets/art/species_v2/nbb-15-koi.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-16-tea", "num": 16, "code": "NBB-16", "tribe": "eastern", "tribeName": "东方与国风族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "朱雀星坊", "themeHex": "#C84B31", "name": "茶禅卜卜", "codename": "Oolong", "archetype": "松弛禅意派", "stats": {"energy": 28, "logic": 72, "calm": 96}, "scale": "1.1×", "colorDna": "苍竹浅绿 × 深茶棕", "surfaceRole": "专注番茄钟 / 喝茶打卡小程序", "voiceLine": "“水开了，茶香刚散开，这段专注时间我安静陪你喝完。”", "visualSpec": "体型比例 1.1×｜苍竹浅绿绒毛×深茶棕花纹，亚麻茶人宽袍、竹叶耳饰与青瓷盖碗。", "artPng": "assets/art/species_v2/nbb-16-tea.webp", "artWebp": "assets/art/species_v2/nbb-16-tea.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-17-berry", "num": 17, "code": "NBB-17", "tribe": "gourmet", "tribeName": "美味与甜品族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "蜜糖烘焙街", "themeHex": "#D96F55", "name": "草莓奶油卜卜", "codename": "Berry", "archetype": "古灵精怪派", "stats": {"energy": 86, "logic": 54, "calm": 70}, "scale": "0.75×", "colorDna": "草莓柔粉 × 奶霜白", "surfaceRole": "甜品三消 / 蛋糕店经营", "voiceLine": "“刚裱好最后一道奶油花边！甜度百分百，不许说不好吃哦！”", "visualSpec": "体型比例 0.75×｜草莓柔粉绒毛×奶霜白花纹，垂耳、奶油蓬蓬裙与亮面草莓贝雷帽。", "artPng": "assets/art/species_v2/nbb-17-berry.webp", "artWebp": "assets/art/species_v2/nbb-17-berry.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-18-pudding", "num": 18, "code": "NBB-18", "tribe": "gourmet", "tribeName": "美味与甜品族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "蜜糖烘焙街", "themeHex": "#D96F55", "name": "布丁厨师卜卜", "codename": "Pudding", "archetype": "热血行动派", "stats": {"energy": 94, "logic": 48, "calm": 56}, "scale": "1.05×", "colorDna": "鸡蛋布丁黄 × 焦糖深棕", "surfaceRole": "星光餐厅模拟烹饪小游戏", "voiceLine": "“焦糖刚好融化成琥珀色！下一道星云舒芙蕾立刻上桌！”", "visualSpec": "体型比例 1.05×｜鸡蛋布丁黄绒毛×焦糖深棕花纹，大厨师帽、围裙与打蛋器。", "artPng": "assets/art/species_v2/nbb-18-pudding.webp", "artWebp": "assets/art/species_v2/nbb-18-pudding.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-19-soda", "num": 19, "code": "NBB-19", "tribe": "gourmet", "tribeName": "美味与甜品族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "蜜糖烘焙街", "themeHex": "#D96F55", "name": "海盐汽水卜卜", "codename": "FizzSoda", "archetype": "好奇收藏派", "stats": {"energy": 76, "logic": 64, "calm": 78}, "scale": "0.85×", "colorDna": "海盐浅青蓝 × 柠檬白", "surfaceRole": "饮品调制 / 夏日消除小游戏", "voiceLine": "“咕噜咕噜冒泡啦！加满碎冰和海盐，烦恼一口喝光光！”", "visualSpec": "体型比例 0.85×｜海盐浅青蓝绒毛×柠檬白花纹，透明感调酒背心、柠檬吸管与气泡饮。", "artPng": "assets/art/species_v2/nbb-19-soda.webp", "artWebp": "assets/art/species_v2/nbb-19-soda.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-20-ramen", "num": 20, "code": "NBB-20", "tribe": "gourmet", "tribeName": "美味与甜品族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "蜜糖烘焙街", "themeHex": "#D96F55", "name": "拉面掌柜卜卜", "codename": "Ramen", "archetype": "元气管家派", "stats": {"energy": 85, "logic": 66, "calm": 74}, "scale": "1.2×", "colorDna": "暖麦小麦色 × 酱油红棕", "surfaceRole": "深夜食堂经营小游戏", "voiceLine": "“久等了！浓汤熬足了六小时，先喝一口热汤暖暖胃吧！”", "visualSpec": "体型比例 1.2×｜暖麦小麦色绒毛×酱油红棕花纹，日式藏青半缠围裙、头巾与热气拉面。", "artPng": "assets/art/species_v2/nbb-20-ramen.webp", "artWebp": "assets/art/species_v2/nbb-20-ramen.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-21-truffle", "num": 21, "code": "NBB-21", "tribe": "gourmet", "tribeName": "美味与甜品族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "蜜糖烘焙街", "themeHex": "#D96F55", "name": "黑巧松露卜卜", "codename": "Truffle", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "0.95×", "colorDna": "浓郁可可棕 × 鎏金香槟", "surfaceRole": "咖啡馆 / 烘焙合成小游戏", "voiceLine": "“可可比例差百分之二口感就完全不同，这一次刚刚好。”", "visualSpec": "体型比例 0.95×｜浓郁可可棕绒毛×鎏金香槟花纹，法式勃艮第丝绒西装与金箔点缀。", "artPng": "assets/art/species_v2/nbb-21-truffle.webp", "artWebp": "assets/art/species_v2/nbb-21-truffle.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-22-waffle", "num": 22, "code": "NBB-22", "tribe": "gourmet", "tribeName": "美味与甜品族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "蜜糖烘焙街", "themeHex": "#D96F55", "name": "蜜糖华夫卜卜", "codename": "Waffle", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "1.1×", "colorDna": "蜂蜜金橙 × 焙烤棕", "surfaceRole": "蜂蜜工坊 / 消除小游戏", "voiceLine": "“刚出炉还脆脆的华夫饼，淋上满满一勺蜂蜜分你一半！”", "visualSpec": "体型比例 1.1×｜蜂蜜金橙绒毛×焙烤棕花纹，华夫格纹理小斗篷、黄油块与蜂蜜罐。", "artPng": "assets/art/species_v2/nbb-22-waffle.webp", "artWebp": "assets/art/species_v2/nbb-22-waffle.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-23-onigiri", "num": 23, "code": "NBB-23", "tribe": "gourmet", "tribeName": "美味与甜品族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "蜜糖烘焙街", "themeHex": "#D96F55", "name": "饭团便当卜卜", "codename": "Bento", "archetype": "深夜慢游派", "stats": {"energy": 32, "logic": 62, "calm": 95}, "scale": "0.75×", "colorDna": "米团纯白 × 海苔墨绿", "surfaceRole": "今天吃什么 / 探店收藏小程序", "voiceLine": "“唔……今天中午吃照烧鸡腿饭还是三文鱼饭团呢……”", "visualSpec": "体型比例 0.75×｜米团纯白绒毛×海苔墨绿花纹，三角海苔头巾、便当格纹围裙与木勺。", "artPng": "assets/art/species_v2/nbb-23-onigiri.webp", "artWebp": "assets/art/species_v2/nbb-23-onigiri.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-24-taro", "num": 24, "code": "NBB-24", "tribe": "gourmet", "tribeName": "美味与甜品族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "蜜糖烘焙街", "themeHex": "#D96F55", "name": "芋泥波波卜卜", "codename": "Taro", "archetype": "松弛禅意派", "stats": {"energy": 28, "logic": 72, "calm": 96}, "scale": "0.85×", "colorDna": "香芋奶紫 × 黑糖珍珠黑", "surfaceRole": "奶茶记录 / 甜品打卡小程序", "voiceLine": "“少冰三分甜加双倍芋泥波波，这是今天的快乐续命水。”", "visualSpec": "体型比例 0.85×｜香芋奶紫绒毛×黑糖珍珠黑花纹，奶茶杯背带裤与黑糖波波配饰。", "artPng": "assets/art/species_v2/nbb-24-taro.webp", "artWebp": "assets/art/species_v2/nbb-24-taro.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-25-gardener", "num": 25, "code": "NBB-25", "tribe": "nature", "tribeName": "自然与森海族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "翠屿珊瑚湾", "themeHex": "#3A8F5C", "name": "森屿园丁卜卜", "codename": "Moss", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "1.0×", "colorDna": "抹茶薄荷绿 × 奶油白", "surfaceRole": "星莓农场 / 岛屿种田经营", "voiceLine": "“早起给星莓苗浇过露水啦，这篮果子刚好够烤一盘派。”", "visualSpec": "体型比例 1.0×｜抹茶薄荷绿绒毛×奶油白花纹，嫩芽头饰、园丁背带裤与星莓竹篮。", "artPng": "assets/art/species_v2/nbb-25-gardener.webp", "artWebp": "assets/art/species_v2/nbb-25-gardener.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-26-jelly", "num": 26, "code": "NBB-26", "tribe": "nature", "tribeName": "自然与森海族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "翠屿珊瑚湾", "themeHex": "#3A8F5C", "name": "深海水母卜卜", "codename": "Jelly", "archetype": "深夜慢游派", "stats": {"energy": 32, "logic": 62, "calm": 95}, "scale": "0.8×", "colorDna": "浅冰海蓝 × 暮夜靛蓝", "surfaceRole": "深海探索 / 治愈放置小游戏", "voiceLine": "“跟着海流慢慢飘着就好，海底的星光从不催任何人。”", "visualSpec": "体型比例 0.8×｜浅冰海蓝绒毛×暮夜靛蓝花纹，半透明幻彩水母伞帽与欧根纱流光长裙。", "artPng": "assets/art/species_v2/nbb-26-jelly.webp", "artWebp": "assets/art/species_v2/nbb-26-jelly.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-27-mushroom", "num": 27, "code": "NBB-27", "tribe": "nature", "tribeName": "自然与森海族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "翠屿珊瑚湾", "themeHex": "#3A8F5C", "name": "蘑菇游侠卜卜", "codename": "Truffle", "archetype": "好奇收藏派", "stats": {"energy": 76, "logic": 64, "calm": 78}, "scale": "0.75×", "colorDna": "森林栗褐 × 蘑菇斑点红", "surfaceRole": "森林寻宝 / 合成图鉴小游戏", "voiceLine": "“嘘——这棵老树根下面藏着一颗会发光的小菌菇！”", "visualSpec": "体型比例 0.75×｜森林栗褐绒毛×蘑菇斑点红花纹，超大红白波点蘑菇帽与树叶斗篷。", "artPng": "assets/art/species_v2/nbb-27-mushroom.webp", "artWebp": "assets/art/species_v2/nbb-27-mushroom.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-28-diver", "num": 28, "code": "NBB-28", "tribe": "nature", "tribeName": "自然与森海族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "翠屿珊瑚湾", "themeHex": "#3A8F5C", "name": "珊瑚潜水卜卜", "codename": "Coral", "archetype": "热血行动派", "stats": {"energy": 94, "logic": 48, "calm": 56}, "scale": "1.05×", "colorDna": "暖珊瑚粉橘 × 深海碧青", "surfaceRole": "海洋钓鱼 / 潜水收集小游戏", "voiceLine": "“下潜到珊瑚礁三号区！今天一定要捞到发光海星！”", "visualSpec": "体型比例 1.05×｜暖珊瑚粉橘绒毛×深海碧青花纹，复古潜水服、蛙镜与氧气星瓶。", "artPng": "assets/art/species_v2/nbb-28-diver.webp", "artWebp": "assets/art/species_v2/nbb-28-diver.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-29-cloudsheep", "num": 29, "code": "NBB-29", "tribe": "nature", "tribeName": "自然与森海族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "翠屿珊瑚湾", "themeHex": "#3A8F5C", "name": "云朵绒羊卜卜", "codename": "Fluff", "archetype": "松弛禅意派", "stats": {"energy": 28, "logic": 72, "calm": 96}, "scale": "1.45×", "colorDna": "云朵软白 × 天空柔蓝", "surfaceRole": "天气穿搭 / 晴雨预报小程序", "voiceLine": "“今天的云层厚厚的像棉花被，出门带一把晴雨伞刚刚好。”", "visualSpec": "体型比例 1.45×｜云朵软白超厚卷毛×天空柔蓝花纹，小羊角、晴天娃娃挂饰与云绒围脖。", "artPng": "assets/art/species_v2/nbb-29-cloudsheep.webp", "artWebp": "assets/art/species_v2/nbb-29-cloudsheep.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-30-penguin", "num": 30, "code": "NBB-30", "tribe": "nature", "tribeName": "自然与森海族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "翠屿珊瑚湾", "themeHex": "#3A8F5C", "name": "极地企鹅卜卜", "codename": "Puffin", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "0.95×", "colorDna": "冰川灰蓝 × 暖阳鹅黄", "surfaceRole": "滑雪滑冰 / 雪球大战小游戏", "voiceLine": "“雪球已经搓得圆滚滚的啦，不过……舍不得砸痛你呢。”", "visualSpec": "体型比例 0.95×｜冰川灰蓝绒毛×暖阳鹅黄花纹，胖企鹅造型厚羽绒兜帽与雪地靴。", "artPng": "assets/art/species_v2/nbb-30-penguin.webp", "artWebp": "assets/art/species_v2/nbb-30-penguin.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-31-cactus", "num": 31, "code": "NBB-31", "tribe": "nature", "tribeName": "自然与森海族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "翠屿珊瑚湾", "themeHex": "#3A8F5C", "name": "仙人掌卜卜", "codename": "Prickle", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "0.9×", "colorDna": "沙砾米黄 × 仙人掌翠绿", "surfaceRole": "每日喝水 / 荒漠旅途小程序", "voiceLine": "“哪怕走在沙漠里也要按时补水！来，干了这一壶星露。”", "visualSpec": "体型比例 0.9×｜沙砾米黄毛绒×仙人掌翠绿花纹，头顶桃红花、针织披风与西部牛仔巾。", "artPng": "assets/art/species_v2/nbb-31-cactus.webp", "artWebp": "assets/art/species_v2/nbb-31-cactus.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-32-sunflower", "num": 32, "code": "NBB-32", "tribe": "nature", "tribeName": "自然与森海族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "翠屿珊瑚湾", "themeHex": "#3A8F5C", "name": "向日葵卜卜", "codename": "SunnyF", "archetype": "元气管家派", "stats": {"energy": 85, "logic": 66, "calm": 74}, "scale": "1.0×", "colorDna": "向日葵亮黄 × 嫩草绿", "surfaceRole": "晨间打卡 / 微习惯小程序", "voiceLine": "“早安！今天也要像向日葵一样把脸朝向亮晶晶的地方！”", "visualSpec": "体型比例 1.0×｜向日葵亮黄绒毛×嫩草绿花纹，向日葵花瓣头套与太阳浇水壶。", "artPng": "assets/art/species_v2/nbb-32-sunflower.webp", "artWebp": "assets/art/species_v2/nbb-32-sunflower.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-33-wizard", "num": 33, "code": "NBB-33", "tribe": "arcane", "tribeName": "奇幻与魔法族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星穹秘境塔", "themeHex": "#6E5AC4", "name": "星穹法师卜卜", "codename": "Arcana", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "1.2×", "colorDna": "午夜星蓝 × 鎏金星尘", "surfaceRole": "魔法合成 / 咒语解谜小游戏", "voiceLine": "“两条星轨咒语交汇在一起，正好炼出一颗稀有的星穹结晶。”", "visualSpec": "体型比例 1.2×｜午夜星蓝绒毛×鎏金星尘花纹，超大歪尖星空魔法帽与水晶法杖。", "artPng": "assets/art/species_v2/nbb-33-wizard.webp", "artWebp": "assets/art/species_v2/nbb-33-wizard.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-34-dragon", "num": 34, "code": "NBB-34", "tribe": "arcane", "tribeName": "奇幻与魔法族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星穹秘境塔", "themeHex": "#6E5AC4", "name": "龙鳞骑士卜卜", "codename": "Draco", "archetype": "热血行动派", "stats": {"energy": 94, "logic": 48, "calm": 56}, "scale": "1.3×", "colorDna": "翡翠深绿 × 骑士亮银", "surfaceRole": "轻 RPG / 勇者闯关小游戏", "voiceLine": "“别怕前面的迷雾！有本龙骑士的星盾挡着，尽管往前冲！”", "visualSpec": "体型比例 1.3×｜翡翠深绿绒毛×骑士亮银花纹，小龙角、亮银胸甲、红披风与圆盾。", "artPng": "assets/art/species_v2/nbb-34-dragon.webp", "artWebp": "assets/art/species_v2/nbb-34-dragon.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-35-phantom", "num": 35, "code": "NBB-35", "tribe": "arcane", "tribeName": "奇幻与魔法族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星穹秘境塔", "themeHex": "#6E5AC4", "name": "幽灵怪盗卜卜", "codename": "Phantom", "archetype": "古灵精怪派", "stats": {"energy": 86, "logic": 54, "calm": 70}, "scale": "1.05×", "colorDna": "幽月苍白 × 暗夜深紫", "surfaceRole": "捉迷藏 / 密室逃脱小游戏", "voiceLine": "“今晚零点整，我要偷走你藏在桌面角落里的全部烦恼啦！”", "visualSpec": "体型比例 1.05×｜幽月苍白绒毛×暗夜深紫花纹，怪盗高礼帽、单片眼罩与幽灵披风。", "artPng": "assets/art/species_v2/nbb-35-phantom.webp", "artWebp": "assets/art/species_v2/nbb-35-phantom.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-36-tarot", "num": 36, "code": "NBB-36", "tribe": "arcane", "tribeName": "奇幻与魔法族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星穹秘境塔", "themeHex": "#6E5AC4", "name": "塔罗旅人卜卜", "codename": "Tarot", "archetype": "深夜慢游派", "stats": {"energy": 32, "logic": 62, "calm": 95}, "scale": "1.15×", "colorDna": "勃艮第酒红 × 玫瑰金", "surfaceRole": "卡牌构筑（DBG）小游戏", "voiceLine": "“牌堆洗了三遍，这张‘星辰逆转’偏偏自己跳到了最上面。”", "visualSpec": "体型比例 1.15×｜勃艮第酒红绒毛×玫瑰金花纹，异瞳、流苏织锦披肩与三张悬浮塔罗牌。", "artPng": "assets/art/species_v2/nbb-36-tarot.webp", "artWebp": "assets/art/species_v2/nbb-36-tarot.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-37-angel", "num": 37, "code": "NBB-37", "tribe": "arcane", "tribeName": "奇幻与魔法族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星穹秘境塔", "themeHex": "#6E5AC4", "name": "星翼天使卜卜", "codename": "Seraph", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "1.15×", "colorDna": "纯白英长绒 × 圣光淡金", "surfaceRole": "情绪治愈 / 许愿瓶小程序", "voiceLine": "“把难过的事情轻轻交给我保管吧，明天醒来会变轻一点。”", "visualSpec": "体型比例 1.15×｜白色英国长毛猫原型：超圆润发腮大脸、浓密顺滑纯白长绒毛与华丽白色颈部大围脖、厚圆小耳、超大蓬松白羽长尾；淡金星光额头云纹与双眉点、背后发光羽毛星翼与头顶星光环。", "artPng": "assets/art/species_v2/nbb-37-angel.webp", "artWebp": "assets/art/species_v2/nbb-37-angel.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-38-imp", "num": 38, "code": "NBB-38", "tribe": "arcane", "tribeName": "奇幻与魔法族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星穹秘境塔", "themeHex": "#6E5AC4", "name": "小恶魔卜卜", "codename": "Imp", "archetype": "古灵精怪派", "stats": {"energy": 86, "logic": 54, "calm": 70}, "scale": "0.9×", "colorDna": "暗莓深红 × 炭黑灰", "surfaceRole": "大富翁 / 派对整蛊小游戏", "voiceLine": "“嘻嘻，这次掷到六点就要把你的通行费翻倍咯！”", "visualSpec": "体型比例 0.9×｜暗莓深红绒毛×炭黑灰花纹，小恶魔弯角、暗黑小马甲与魔法骰子。", "artPng": "assets/art/species_v2/nbb-38-imp.webp", "artWebp": "assets/art/species_v2/nbb-38-imp.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-39-mirror", "num": 39, "code": "NBB-39", "tribe": "arcane", "tribeName": "奇幻与魔法族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星穹秘境塔", "themeHex": "#6E5AC4", "name": "镜中假面卜卜", "codename": "Mirage", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "1.15×", "colorDna": "冷银铂灰 × 幻彩靛紫", "surfaceRole": "镜像视错觉解谜小游戏", "voiceLine": "“镜子里的方向和现实恰好相反，再看一眼就会发现破绽。”", "visualSpec": "体型比例 1.15×｜冷银铂灰绒毛×幻彩靛紫花纹，半边星辰水晶假面与悬浮三棱镜。", "artPng": "assets/art/species_v2/nbb-39-mirror.webp", "artWebp": "assets/art/species_v2/nbb-39-mirror.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-40-alchemist", "num": 40, "code": "NBB-40", "tribe": "arcane", "tribeName": "奇幻与魔法族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "星穹秘境塔", "themeHex": "#6E5AC4", "name": "炼金学徒卜卜", "codename": "Alchemist", "archetype": "好奇收藏派", "stats": {"energy": 76, "logic": 64, "calm": 78}, "scale": "0.95×", "colorDna": "药水翠绿 × 紫铜橙", "surfaceRole": "物品炼金 / 合成图鉴小游戏", "voiceLine": "“加了三滴星露以后居然冒出彩虹泡泡了！快记进配方书！”", "visualSpec": "体型比例 0.95×｜药水翠绿绒毛×紫铜橙花纹，挂满发光魔药瓶的皮围裙与冒泡烧瓶。", "artPng": "assets/art/species_v2/nbb-40-alchemist.webp", "artWebp": "assets/art/species_v2/nbb-40-alchemist.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-41-graffiti", "num": 41, "code": "NBB-41", "tribe": "street", "tribeName": "街头与潮玩族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "霓虹滑板场", "themeHex": "#3B825E", "name": "涂鸦卜卜", "codename": "Graffiti", "archetype": "古灵精怪派", "stats": {"energy": 86, "logic": 54, "calm": 70}, "scale": "1.25×", "colorDna": "炭灰烟黑 × 荧光青绿", "surfaceRole": "涂鸦创作 / 贴纸手账小程序", "voiceLine": "“这面空白墙太单调了，喷两颗荧光星星上去才够酷！”", "visualSpec": "体型比例 1.25×｜炭灰烟黑绒毛×荧光青绿花纹，猞猁毛簇耳、Oversize涂鸦卫衣与喷漆罐。", "artPng": "assets/art/species_v2/nbb-41-graffiti.webp", "artWebp": "assets/art/species_v2/nbb-41-graffiti.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-42-vinyl", "num": 42, "code": "NBB-42", "tribe": "street", "tribeName": "街头与潮玩族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "霓虹滑板场", "themeHex": "#3B825E", "name": "黑胶DJ卜卜", "codename": "Spin", "archetype": "热血行动派", "stats": {"energy": 94, "logic": 48, "calm": 56}, "scale": "1.15×", "colorDna": "电音玫粉 × 暗夜紫黑", "surfaceRole": "音乐节奏点按小游戏", "voiceLine": "“Drop 就要来了！跟上这个 128 BPM 的星光鼓点别掉拍！”", "visualSpec": "体型比例 1.15×｜电音玫粉绒毛×暗夜紫黑花纹，发光大耳罩耳机、机能马甲与黑胶打碟机。", "artPng": "assets/art/species_v2/nbb-42-vinyl.webp", "artWebp": "assets/art/species_v2/nbb-42-vinyl.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-43-raincoat", "num": 43, "code": "NBB-43", "tribe": "street", "tribeName": "街头与潮玩族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "霓虹滑板场", "themeHex": "#3B825E", "name": "雨衣卜卜", "codename": "Puddle", "archetype": "松弛禅意派", "stats": {"energy": 28, "logic": 72, "calm": 96}, "scale": "0.8×", "colorDna": "亮柠檬黄 × 天空钴蓝", "surfaceRole": "听雨互动 / 放松放置小游戏", "voiceLine": "“下雨天穿好小雨靴出门踩水坑，啪嗒啪嗒听起来超治愈！”", "visualSpec": "体型比例 0.8×｜亮柠檬黄绒毛×天空钴蓝花纹，半透明 PVC 猫耳雨衣与蓝色小雨靴。", "artPng": "assets/art/species_v2/nbb-43-raincoat.webp", "artWebp": "assets/art/species_v2/nbb-43-raincoat.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-44-knit", "num": 44, "code": "NBB-44", "tribe": "street", "tribeName": "街头与潮玩族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "霓虹滑板场", "themeHex": "#3B825E", "name": "毛线针织卜卜", "codename": "Knit", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "1.0×", "colorDna": "燕麦暖米 × 砖红焦糖", "surfaceRole": "织梦拼图 / 编织解压小游戏", "voiceLine": "“一针一线慢慢织完这条围巾，冬天摸起来肯定特别暖和。”", "visualSpec": "体型比例 1.0×｜燕麦暖米绒毛×砖红焦糖花纹，粗毛线手工拼色开衫与编织斜挎包。", "artPng": "assets/art/species_v2/nbb-44-knit.webp", "artWebp": "assets/art/species_v2/nbb-44-knit.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-45-denim", "num": 45, "code": "NBB-45", "tribe": "street", "tribeName": "街头与潮玩族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "霓虹滑板场", "themeHex": "#3B825E", "name": "牛仔摄影卜卜", "codename": "Snap", "archetype": "好奇收藏派", "stats": {"energy": 76, "logic": 64, "calm": 78}, "scale": "1.1×", "colorDna": "丹宁浅蓝 × 复古焦糖棕", "surfaceRole": "旅行清单 / 照片日记小程序", "voiceLine": "“别动别动！刚刚那束斜照进巷子里的夕阳太好看了，咔嚓！”", "visualSpec": "体型比例 1.1×｜丹宁浅蓝绒毛×复古焦糖棕花纹，水洗牛仔外套、渔夫帽与复古相机。", "artPng": "assets/art/species_v2/nbb-45-denim.webp", "artWebp": "assets/art/species_v2/nbb-45-denim.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-46-boxer", "num": 46, "code": "NBB-46", "tribe": "street", "tribeName": "街头与潮玩族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "霓虹滑板场", "themeHex": "#3B825E", "name": "热血拳击卜卜", "codename": "Champ", "archetype": "热血行动派", "stats": {"energy": 94, "logic": 48, "calm": 56}, "scale": "1.15×", "colorDna": "烈焰正红 × 纯白星纹", "surfaceRole": "久坐拉伸 / 运动健身打卡", "voiceLine": "“别驼背啦！站起来跟我一起挥十下轻拳，浑身立刻通畅！”", "visualSpec": "体型比例 1.15×｜烈焰正红绒毛×纯白星纹花纹，白色拳击额带、拳击短裤与大拳套。", "artPng": "assets/art/species_v2/nbb-46-boxer.webp", "artWebp": "assets/art/species_v2/nbb-46-boxer.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-47-ballet", "num": 47, "code": "NBB-47", "tribe": "street", "tribeName": "街头与潮玩族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "霓虹滑板场", "themeHex": "#3B825E", "name": "芭蕾丝带卜卜", "codename": "Ribbon", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "1.15×", "colorDna": "樱花淡粉 × 玫瑰金棕", "surfaceRole": "体态打卡 / 优雅生活小程序", "voiceLine": "“肩膀放松沉下去，背挺直一点，每一步都走得轻盈好看。”", "visualSpec": "体型比例 1.15×｜樱花淡粉绒毛×玫瑰金棕花纹，长丝带绕耳、多层薄纱芭蕾裙与舞鞋。", "artPng": "assets/art/species_v2/nbb-47-ballet.webp", "artWebp": "assets/art/species_v2/nbb-47-ballet.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-48-candy", "num": 48, "code": "NBB-48", "tribe": "street", "tribeName": "街头与潮玩族", "track": "minigame", "trackLabel": "微信小游戏", "habitat": "霓虹滑板场", "themeHex": "#3B825E", "name": "泡泡甜心卜卜", "codename": "PopCandy", "archetype": "古灵精怪派", "stats": {"energy": 86, "logic": 54, "calm": 70}, "scale": "0.9×", "colorDna": "粉紫糖果 × 冰荷蓝", "surfaceRole": "泡泡龙 / 休闲弹射小游戏", "voiceLine": "“哇哦——我吹出来的彩色糖果泡泡比我脸还要大啦！”", "visualSpec": "体型比例 0.9×｜粉紫糖果绒毛×冰荷蓝花纹，双丸子发包、糖果泡泡裙与彩虹泡泡。", "artPng": "assets/art/species_v2/nbb-48-candy.webp", "artWebp": "assets/art/species_v2/nbb-48-candy.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-49-pajama", "num": 49, "code": "NBB-49", "tribe": "cozy", "tribeName": "居家与睡衣族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "云朵晚安屋", "themeHex": "#7B6AA8", "name": "梦雾睡衣卜卜", "codename": "NebulaP", "archetype": "深夜慢游派", "stats": {"energy": 32, "logic": 62, "calm": 95}, "scale": "1.0×", "colorDna": "柔和薰衣草紫 × 星夜深紫", "surfaceRole": "夜游挂机 / 睡前放空小程序", "voiceLine": "“月亮还没睡醒，不如先把烦恼放在星云枕头上。”", "visualSpec": "体型比例 1.0×｜柔和薰衣草紫绒毛×星夜深紫花纹，星空法兰绒睡衣、弯月发卡与星云枕。", "artPng": "assets/art/species_v2/nbb-49-pajama.webp", "artWebp": "assets/art/species_v2/nbb-49-pajama.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-50-dino", "num": 50, "code": "NBB-50", "tribe": "cozy", "tribeName": "居家与睡衣族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "云朵晚安屋", "themeHex": "#7B6AA8", "name": "恐龙睡衣卜卜", "codename": "Dino", "archetype": "古灵精怪派", "stats": {"energy": 86, "logic": 54, "calm": 70}, "scale": "1.05×", "colorDna": "暖奶黄 × 薄荷恐龙绿", "surfaceRole": "桌面小组件 / 情侣互动皮肤", "voiceLine": "“嗷呜——别看我穿着小恐龙睡衣，咬起坏情绪来可凶了！”", "visualSpec": "体型比例 1.05×｜暖奶黄绒毛×薄荷恐龙绿花纹，珊瑚绒恐龙连体兜帽睡衣。", "artPng": "assets/art/species_v2/nbb-50-dino.webp", "artWebp": "assets/art/species_v2/nbb-50-dino.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-51-box", "num": 51, "code": "NBB-51", "tribe": "cozy", "tribeName": "居家与睡衣族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "云朵晚安屋", "themeHex": "#7B6AA8", "name": "纸箱宅猫卜卜", "codename": "Cardboard", "archetype": "松弛禅意派", "stats": {"energy": 28, "logic": 72, "calm": 96}, "scale": "0.8×", "colorDna": "小鹿色加白卷毛 × 暖鹿肉桂褐", "surfaceRole": "Nebubu Widget · 快捷悬浮入口", "voiceLine": "“外面的风好大……我就窝在纸箱里，你需要的时候随时叫我探头！”", "visualSpec": "体型比例 0.8×｜小鹿色加白德文卷毛猫原型：标志性超大低置精灵/蝙蝠大耳、短而起伏的细腻波浪卷绒毛、娇小灵动身材、温暖小鹿色配纯白双色面颊胸口与小爪；小鹿肉桂色额头云纹与双眉点，窝在贴满星形胶带的牛皮纸箱里探头卖萌。", "artPng": "assets/art/species_v2/nbb-51-box.webp", "artWebp": "assets/art/species_v2/nbb-51-box.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-52-blanket", "num": 52, "code": "NBB-52", "tribe": "cozy", "tribeName": "居家与睡衣族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "云朵晚安屋", "themeHex": "#7B6AA8", "name": "毛毯卷卷卜卜", "codename": "Burrito", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "0.95×", "colorDna": "奶茶浅棕 × 奶酪米白", "surfaceRole": "情绪树洞 / 心情日历小程序", "voiceLine": "“冷的话就一起钻进毛毯卷里，喝一口热可可慢慢说给我听。”", "visualSpec": "体型比例 0.95×｜奶茶浅棕绒毛×奶酪米白花纹，格纹羊羔绒厚毛毯卷与热可可杯。", "artPng": "assets/art/species_v2/nbb-52-blanket.webp", "artWebp": "assets/art/species_v2/nbb-52-blanket.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-53-bathrobe", "num": 53, "code": "NBB-53", "tribe": "cozy", "tribeName": "居家与睡衣族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "云朵晚安屋", "themeHex": "#7B6AA8", "name": "云朵浴袍卜卜", "codename": "Spa", "archetype": "元气管家派", "stats": {"energy": 85, "logic": 66, "calm": 74}, "scale": "1.0×", "colorDna": "灰蓝云白 × 泡泡青", "surfaceRole": "晚间护肤 / 睡前流程小程序", "voiceLine": "“洗完热水澡擦干头发啦，今晚的睡前护肤步骤也要认认真真做完！”", "visualSpec": "体型比例 1.0×｜灰蓝云白绒毛×泡泡青花纹，华夫格白浴袍、干发扭巾与小黄鸭。", "artPng": "assets/art/species_v2/nbb-53-bathrobe.webp", "artWebp": "assets/art/species_v2/nbb-53-bathrobe.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-54-alarm", "num": 54, "code": "NBB-54", "tribe": "cozy", "tribeName": "居家与睡衣族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "云朵晚安屋", "themeHex": "#7B6AA8", "name": "赖床闹钟卜卜", "codename": "Snooze", "archetype": "深夜慢游派", "stats": {"energy": 32, "logic": 62, "calm": 95}, "scale": "0.85×", "colorDna": "蜜桃浅橘 × 晨雾紫", "surfaceRole": "温柔闹钟 / 晨间起床小程序", "voiceLine": "“再赖五分钟……好吧好吧，太阳晒到尾巴了，我们一起伸懒腰起床。”", "visualSpec": "体型比例 0.85×｜蜜桃浅橘绒毛×晨雾紫花纹，歪戴睡眠眼罩与按着小闹钟的赖床姿。", "artPng": "assets/art/species_v2/nbb-54-alarm.webp", "artWebp": "assets/art/species_v2/nbb-54-alarm.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-55-mailbox", "num": 55, "code": "NBB-55", "tribe": "cozy", "tribeName": "居家与睡衣族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "云朵晚安屋", "themeHex": "#7B6AA8", "name": "树洞邮筒卜卜", "codename": "Whisper", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "1.0×", "colorDna": "原木浅棕 × 森林苔绿", "surfaceRole": "烦恼粉碎机 / 私密树洞小程序", "voiceLine": "“不想对别人说的心事就折成纸条投进来，我这只树洞永远替你保密。”", "visualSpec": "体型比例 1.0×｜原木浅棕绒毛×森林苔绿花纹，森系麻花毛衣与发光玻璃许愿信箱。", "artPng": "assets/art/species_v2/nbb-55-mailbox.webp", "artWebp": "assets/art/species_v2/nbb-55-mailbox.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-56-lamp", "num": 56, "code": "NBB-56", "tribe": "cozy", "tribeName": "居家与睡衣族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "云朵晚安屋", "themeHex": "#7B6AA8", "name": "星灯夜读卜卜", "codename": "Fireside", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "1.05×", "colorDna": "暖雾灰褐 × 琥珀暖金", "surfaceRole": "读书摘录 / 睡前阅读小程序", "voiceLine": "“夜深之后只开一盏小台灯看几页书，世界立刻就安静下来了。”", "visualSpec": "体型比例 1.05×｜暖雾灰褐绒毛×琥珀暖金花纹，灯芯绒毛衣、圆框眼镜与暖光台灯。", "artPng": "assets/art/species_v2/nbb-56-lamp.webp", "artWebp": "assets/art/species_v2/nbb-56-lamp.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-57-invest", "num": 57, "code": "NBB-57", "tribe": "academy", "tribeName": "职业与学院族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "星屿学院港", "themeHex": "#4A3F8F", "name": "观星金融卜卜", "codename": "Oracle", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "1.1×", "colorDna": "经典暖米灰 × 深海藏青", "surfaceRole": "Nebubu Invest · 投资工作台", "voiceLine": "“别被市场噪音吓到，我把复杂波动拆成你能看懂的线条了。”", "visualSpec": "体型比例 1.1×｜经典暖米灰绒毛×深海藏青花纹，深蓝西装马甲与发光趋势面板。", "artPng": "assets/art/species_v2/nbb-57-invest.webp", "artWebp": "assets/art/species_v2/nbb-57-invest.webp", "liveHref": "https://invest.gnar127.com/", "hasArt": true},
+          {"id": "nbb-58-diary", "num": 58, "code": "NBB-58", "tribe": "academy", "tribeName": "职业与学院族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "星屿学院港", "themeHex": "#4A3F8F", "name": "拾忆史官卜卜", "codename": "Chronicler", "archetype": "细腻共情派", "stats": {"energy": 56, "logic": 70, "calm": 90}, "scale": "1.0×", "colorDna": "羊皮浅米 × 鼠尾草深绿", "surfaceRole": "Nebubu Diary · 交易决策日记", "voiceLine": "“每一次犹豫和决定我都帮你记在日历里，下次开仓前我们一起翻看。”", "visualSpec": "体型比例 1.0×｜羊皮浅米绒毛×鼠尾草深绿花纹，学院风针织马甲与皮面日记本。", "artPng": "assets/art/species_v2/nbb-58-diary.webp", "artWebp": "assets/art/species_v2/nbb-58-diary.webp", "liveHref": "diary/index.html", "hasArt": true},
+          {"id": "nbb-59-painter", "num": 59, "code": "NBB-59", "tribe": "academy", "tribeName": "职业与学院族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "星屿学院港", "themeHex": "#4A3F8F", "name": "贝雷画家卜卜", "codename": "Muse", "archetype": "好奇收藏派", "stats": {"energy": 76, "logic": 64, "calm": 78}, "scale": "1.05×", "colorDna": "莫兰迪灰蓝 × 暖杏橙", "surfaceRole": "Nebubu Notes · 灵感手账笔记", "voiceLine": "“刚才脑海里闪过的那一点亮色很特别，趁没褪色先画下来！”", "visualSpec": "体型比例 1.05×｜莫兰迪灰蓝绒毛×暖杏橙花纹，羊毛贝雷帽、颜料围裙与星光画笔。", "artPng": "assets/art/species_v2/nbb-59-painter.webp", "artWebp": "assets/art/species_v2/nbb-59-painter.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-60-detective", "num": 60, "code": "NBB-60", "tribe": "academy", "tribeName": "职业与学院族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "星屿学院港", "themeHex": "#4A3F8F", "name": "侦探卜卜", "codename": "Detective", "archetype": "冷静推演派", "stats": {"energy": 44, "logic": 95, "calm": 68}, "scale": "1.0×", "colorDna": "焦糖褐 × 可可深棕", "surfaceRole": "物品收纳定位 / 找茬解谜", "voiceLine": "“细节全都藏在角落里——钥匙一定就在那个玄关竹篮旁边！”", "visualSpec": "体型比例 1.0×｜焦糖褐绒毛×可可深棕花纹，英伦千鸟格呢子风衣、猎鹿帽与放大镜。", "artPng": "assets/art/species_v2/nbb-60-detective.webp", "artWebp": "assets/art/species_v2/nbb-60-detective.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-61-postman", "num": 61, "code": "NBB-61", "tribe": "academy", "tribeName": "职业与学院族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "星屿学院港", "themeHex": "#4A3F8F", "name": "星际邮差卜卜", "codename": "Sunny", "archetype": "元气管家派", "stats": {"energy": 85, "logic": 66, "calm": 74}, "scale": "1.05×", "colorDna": "复古邮局绿 × 奶油亮黄", "surfaceRole": "Nebubu Daily · 每日提醒清单", "voiceLine": "“早安！今天的待办清单与星光信件准时送到，咱们只挑最重要的做！”", "visualSpec": "体型比例 1.05×｜复古邮局绿绒毛×奶油亮黄花纹，邮差制服帽与装满星信的邮包。", "artPng": "assets/art/species_v2/nbb-61-postman.webp", "artWebp": "assets/art/species_v2/nbb-61-postman.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-62-magician", "num": 62, "code": "NBB-62", "tribe": "academy", "tribeName": "职业与学院族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "星屿学院港", "themeHex": "#4A3F8F", "name": "魔术师卜卜", "codename": "Presto", "archetype": "古灵精怪派", "stats": {"energy": 86, "logic": 54, "calm": 70}, "scale": "1.2×", "colorDna": "优雅丝绒黑 × 猩红玫瑰", "surfaceRole": "思维导图 / 灵感抽卡小程序", "voiceLine": "“注意看我的左爪——三、二、一，整片灵感卡组都变出来啦！”", "visualSpec": "体型比例 1.2×｜优雅丝绒黑绒毛×猩红玫瑰花纹，魔术高礼帽、红衬里燕尾服与飞牌。", "artPng": "assets/art/species_v2/nbb-62-magician.webp", "artWebp": "assets/art/species_v2/nbb-62-magician.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-63-scholar", "num": 63, "code": "NBB-63", "tribe": "academy", "tribeName": "职业与学院族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "星屿学院港", "themeHex": "#4A3F8F", "name": "词卡学霸卜卜", "codename": "Flash", "archetype": "热血行动派", "stats": {"energy": 94, "logic": 48, "calm": 56}, "scale": "0.95×", "colorDna": "学院浅灰 × 亮金琥珀", "surfaceRole": "碎片背单词 / 错题复习小程序", "voiceLine": "“这个知识点你已经连对五次啦！再刷三张闪卡就解锁今日成就！”", "visualSpec": "体型比例 0.95×｜学院浅灰绒毛×亮金琥珀花纹，闪电发卡、学院西装与发光记忆闪卡。", "artPng": "assets/art/species_v2/nbb-63-scholar.webp", "artWebp": "assets/art/species_v2/nbb-63-scholar.webp", "liveHref": null, "hasArt": true},
+          {"id": "nbb-64-architect", "num": 64, "code": "NBB-64", "tribe": "academy", "tribeName": "职业与学院族", "track": "miniprogram", "trackLabel": "微信小程序", "habitat": "星屿学院港", "themeHex": "#4A3F8F", "name": "星筑师卜卜", "codename": "Archon", "archetype": "元气管家派", "stats": {"energy": 85, "logic": 66, "calm": 74}, "scale": "1.3×", "colorDna": "蓝图深青蓝 × 亮橙安全色", "surfaceRole": "Nebubu 星屿大世界总建筑师", "voiceLine": "“从八座文明岛屿到每一只星卜卜的小屋，星屿大世界的蓝图已经铺开啦！”", "visualSpec": "体型比例 1.3×｜蓝图深青蓝绒毛×亮橙安全色花纹，工程安全帽、蓝图卷筒与星屿微缩沙盘。", "artPng": "assets/art/species_v2/nbb-64-architect.webp", "artWebp": "assets/art/species_v2/nbb-64-architect.webp", "liveHref": null, "hasArt": true}
         ]
       };
 
       let tribes = FALLBACK.tribes;
       let species = FALLBACK.species;
-      let litList = [];
       let filteredList = [];
       let stagePos = 0;
       let activeTribe = "all";
-      let onlyReady = false;
+      let activeTrack = "all";
+      let searchQuery = "";
       let dossierId = null;
       let lastTrigger = null;
 
@@ -1890,8 +1524,6 @@
       const stageWm = document.getElementById("stageWm");
       const stageFigureWrap = document.getElementById("stageFigureWrap");
       const stageImg = document.getElementById("stageImg");
-      const stageLocked = document.getElementById("stageLocked");
-      const stageLockedSub = document.getElementById("stageLockedSub");
       const stageCounter = document.getElementById("stageCounter");
       const stageTribe = document.getElementById("stageTribe");
       const stageName = document.getElementById("stageName");
@@ -1905,7 +1537,8 @@
 
       const marqueeTrack = document.getElementById("marqueeTrack");
       const tribeTabs = document.getElementById("tribeTabs");
-      const onlyReadyToggle = document.getElementById("onlyReadyToggle");
+      const trackTabs = document.getElementById("trackTabs");
+      const speciesSearch = document.getElementById("speciesSearch");
       const indexCount = document.getElementById("indexCount");
       const indexGrid = document.getElementById("indexGrid");
 
@@ -1982,19 +1615,12 @@
         }
       }
 
-      const LOCKED_STAR_SVG = `
-        <svg class="locked-star" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z" />
-          <circle cx="12" cy="12" r="2.2" fill="#FFF8DC" />
-        </svg>
-      `;
-
       function renderStage(pos, withFade = true) {
         if (!species.length) return;
         stagePos = ((pos % species.length) + species.length) % species.length;
         const s = species[stagePos];
 
-        stageCounter.textContent = `${String(stagePos + 1).padStart(2, "0")} / ${String(species.length).padStart(2, "0")}${s.hasArt ? "" : " · LOCKED"}`;
+        stageCounter.textContent = `${String(stagePos + 1).padStart(2, "0")} / ${String(species.length).padStart(2, "0")}`;
         stageTribe.textContent = `${s.tribeName} · ${s.trackLabel}`;
         stageWm.textContent = String(s.num).padStart(2, "0");
         stageName.textContent = s.name;
@@ -2003,21 +1629,6 @@
         stageDna.textContent = `${s.colorDna} · ${s.scale}`;
         stageSection.style.setProperty("--stage-tint", `${s.themeHex || "#E26D4D"}2B`);
         stageScrubberFill.style.width = `${((stagePos + 1) / species.length) * 100}%`;
-
-        if (!s.hasArt) {
-          stageImg.style.display = "none";
-          stageImg.classList.remove("is-swapping");
-          stageLocked.style.setProperty("--locked-glow", `${s.themeHex || "#7CE7FF"}55`);
-          stageLockedSub.textContent = `星核孵化中 · ${s.colorDna}`;
-          stageLocked.classList.add("is-visible");
-          stageLocked.setAttribute("aria-hidden", "false");
-          jellyVel = 0.12;
-          return;
-        }
-
-        stageLocked.classList.remove("is-visible");
-        stageLocked.setAttribute("aria-hidden", "true");
-        stageImg.style.display = "block";
 
         if (withFade && !reduceMotion) {
           stageImg.classList.add("is-swapping");
@@ -2034,11 +1645,10 @@
       }
 
       function shuffleStage() {
-        const pool = litList.length > 1 ? litList : species;
-        if (pool.length < 2) return;
+        if (species.length < 2) return;
         const current = species[stagePos];
         let pick = current;
-        while (pick === current) pick = pool[Math.floor(Math.random() * pool.length)];
+        while (pick === current) pick = species[Math.floor(Math.random() * species.length)];
         const idx = species.findIndex((x) => x.id === pick.id);
         renderStage(idx >= 0 ? idx : 0, true);
       }
@@ -2130,44 +1740,86 @@
         tribeTabs.innerHTML = tabs.join("");
       }
 
+      function syncTrackTabs() {
+        if (!trackTabs) return;
+        trackTabs.querySelectorAll("[data-track]").forEach((btn) => {
+          const track = btn.dataset.track;
+          const active = track === activeTrack;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+          if (track === "minigame") {
+            btn.textContent = `小游戏 ${species.filter((s) => s.track === "minigame").length}`;
+          } else if (track === "miniprogram") {
+            btn.textContent = `小程序 ${species.filter((s) => s.track === "miniprogram").length}`;
+          }
+        });
+      }
+
+      function matchesSearch(s, q) {
+        if (!q) return true;
+        const hay = [
+          s.name,
+          s.codename,
+          s.code,
+          s.colorDna,
+          s.tribeName,
+          s.habitat,
+          s.archetype,
+          s.surfaceRole,
+          s.visualSpec
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return hay.includes(q);
+      }
+
       function renderIndexGrid() {
+        const q = searchQuery.trim().toLowerCase();
         filteredList = species.filter((s) => {
           if (activeTribe !== "all" && s.tribe !== activeTribe) return false;
-          if (onlyReady && !s.hasArt) return false;
+          if (activeTrack !== "all" && s.track !== activeTrack) return false;
+          if (!matchesSearch(s, q)) return false;
           return true;
         });
 
-        indexCount.textContent = `${filteredList.length} / ${species.length} · ${litList.length} READY`;
+        const isUnfiltered = activeTribe === "all" && activeTrack === "all" && !q;
+        indexCount.textContent = isUnfiltered
+          ? `${species.length} / ${species.length} · ALL COMPLETE`
+          : `${filteredList.length} / ${species.length} SOULS`;
+
+        if (!filteredList.length) {
+          indexGrid.innerHTML = `
+            <div class="index-empty">
+              <p>没有找到符合条件的星卜卜。</p>
+              <button class="reset-filters-btn" id="resetFiltersBtn" type="button">重置筛选</button>
+            </div>
+          `;
+          return;
+        }
 
         indexGrid.innerHTML = filteredList
-          .map((s) => {
-            const media = s.hasArt
-              ? `<img src="${s.artWebp}" alt="${s.name}" loading="lazy" decoding="async" />`
-              : `
-                <div class="cell-locked" style="--locked-glow:${s.themeHex || "#7CE7FF"}55;">
-                  ${LOCKED_STAR_SVG}
-                  <span class="locked-badge">未解锁 · 孵化中</span>
-                </div>
-              `;
-
-            return `
+          .map(
+            (s) => `
               <button class="cell" type="button" data-species-id="${s.id}">
                 <div class="cell-top">
                   <span>#${String(s.num).padStart(2, "0")}</span>
                   <span>${s.scale}</span>
                 </div>
-                <div class="cell-media">${media}</div>
+                <div class="cell-media">
+                  <img src="${s.artWebp}" alt="${s.name}" loading="lazy" decoding="async" />
+                </div>
                 <div>
                   <div class="cell-name">${s.name}</div>
                   <div class="cell-dna">${s.colorDna}</div>
                 </div>
               </button>
-            `;
-          })
+            `
+          )
           .join("");
       }
 
-      /* === ACT V: FULL-SCREEN EDITORIAL DOSSIER === */
+      /* === ACT IV: FULL-SCREEN EDITORIAL DOSSIER === */
       function populateDossier(s) {
         if (!s) return;
         dossierId = s.id;
@@ -2188,29 +1840,14 @@
         document.getElementById("dBarC").style.width = `${s.stats.calm}%`;
         document.getElementById("dValC").textContent = s.stats.calm;
 
-        const prevLocked = dossierVisual.querySelector(".dossier-locked");
-        if (s.hasArt) {
-          dossierImg.style.display = "block";
-          dossierImg.src = s.artWebp;
-          dossierImg.alt = s.name;
-          if (prevLocked) prevLocked.remove();
-        } else {
-          dossierImg.style.display = "none";
-          const lockedEl = prevLocked || document.createElement("div");
-          lockedEl.className = "dossier-locked";
-          lockedEl.style.setProperty("--locked-glow", `${s.themeHex || "#7CE7FF"}55`);
-          lockedEl.innerHTML = `
-            ${LOCKED_STAR_SVG}
-            <span class="locked-badge">LOCKED · 未解锁</span>
-            <span class="locked-sub">星核孵化中 · ${s.colorDna}</span>
-          `;
-          if (!prevLocked) dossierVisual.appendChild(lockedEl);
-        }
+        dossierImg.style.display = "block";
+        dossierImg.src = s.artWebp;
+        dossierImg.alt = s.name;
 
         const act = document.getElementById("dossierAction");
         if (s.liveHref) {
           act.textContent = `OPEN LIVE ${s.codename.toUpperCase()} ↗`;
-          act.href = s.liveHref;
+          act.href = toLocalHref(s.liveHref);
           if (s.liveHref.startsWith("http")) { act.target = "_blank"; act.rel = "noreferrer"; }
           else { act.removeAttribute("target"); act.removeAttribute("rel"); }
         } else {
@@ -2258,10 +1895,7 @@
             if (e.target.closest("#stageFigureWrap")) {
               cursorRing.classList.add("is-active");
               cursorLabel.textContent = "DRAG";
-            } else if (e.target.closest("[data-play]")) {
-              cursorRing.classList.add("is-active");
-              cursorLabel.textContent = "PLAY";
-            } else if (e.target.closest(".cell, .work-cta-primary")) {
+            } else if (e.target.closest(".cell")) {
               cursorRing.classList.add("is-active");
               cursorLabel.textContent = "OPEN";
             } else if (e.target.closest("button, a")) {
@@ -2391,14 +2025,34 @@
           renderIndexGrid();
         });
 
-        onlyReadyToggle.addEventListener("click", () => {
-          onlyReady = !onlyReady;
-          onlyReadyToggle.classList.toggle("is-active", onlyReady);
-          onlyReadyToggle.setAttribute("aria-pressed", String(onlyReady));
-          renderIndexGrid();
-        });
+        if (trackTabs) {
+          trackTabs.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-track]");
+            if (!btn) return;
+            activeTrack = btn.dataset.track;
+            syncTrackTabs();
+            renderIndexGrid();
+          });
+        }
+
+        if (speciesSearch) {
+          speciesSearch.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderIndexGrid();
+          });
+        }
 
         indexGrid.addEventListener("click", (e) => {
+          if (e.target.closest("#resetFiltersBtn")) {
+            activeTribe = "all";
+            activeTrack = "all";
+            searchQuery = "";
+            if (speciesSearch) speciesSearch.value = "";
+            renderTribeTabs();
+            syncTrackTabs();
+            renderIndexGrid();
+            return;
+          }
           const cell = e.target.closest(".cell[data-species-id]");
           if (cell) openDossier(cell.dataset.speciesId, cell);
         });
@@ -2437,225 +2091,38 @@
         });
       }
 
-      async function boot() {
-        try {
-          const res = await fetch("data/species-64.json");
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.species) && data.species.length) {
-              tribes = data.tribes || FALLBACK.tribes;
-              species = data.species;
-            }
-          }
-        } catch (_) {}
+      function toLocalHref(url) {
+        return window.location.protocol === "file:" && url && !/^https?:\/\//.test(url) && url.endsWith("/")
+          ? `${url}index.html`
+          : url;
+      }
 
-        litList = species.filter((s) => s.hasArt);
-        if (!litList.length) litList = species;
-        onlyReadyToggle.textContent = `READY ${litList.length}`;
+      async function boot() {
+        if (window.location.protocol === "file:") {
+          document.querySelectorAll("a[href]").forEach((a) => {
+            a.setAttribute("href", toLocalHref(a.getAttribute("href")));
+          });
+        } else {
+          try {
+            const res = await fetch("data/species-64.json");
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.species) && data.species.length) {
+                tribes = data.tribes || FALLBACK.tribes;
+                species = data.species;
+              }
+            }
+          } catch (_) {}
+        }
 
         renderStage(0, false);
         renderTribeTabs();
+        syncTrackTabs();
         renderIndexGrid();
-      }
-
-      /* === ACT II: SELECTED WORKS ENGINE === */
-      function initWorks() {
-        const works = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
-        const workFilterTabs = document.getElementById("workFilterTabs");
-        const featuredEl = document.getElementById("featuredProject");
-        const gridEl = document.getElementById("projectGrid");
-        const countEl = document.getElementById("workCount");
-        const filmSlot = document.getElementById("workFilmSlot");
-        if (!workFilterTabs || !featuredEl || !gridEl) return;
-
-        const esc = (v) =>
-          String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-        const isExternal = (u) => /^https?:\/\//.test(u);
-
-        function pauseAllMedia(exceptVideo) {
-          document.querySelectorAll("video").forEach((v) => {
-            if (v !== exceptVideo) v.pause();
-          });
-          if (filmSlot) filmSlot.innerHTML = "";
-          document.querySelectorAll('[aria-controls="film-lifesimu"]').forEach((btn) => {
-            btn.setAttribute("aria-expanded", "false");
-          });
-        }
-
-        function renderWorkMedia(p) {
-          const playBtn =
-            p.video || p.film
-              ? `<button class="work-play-btn" type="button" data-play="${esc(p.id)}" aria-label="观看${esc(p.title)}宣传片"${
-                  p.film ? ' aria-expanded="false" aria-controls="film-lifesimu"' : ""
-                }><span>▶</span><span>${p.film ? "观看 48 秒短片" : "观看 3D 宣传片"}</span></button>`
-              : "";
-          const badge = p.concept ? '<span class="work-concept-note">概念封面</span>' : "";
-          return `
-            <div class="work-media ${p.concept ? "is-concept" : ""}" id="media-${esc(p.id)}">
-              <img src="${esc(p.cover)}" alt="${esc(p.alt)}" width="1280" height="720" loading="lazy" />
-              ${badge}
-              ${playBtn}
-            </div>
-          `;
-        }
-
-        function renderWorkActions(p, isFeatured) {
-          const entry = p.url
-            ? `<a class="${isFeatured ? "work-cta-primary" : "work-link"}" href="${esc(p.url)}"${
-                isExternal(p.url) ? ' target="_blank" rel="noreferrer"' : ""
-              }>${esc(p.action || "打开作品")} ↗</a>`
-            : '<span class="work-pending">子站筹备中</span>';
-          const repo = p.repo
-            ? `<a class="work-link" href="${esc(p.repo)}" target="_blank" rel="noreferrer">GitHub ↗</a>`
-            : "";
-          return `<div class="work-actions">${entry}${repo}</div>`;
-        }
-
-        function renderWorks(filter = "all") {
-          pauseAllMedia();
-          const visible = works.filter((p) => filter === "all" || p.category === filter);
-          const feat = visible.find((p) => p.featured);
-          const rest = visible.filter((p) => p !== feat);
-
-          if (feat) {
-            featuredEl.innerHTML = `
-              <article class="work-featured" id="work-${esc(feat.id)}" aria-labelledby="workTitle-${esc(feat.id)}">
-                ${renderWorkMedia(feat)}
-                <div class="work-featured-copy">
-                  <div class="work-kicker">
-                    <span>01 / FEATURED WORK</span>
-                    <span class="work-status ${esc(feat.state)}"><span class="work-dot" aria-hidden="true"></span>${esc(feat.status)}</span>
-                  </div>
-                  <div>
-                    <h3 class="work-featured-title" id="workTitle-${esc(feat.id)}">
-                      ${esc(feat.title)}
-                      ${feat.subtitle ? `<small>${esc(feat.subtitle).toUpperCase()}</small>` : ""}
-                    </h3>
-                    <p class="work-desc">${esc(feat.description)}</p>
-                    <div class="work-tags">${feat.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-                  </div>
-                  ${renderWorkActions(feat, true)}
-                </div>
-              </article>
-            `;
-          } else {
-            featuredEl.innerHTML = "";
-          }
-
-          gridEl.innerHTML = rest
-            .map(
-              (p) => `
-              <article class="work-card" id="work-${esc(p.id)}" aria-labelledby="workTitle-${esc(p.id)}">
-                <div>
-                  ${renderWorkMedia(p)}
-                  <div class="work-card-head">
-                    <h3 class="work-card-title" id="workTitle-${esc(p.id)}">
-                      ${esc(p.title)}
-                      ${p.subtitle ? `<small>${esc(p.subtitle)}</small>` : ""}
-                    </h3>
-                    <span class="work-status ${esc(p.state)}"><span class="work-dot" aria-hidden="true"></span>${esc(p.status)}</span>
-                  </div>
-                  <p class="work-desc">${esc(p.description)}</p>
-                </div>
-                <div>
-                  <div class="work-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-                  ${renderWorkActions(p, false)}
-                </div>
-              </article>
-            `
-            )
-            .join("");
-
-          if (countEl) {
-            countEl.textContent = `${visible.length} 个作品${filter === "all" ? " · 持续生长中" : ""}`;
-          }
-        }
-
-        // Sync category filter counts dynamically from PORTFOLIO_PROJECTS
-        workFilterTabs.querySelectorAll("[data-work-filter]").forEach((btn) => {
-          const f = btn.dataset.workFilter;
-          const n = works.filter((p) => f === "all" || p.category === f).length;
-          const label = btn.textContent.replace(/\s*\d+$/, "");
-          btn.textContent = `${label} ${String(n).padStart(2, "0")}`;
-        });
-
-        workFilterTabs.addEventListener("click", (e) => {
-          const btn = e.target.closest("[data-work-filter]");
-          if (!btn || btn.getAttribute("aria-pressed") === "true") return;
-          workFilterTabs.querySelectorAll("[data-work-filter]").forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-pressed", String(active));
-          });
-          renderWorks(btn.dataset.workFilter);
-        });
-
-        document.getElementById("work").addEventListener("click", async (e) => {
-          const btn = e.target.closest("[data-play]");
-          if (!btn) return;
-          const p = works.find((item) => item.id === btn.dataset.play);
-          if (!p) return;
-
-          if (p.film && btn.getAttribute("aria-expanded") === "true") {
-            pauseAllMedia();
-            return;
-          }
-
-          pauseAllMedia();
-
-          if (p.video) {
-            const box = document.getElementById(`media-${p.id}`);
-            if (!box) return;
-            const v = document.createElement("video");
-            v.controls = true;
-            v.playsInline = true;
-            v.preload = "metadata";
-            v.poster = p.cover;
-            v.src = p.video;
-            v.setAttribute("aria-label", `${p.title}宣传片`);
-            box.replaceChildren(v);
-            v.play().catch(() => {});
-          } else if (p.film && filmSlot) {
-            btn.setAttribute("aria-expanded", "true");
-            filmSlot.innerHTML = `
-              <div class="work-film-drawer" id="film-lifesimu" aria-label="${esc(p.title)}宣传片">
-                <div class="work-film-bar">
-                  <span>河畔来信 · ${esc(p.filmNote || "48 秒概念宣传短片")}</span>
-                  <div class="work-film-bar-actions">
-                    <a href="${esc(p.film)}" target="_blank" rel="noreferrer">在独立页面观看 ↗</a>
-                    <button class="work-film-close" type="button">收起 ×</button>
-                  </div>
-                </div>
-                <iframe src="${esc(p.film)}" title="${esc(p.title)}宣传短片" allow="fullscreen" allowfullscreen></iframe>
-              </div>
-            `;
-            const drawer = document.getElementById("film-lifesimu");
-            drawer.querySelector(".work-film-close").addEventListener("click", () => {
-              pauseAllMedia();
-              btn.focus();
-            });
-            drawer.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
-          }
-        });
-
-        document.addEventListener(
-          "play",
-          (e) => {
-            if (e.target instanceof HTMLVideoElement) pauseAllMedia(e.target);
-          },
-          true
-        );
-        document.addEventListener("visibilitychange", () => {
-          if (document.hidden) pauseAllMedia();
-        });
-
-        renderWorks("all");
       }
 
       document.getElementById("year").textContent = String(new Date().getFullYear());
       initFilm();
-      initWorks();
       initStageInteractions();
       initGlobalEvents();
       initMobileDockSpy();
