@@ -34,6 +34,9 @@ fs.mkdirSync(output, { recursive: true });
 
     check('All 64 species cells rendered', await page.locator('#indexGrid .cell').count() === 64);
     check('Zero locked species placeholders', await page.locator('.cell-locked, .stage-locked, .dossier-locked').count() === 0);
+    check('Filter bar is sticky', await page.locator('.filter-bar').evaluate(el => getComputedStyle(el).position === 'sticky'));
+    check('Cells show surfaceRole line', await page.locator('#indexGrid .cell .cell-role').count() === 64);
+    check('Live products show LIVE badge on cells', await page.locator('#indexGrid .cell .cell-live-badge').count() === 2);
 
     await page.locator('[data-track="minigame"]').click();
     check('Track filter minigame: 48', await page.locator('#indexGrid .cell').count() === 48);
@@ -56,11 +59,35 @@ fs.mkdirSync(output, { recursive: true });
     await page.locator('#stageNextBtn').click();
     check('Stage next advances counter', (await page.locator('#stageCounter').innerText()).trim() === '02 / 64');
 
+    // Dossier + hash deep-link + sibling strip
     await page.locator('#indexGrid .cell').first().click();
     await page.locator('#dossier.is-open').waitFor({ state: 'visible' });
     check('Dossier opens on cell click', await page.locator('#dossier.is-open').count() === 1);
+    check('Dossier syncs URL hash to #nbb-01-astro', await page.evaluate(() => location.hash === '#nbb-01-astro'));
+    check('Dossier renders 8 same-tribe siblings', await page.locator('#dossierSiblingStrip .sibling-chip').count() === 8);
+
+    await page.locator('#dossierSiblingStrip .sibling-chip').nth(1).click();
+    check('Clicking sibling chip switches Dossier & hash', await page.evaluate(() => location.hash === '#nbb-02-racer'));
+    await page.screenshot({ path: path.join(output, 'nebubu-dossier.png') });
+
     await page.locator('#dossierCloseBtn').click();
-    check('Dossier closes cleanly', await page.locator('#dossier.is-open').count() === 0);
+    check('Dossier closes cleanly & clears hash', (await page.locator('#dossier.is-open').count() === 0) && (await page.evaluate(() => location.hash === '')));
+
+    // Direct URL hash deep-link load
+    await page.goto(base + '/#nbb-51-box', { waitUntil: 'networkidle' });
+    check('Direct #nbb-51-box opens Dossier for 51', (await page.locator('#dossier.is-open').count() === 1) && (await page.locator('#dossierTitle').innerText()).includes('纸箱宅猫卜卜'));
+    await page.locator('#dossierCloseBtn').click();
+
+    // Daily Companion Fortune modal
+    await page.locator('#topShuffleBtn').click();
+    await page.locator('#fortuneModal.is-open').waitFor({ state: 'visible' });
+    const firstFortuneName = await page.locator('#fortuneName').innerText();
+    check('Fortune modal opens with species name and omen', firstFortuneName.length > 0 && (await page.locator('#fortuneOmen').innerText()).includes('宜'));
+    await page.screenshot({ path: path.join(output, 'nebubu-fortune.png') });
+    await page.locator('#fortuneRedrawBtn').click();
+    check('Fortune redraw switches to another species', (await page.locator('#fortuneName').innerText()) !== firstFortuneName);
+    await page.locator('#fortuneCloseBtn').click();
+    check('Fortune modal closes cleanly', await page.locator('#fortuneModal.is-open').count() === 0);
 
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -68,6 +95,9 @@ fs.mkdirSync(output, { recursive: true });
       await page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0));
       check(`Root no horizontal overflow at ${width}px`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       check(`Root all images load at ${width}px`, await page.evaluate(() => [...document.images].every(i => i.naturalWidth > 0)));
+      if (width === 390) {
+        check('Mobile tribe tabs show right scroll fade hint', await page.locator('#tribeScrollWrap.has-right-fade').count() === 1);
+      }
       if (width === 390 || width === 1440) {
         await page.screenshot({ path: path.join(output, `nebubu-${width === 390 ? 'mobile' : 'desktop'}.png`), fullPage: true });
       }
@@ -118,9 +148,6 @@ fs.mkdirSync(output, { recursive: true });
       await page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0));
       check(`gnar127 No horizontal overflow at ${width}px`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       check(`gnar127 Images load at ${width}px`, await page.evaluate(() => [...document.images].every(i => i.naturalWidth > 0)));
-      if (width === 1440) {
-        await page.screenshot({ path: path.join(output, 'gnar127-desktop.png'), fullPage: true });
-      }
     }
     check('gnar127 No empty project destination links', await page.locator('.project-actions a[href="#"], .project-actions a:not([href])').count() === 0);
 
@@ -131,7 +158,7 @@ fs.mkdirSync(output, { recursive: true });
     await page.locator('a[href="../index.html"]').first().click();
     check('Diary returns to NEBUBU', (await page.title()).startsWith('NEBUBU'));
 
-    // 4. Direct local file:// protocol verification (double-clicking index.html)
+    // 4. Direct local file:// protocol verification
     const fileIndexUrl = pathToFileURL(path.resolve(__dirname, '..', 'index.html')).href;
     await page.goto(fileIndexUrl);
     await page.locator('img[loading="lazy"]').evaluateAll(images => images.forEach(i => i.loading = 'eager'));

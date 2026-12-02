@@ -54,7 +54,7 @@
         background: var(--paper);
         color: var(--ink);
         font-family: var(--font-body);
-        overflow-x: hidden;
+        overflow-x: clip;
         -webkit-tap-highlight-color: transparent;
       }
 
@@ -101,7 +101,7 @@
           position: fixed;
           top: 0;
           left: 0;
-          z-index: 90;
+          z-index: 100;
           pointer-events: none;
           display: flex;
           align-items: center;
@@ -407,21 +407,38 @@
         font-weight: 600;
       }
 
+      .stage-top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
       .stage-shuffle-btn {
         flex-shrink: 0;
         white-space: nowrap;
-        padding: 7px 14px;
+        padding: 7px 13px;
         border: 1px solid var(--line-strong);
         font-family: var(--font-mono);
-        font-size: 0.74rem;
+        font-size: 0.72rem;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
         transition: background 180ms ease, color 180ms ease;
+      }
+
+      .stage-shuffle-btn.is-solid {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
       }
 
       .stage-shuffle-btn:hover {
         background: var(--ink);
         color: var(--paper);
+      }
+
+      .stage-shuffle-btn.is-solid:hover {
+        opacity: 0.86;
       }
 
       /* 3-Layer Parallax Centerpiece */
@@ -460,8 +477,8 @@
         height: 100%;
         object-fit: contain;
         transition: opacity 180ms ease;
-        -webkit-mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
-        mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
+        -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+        mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
       }
 
       .stage-figure.is-swapping {
@@ -610,14 +627,52 @@
       }
 
       .filter-bar {
+        position: sticky;
+        top: 58px;
+        z-index: 32;
         padding: 0 var(--pad-x);
         border-top: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
+        background: rgba(250, 246, 236, 0.92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px 20px;
+        gap: 8px 20px;
+      }
+
+      .tribe-scroll-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .tribe-scroll-wrap::after {
+        content: "›";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 100%;
+        display: grid;
+        place-items: center end;
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+
+      .tribe-scroll-wrap.has-right-fade::after {
+        opacity: 0.85;
       }
 
       .tribe-tabs {
@@ -627,7 +682,23 @@
         overflow-x: auto;
         scrollbar-width: none;
         min-width: 0;
-        max-width: 100%;
+        width: 100%;
+        padding-right: 18px;
+      }
+
+      .tribe-scroll-wrap.has-right-fade .tribe-tabs {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent 100%);
+      }
+
+      .tribe-scroll-wrap.has-left-fade .tribe-tabs {
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 100%);
+      }
+
+      .tribe-scroll-wrap.has-left-fade.has-right-fade .tribe-tabs {
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 36px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 36px), transparent 100%);
       }
 
       .tribe-tabs::-webkit-scrollbar {
@@ -776,9 +847,32 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 6px;
         font-family: var(--font-mono);
         font-size: 0.7rem;
         color: var(--ink-mute);
+      }
+
+      .cell-live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 7px;
+        border: 1px solid rgba(43, 122, 84, 0.38);
+        background: rgba(43, 122, 84, 0.1);
+        color: #1F6342;
+        font-family: var(--font-mono);
+        font-size: 0.63rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+
+      .cell-live-badge i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #2B7A54;
+        display: inline-block;
       }
 
       .cell-media {
@@ -794,8 +888,8 @@
         height: 90%;
         object-fit: contain;
         transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
-        -webkit-mask-image: radial-gradient(closest-side, #000 68%, transparent 98%);
-        mask-image: radial-gradient(closest-side, #000 68%, transparent 98%);
+        -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+        mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
       }
 
       .cell:hover .cell-media img {
@@ -813,6 +907,22 @@
         margin-top: 3px;
         font-size: 0.75rem;
         color: var(--ink-soft);
+      }
+
+      .cell-role {
+        margin-top: 5px;
+        padding-top: 6px;
+        border-top: 1px dashed rgba(23, 20, 17, 0.1);
+        font-size: 0.72rem;
+        color: var(--ink-mute);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transition: color 180ms ease;
+      }
+
+      .cell:hover .cell-role {
+        color: var(--ink);
       }
 
       /* === ACT V: FULL-SCREEN EDITORIAL DOSSIER === */
@@ -875,8 +985,8 @@
         height: min(460px, 76vw);
         object-fit: contain;
         cursor: pointer;
-        -webkit-mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
-        mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
+        -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+        mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
       }
 
       .dossier-specs {
@@ -955,10 +1065,62 @@
         transition: width 320ms ease;
       }
 
+      .dossier-siblings {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      .dossier-siblings-label {
+        display: block;
+        margin-bottom: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--ink-mute);
+      }
+
+      .dossier-sibling-strip {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .sibling-chip {
+        aspect-ratio: 1 / 1;
+        border: 1px solid var(--line);
+        background: #F4EFE2;
+        padding: 3px;
+        display: grid;
+        place-items: center;
+        opacity: 0.68;
+        transition: opacity 160ms ease, border-color 160ms ease, transform 160ms ease;
+      }
+
+      .sibling-chip img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .sibling-chip:hover {
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+
+      .sibling-chip.is-current {
+        opacity: 1;
+        border-color: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--ink);
+        background: var(--paper);
+      }
+
       .dossier-cta {
         margin-top: 22px;
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 12px;
       }
 
@@ -971,6 +1133,184 @@
         font-size: 0.76rem;
         font-weight: 700;
         letter-spacing: 0.06em;
+        transition: opacity 160ms ease;
+      }
+
+      .dossier-btn:hover {
+        opacity: 0.86;
+      }
+
+      .dossier-btn-ghost {
+        padding: 11px 18px;
+        border: 1px solid var(--line-strong);
+        background: transparent;
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+      }
+
+      .dossier-btn-ghost:hover {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+
+      /* === DAILY COMPANION FORTUNE MODAL === */
+      .fortune-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(5, 6, 15, 0.62);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms ease;
+      }
+
+      .fortune-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .fortune-card {
+        width: min(440px, 100%);
+        max-height: calc(100svh - 40px);
+        overflow-y: auto;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--ink);
+        box-shadow: 0 28px 70px rgba(5, 6, 15, 0.35);
+        transform: translateY(18px) scale(0.97);
+        transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .fortune-backdrop.is-open .fortune-card {
+        transform: translateY(0) scale(1);
+      }
+
+      .fortune-head {
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .fortune-close {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+      }
+
+      .fortune-art {
+        position: relative;
+        padding: 22px 24px 12px;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 50% 52%, var(--fortune-tint, rgba(255, 224, 130, 0.28)), transparent 68%);
+      }
+
+      .fortune-art img {
+        width: min(210px, 54vw);
+        height: min(210px, 54vw);
+        object-fit: contain;
+        -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+        mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+        transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .fortune-card.is-drawing .fortune-art img {
+        transform: scale(0.88) rotate(-4deg);
+      }
+
+      .fortune-body {
+        padding: 8px 22px 20px;
+        text-align: center;
+      }
+
+      .fortune-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--ink-mute);
+        letter-spacing: 0.08em;
+      }
+
+      .fortune-name {
+        margin: 6px 0 0;
+        font-family: var(--font-display);
+        font-size: 1.65rem;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+
+      .fortune-quote {
+        margin: 10px 0 14px;
+        font-size: 0.9rem;
+        line-height: 1.58;
+        color: var(--ink-soft);
+      }
+
+      .fortune-omen {
+        padding: 12px 14px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: #F4EFE2;
+        text-align: left;
+        font-size: 0.8rem;
+        line-height: 1.65;
+        color: var(--ink);
+      }
+
+      .fortune-omen strong {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        margin-right: 6px;
+      }
+
+      .fortune-actions {
+        padding: 14px 22px 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .fortune-btn {
+        padding: 10px 12px;
+        border: 1px solid var(--line-strong);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-align: center;
+        transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+      }
+
+      .fortune-btn:hover {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+
+      .fortune-btn.is-primary {
+        grid-column: 1 / -1;
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+
+      .fortune-btn.is-primary:hover {
+        opacity: 0.88;
       }
 
       /* === FOOTER & MOBILE BAR === */
@@ -1226,7 +1566,7 @@
           <a href="#stage">STAGE 舞台</a>
           <a href="#index">INDEX 64</a>
         </nav>
-        <button class="nav-shuffle" id="topShuffleBtn" type="button">SHUFFLE ✦</button>
+        <button class="nav-shuffle" id="topShuffleBtn" type="button">今日搭子 ✦</button>
       </div>
     </header>
 
@@ -1276,7 +1616,10 @@
               <span class="stage-counter" id="stageCounter">01 / 64</span>
               <span class="stage-tribe" id="stageTribe">星际与赛博族 · 微信小游戏</span>
             </div>
-            <button class="stage-shuffle-btn" id="stageShuffleBtn" type="button">SHUFFLE ✦</button>
+            <div class="stage-top-actions">
+              <button class="stage-shuffle-btn" id="stageShuffleBtn" type="button">SHUFFLE ↻</button>
+              <button class="stage-shuffle-btn is-solid" id="stageFortuneBtn" type="button">抽今日签 ✦</button>
+            </div>
           </div>
 
           <div class="stage-center">
@@ -1300,6 +1643,7 @@
                 <button class="stage-nav-btn" id="stagePrevBtn" type="button" aria-label="上一只">←</button>
                 <button class="stage-nav-btn" id="stageNextBtn" type="button" aria-label="下一只">→</button>
                 <button class="stage-nav-btn" id="stageSpecBtn" type="button">SPEC +</button>
+                <a class="stage-nav-btn" id="stageLiveBtn" href="#" style="display:none;align-items:center;">LIVE ↗</a>
               </div>
             </div>
           </div>
@@ -1327,7 +1671,9 @@
         </div>
 
         <div class="filter-bar">
-          <div class="tribe-tabs" id="tribeTabs" role="tablist" aria-label="按族群筛选"></div>
+          <div class="tribe-scroll-wrap" id="tribeScrollWrap">
+            <div class="tribe-tabs" id="tribeTabs" role="tablist" aria-label="按族群筛选"></div>
+          </div>
           <div class="index-tools">
             <div class="track-tabs" id="trackTabs" role="group" aria-label="按产品形态筛选">
               <button class="track-tab is-active" type="button" data-track="all" aria-pressed="true">ALL</button>
@@ -1402,12 +1748,42 @@
             <div class="stat-line"><span>治愈</span><div class="stat-track"><div class="stat-fill" id="dBarC" style="width:78%"></div></div><span id="dValC">78</span></div>
           </div>
 
+          <div class="dossier-siblings" id="dossierSiblings">
+            <span class="dossier-siblings-label" id="dossierSiblingsLabel">SAME TRIBE · 同族伙伴</span>
+            <div class="dossier-sibling-strip" id="dossierSiblingStrip"></div>
+          </div>
+
           <div class="dossier-cta">
             <a class="dossier-btn" id="dossierAction" href="#stage">VIEW ON STAGE ↑</a>
+            <button class="dossier-btn-ghost" id="dossierShareBtn" type="button">SHARE LINK ✦</button>
           </div>
         </div>
       </div>
     </aside>
+
+    <!-- Daily Companion Fortune Modal -->
+    <div class="fortune-backdrop" id="fortuneModal" role="dialog" aria-modal="true" aria-labelledby="fortuneName" aria-hidden="true">
+      <div class="fortune-card" id="fortuneCard">
+        <div class="fortune-head">
+          <span id="fortuneDate">DAILY COMPANION · 今日陪伴签</span>
+          <button class="fortune-close" id="fortuneCloseBtn" type="button">CLOSE ×</button>
+        </div>
+        <div class="fortune-art" id="fortuneArt">
+          <img id="fortuneImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="今日星卜卜搭子" />
+        </div>
+        <div class="fortune-body">
+          <div class="fortune-kicker" id="fortuneKicker">NBB-01 · 好奇收藏派</div>
+          <h3 class="fortune-name" id="fortuneName">宇航卜卜</h3>
+          <p class="fortune-quote" id="fortuneQuote">“舱门已开启，系好星光安全带，准备跳往下一颗小行星！”</p>
+          <div class="fortune-omen" id="fortuneOmen"></div>
+        </div>
+        <div class="fortune-actions">
+          <button class="fortune-btn is-primary" id="fortuneSaveBtn" type="button">保存分享签图 ↓</button>
+          <button class="fortune-btn" id="fortuneRedrawBtn" type="button">再抽一签 ↻</button>
+          <button class="fortune-btn" id="fortuneOpenDossierBtn" type="button">查看完整档案 →</button>
+        </div>
+      </div>
+    </div>
 
     <script>
       const FALLBACK = {
@@ -1536,6 +1912,7 @@
       const sparkCtx = sparkCanvas ? sparkCanvas.getContext("2d") : null;
 
       const marqueeTrack = document.getElementById("marqueeTrack");
+      const tribeScrollWrap = document.getElementById("tribeScrollWrap");
       const tribeTabs = document.getElementById("tribeTabs");
       const trackTabs = document.getElementById("trackTabs");
       const speciesSearch = document.getElementById("speciesSearch");
@@ -1546,8 +1923,18 @@
       const copyFeedback = document.getElementById("copyFeedback");
 
       const dossier = document.getElementById("dossier");
+      const dossierBody = dossier ? dossier.querySelector(".dossier-body") : null;
       const dossierVisual = document.getElementById("dossierVisual");
       const dossierImg = document.getElementById("dossierImg");
+      const dossierSiblingStrip = document.getElementById("dossierSiblingStrip");
+      const dossierSiblingsLabel = document.getElementById("dossierSiblingsLabel");
+      const dossierShareBtn = document.getElementById("dossierShareBtn");
+      const stageLiveBtn = document.getElementById("stageLiveBtn");
+
+      const fortuneModal = document.getElementById("fortuneModal");
+      const fortuneCard = document.getElementById("fortuneCard");
+      let fortuneSpecies = null;
+      let fortuneTrigger = null;
 
       const cursorRing = document.getElementById("cursorRing");
       const cursorLabel = document.getElementById("cursorLabel");
@@ -1630,6 +2017,17 @@
         stageSection.style.setProperty("--stage-tint", `${s.themeHex || "#E26D4D"}2B`);
         stageScrubberFill.style.width = `${((stagePos + 1) / species.length) * 100}%`;
 
+        if (stageLiveBtn) {
+          if (s.liveHref) {
+            stageLiveBtn.style.display = "inline-flex";
+            stageLiveBtn.href = toLocalHref(s.liveHref);
+            if (s.liveHref.startsWith("http")) { stageLiveBtn.target = "_blank"; stageLiveBtn.rel = "noreferrer"; }
+            else { stageLiveBtn.removeAttribute("target"); stageLiveBtn.removeAttribute("rel"); }
+          } else {
+            stageLiveBtn.style.display = "none";
+          }
+        }
+
         if (withFade && !reduceMotion) {
           stageImg.classList.add("is-swapping");
           window.setTimeout(() => {
@@ -1657,10 +2055,8 @@
         document.getElementById("stagePrevBtn").addEventListener("click", () => renderStage(stagePos - 1));
         document.getElementById("stageNextBtn").addEventListener("click", () => renderStage(stagePos + 1));
         document.getElementById("stageShuffleBtn").addEventListener("click", shuffleStage);
-        document.getElementById("topShuffleBtn").addEventListener("click", () => {
-          shuffleStage();
-          stageSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-        });
+        document.getElementById("topShuffleBtn").addEventListener("click", (e) => openFortuneModal(e.currentTarget));
+        document.getElementById("stageFortuneBtn").addEventListener("click", (e) => openFortuneModal(e.currentTarget));
         document.getElementById("stageSpecBtn").addEventListener("click", (e) => {
           if (species[stagePos]) openDossier(species[stagePos].id, e.currentTarget);
         });
@@ -1715,6 +2111,10 @@
         window.addEventListener("pointercancel", endDrag);
 
         window.addEventListener("keydown", (e) => {
+          if (fortuneModal && fortuneModal.classList.contains("is-open")) {
+            if (e.key === "Escape") closeFortuneModal();
+            return;
+          }
           if (dossier.classList.contains("is-open")) {
             if (e.key === "Escape") closeDossier();
             else if (e.key === "ArrowLeft") stepDossier(-1);
@@ -1730,6 +2130,13 @@
       }
 
       /* === ACT III: SWISS 64 GRID === */
+      function updateTribeScrollFade() {
+        if (!tribeScrollWrap || !tribeTabs) return;
+        const maxScroll = tribeTabs.scrollWidth - tribeTabs.clientWidth;
+        tribeScrollWrap.classList.toggle("has-left-fade", tribeTabs.scrollLeft > 8);
+        tribeScrollWrap.classList.toggle("has-right-fade", maxScroll - tribeTabs.scrollLeft > 8);
+      }
+
       function renderTribeTabs() {
         const tabs = [
           `<button class="tribe-tab ${activeTribe === "all" ? "is-active" : ""}" type="button" data-tribe="all">ALL ${species.length}</button>`,
@@ -1738,6 +2145,11 @@
           )
         ];
         tribeTabs.innerHTML = tabs.join("");
+        const activeEl = tribeTabs.querySelector(".tribe-tab.is-active");
+        if (activeEl && activeEl.scrollIntoView) {
+          activeEl.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
+        }
+        window.requestAnimationFrame(updateTribeScrollFade);
       }
 
       function syncTrackTabs() {
@@ -1803,8 +2215,12 @@
             (s) => `
               <button class="cell" type="button" data-species-id="${s.id}">
                 <div class="cell-top">
-                  <span>#${String(s.num).padStart(2, "0")}</span>
-                  <span>${s.scale}</span>
+                  <span>#${String(s.num).padStart(2, "0")} · ${s.scale}</span>
+                  ${
+                    s.liveHref
+                      ? '<span class="cell-live-badge"><i aria-hidden="true"></i>LIVE</span>'
+                      : `<span>${s.track === "miniprogram" ? "小程序" : "小游戏"}</span>`
+                  }
                 </div>
                 <div class="cell-media">
                   <img src="${s.artWebp}" alt="${s.name}" loading="lazy" decoding="async" />
@@ -1812,6 +2228,7 @@
                 <div>
                   <div class="cell-name">${s.name}</div>
                   <div class="cell-dna">${s.colorDna}</div>
+                  <div class="cell-role" title="${s.surfaceRole}">${s.surfaceRole}</div>
                 </div>
               </button>
             `
@@ -1820,9 +2237,17 @@
       }
 
       /* === ACT IV: FULL-SCREEN EDITORIAL DOSSIER === */
+      function syncUrlHash(id) {
+        try {
+          if (id) history.replaceState(null, "", `#${id}`);
+          else history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (_) {}
+      }
+
       function populateDossier(s) {
         if (!s) return;
         dossierId = s.id;
+        if (dossier.classList.contains("is-open")) syncUrlHash(s.id);
         document.getElementById("dossierCode").textContent = `${s.code} / ${String(species.length).padStart(2, "0")}`;
         document.getElementById("dossierTitle").textContent = `${String(s.num).padStart(2, "0")} ${s.name}`;
         document.getElementById("dossierEn").textContent = `${s.codename.toUpperCase()} · ${s.archetype}`;
@@ -1844,6 +2269,32 @@
         dossierImg.src = s.artWebp;
         dossierImg.alt = s.name;
 
+        if (dossierSiblingStrip) {
+          const mates = species.filter((m) => m.tribe === s.tribe);
+          if (dossierSiblingsLabel) {
+            dossierSiblingsLabel.textContent = `${s.tribeName} · 同族伙伴 (${mates.length})`;
+          }
+          dossierSiblingStrip.innerHTML = mates
+            .map(
+              (m) => `
+                <button
+                  class="sibling-chip ${m.id === s.id ? "is-current" : ""}"
+                  type="button"
+                  data-sibling-id="${m.id}"
+                  title="#${String(m.num).padStart(2, "0")} ${m.name}"
+                  aria-label="切换至 ${m.name}"
+                >
+                  <img src="${m.artWebp}" alt="${m.name}" loading="lazy" decoding="async" />
+                </button>
+              `
+            )
+            .join("");
+        }
+
+        if (dossierShareBtn) {
+          dossierShareBtn.textContent = "SHARE LINK ✦";
+        }
+
         const act = document.getElementById("dossierAction");
         if (s.liveHref) {
           act.textContent = `OPEN LIVE ${s.codename.toUpperCase()} ↗`;
@@ -1860,10 +2311,11 @@
 
       function openDossier(id, triggerEl) {
         lastTrigger = triggerEl || document.activeElement;
-        populateDossier(findById(id));
+        const target = findById(id);
         dossier.classList.add("is-open");
         dossier.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        populateDossier(target);
         window.requestAnimationFrame(() => document.getElementById("dossierCloseBtn").focus());
       }
 
@@ -1872,6 +2324,7 @@
         dossier.classList.remove("is-open");
         dossier.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+        syncUrlHash("");
         if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
       }
 
@@ -2016,6 +2469,226 @@
         secs.forEach((s) => obs.observe(s));
       }
 
+      const ARCHETYPE_OMENS = {
+        "热血行动派": { doText: "把拖了三天的那件小事今天先开个头", avoidText: "在还没出发前就反复纠结完美方案" },
+        "冷静推演派": { doText: "把复杂思绪列成三条清晰清单再做决定", avoidText: "被外界临时噪音打乱原本的节奏" },
+        "细腻共情派": { doText: "给自己泡一杯热饮、认真夸奖今天的自己", avoidText: "把别人的情绪重担全都揽在自己肩上" },
+        "深夜慢游派": { doText: "今晚提早半小时放下手机，留一段安静空白", avoidText: "深夜反复翻看让人焦虑的信息流" },
+        "好奇收藏派": { doText: "顺手记下今天冒出来的第一个新奇灵感", avoidText: "觉得日常小点子不值一提而随手放过" },
+        "松弛禅意派": { doText: "允许自己慢半拍，去窗边吹吹风发呆五分钟", avoidText: "拿别人的进度条来催促自己的步调" },
+        "元气管家派": { doText: "只挑今天最重要的一件事稳稳做完就够棒了", avoidText: "把日程塞得太满忘了留出呼吸缝隙" },
+        "古灵精怪派": { doText: "换一种好玩的新角度去解决眼前的老问题", avoidText: "被一成不变的惯例困住想象力" }
+      };
+
+      async function copyTextSafe(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function todayStamp() {
+        const d = new Date();
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function getOmenFor(s) {
+        return ARCHETYPE_OMENS[s.archetype] || {
+          doText: "保持温柔与好奇，把手头的小事稳稳做好",
+          avoidText: "在疲惫时对自己过于苛刻"
+        };
+      }
+
+      function drawFortune(excludeCurrent = false) {
+        if (!species.length || !fortuneModal) return;
+        let pool = species;
+        if (excludeCurrent && fortuneSpecies && species.length > 1) {
+          pool = species.filter((x) => x.id !== fortuneSpecies.id);
+        }
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        fortuneSpecies = pick;
+
+        const idx = species.findIndex((x) => x.id === pick.id);
+        if (idx >= 0) renderStage(idx, true);
+
+        if (!reduceMotion && fortuneCard) {
+          fortuneCard.classList.add("is-drawing");
+          window.setTimeout(() => fortuneCard.classList.remove("is-drawing"), 200);
+        }
+
+        const omen = getOmenFor(pick);
+        document.getElementById("fortuneDate").textContent = `${todayStamp()} · 今日陪伴签`;
+        document.getElementById("fortuneArt").style.setProperty("--fortune-tint", `${pick.themeHex || "#FFE082"}38`);
+        const fImg = document.getElementById("fortuneImg");
+        fImg.src = pick.artWebp;
+        fImg.alt = pick.name;
+        document.getElementById("fortuneKicker").textContent = `${pick.code} · ${pick.archetype} · ${pick.colorDna}`;
+        document.getElementById("fortuneName").textContent = pick.name;
+        document.getElementById("fortuneQuote").textContent = pick.voiceLine;
+        document.getElementById("fortuneOmen").innerHTML =
+          `<div><strong>宜</strong>${omen.doText}</div><div><strong>忌</strong>${omen.avoidText}</div>`;
+        document.getElementById("fortuneSaveBtn").textContent = "保存分享签图 ↓";
+      }
+
+      function openFortuneModal(triggerEl) {
+        if (!fortuneModal) return;
+        fortuneTrigger = triggerEl || document.activeElement;
+        drawFortune(false);
+        fortuneModal.classList.add("is-open");
+        fortuneModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        window.requestAnimationFrame(() => document.getElementById("fortuneCloseBtn").focus());
+      }
+
+      function closeFortuneModal() {
+        if (!fortuneModal || !fortuneModal.classList.contains("is-open")) return;
+        fortuneModal.classList.remove("is-open");
+        fortuneModal.setAttribute("aria-hidden", "true");
+        if (!dossier.classList.contains("is-open")) document.body.style.overflow = "";
+        if (fortuneTrigger && typeof fortuneTrigger.focus === "function") fortuneTrigger.focus();
+      }
+
+      function wrapCanvasLines(ctx, text, maxWidth) {
+        const chars = Array.from(text);
+        const lines = [];
+        let line = "";
+        for (const ch of chars) {
+          const test = line + ch;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = ch;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      async function exportFortunePoster() {
+        const s = fortuneSpecies || species[stagePos];
+        if (!s) return;
+        const saveBtn = document.getElementById("fortuneSaveBtn");
+        const omen = getOmenFor(s);
+        const baseShareUrl = `${window.location.href.split("#")[0]}#${s.id}`;
+
+        try {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = s.artWebp;
+          });
+
+          const W = 1080, H = 1350;
+          const cv = document.createElement("canvas");
+          cv.width = W;
+          cv.height = H;
+          const c = cv.getContext("2d");
+
+          c.fillStyle = "#FAF6EC";
+          c.fillRect(0, 0, W, H);
+          c.strokeStyle = "#171411";
+          c.lineWidth = 3;
+          c.strokeRect(42, 42, W - 84, H - 84);
+          c.strokeStyle = "rgba(23, 20, 17, 0.16)";
+          c.lineWidth = 1.5;
+          c.strokeRect(56, 56, W - 112, H - 112);
+
+          c.fillStyle = "#171411";
+          c.font = '700 26px "JetBrains Mono", monospace';
+          c.fillText("NEBUBU · 今日星卜卜搭子签", 88, 118);
+          c.textAlign = "right";
+          c.fillStyle = "#5C544B";
+          c.fillText(todayStamp(), W - 88, 118);
+          c.textAlign = "left";
+
+          c.strokeStyle = "rgba(23, 20, 17, 0.15)";
+          c.beginPath();
+          c.moveTo(88, 148);
+          c.lineTo(W - 88, 148);
+          c.stroke();
+
+          const grad = c.createRadialGradient(W / 2, 460, 30, W / 2, 460, 290);
+          grad.addColorStop(0, `${s.themeHex || "#E26D4D"}33`);
+          grad.addColorStop(1, "rgba(250, 246, 236, 0)");
+          c.fillStyle = grad;
+          c.fillRect(140, 170, W - 280, 580);
+
+          c.drawImage(img, (W - 520) / 2, 195, 520, 520);
+
+          c.textAlign = "center";
+          c.fillStyle = "#948B80";
+          c.font = '700 24px "JetBrains Mono", monospace';
+          c.fillText(`${s.code} · ${s.archetype} · ${s.colorDna}`, W / 2, 775);
+
+          c.fillStyle = "#171411";
+          c.font = '800 64px "Outfit", "Noto Sans SC", sans-serif';
+          c.fillText(s.name, W / 2, 855);
+
+          c.fillStyle = "#5C544B";
+          c.font = '500 30px "Noto Sans SC", sans-serif';
+          const qLines = wrapCanvasLines(c, s.voiceLine, W - 220).slice(0, 2);
+          qLines.forEach((ln, i) => c.fillText(ln, W / 2, 922 + i * 44));
+
+          c.fillStyle = "#F4EFE2";
+          c.fillRect(88, 1028, W - 176, 172);
+          c.strokeStyle = "rgba(23, 20, 17, 0.16)";
+          c.strokeRect(88, 1028, W - 176, 172);
+
+          c.textAlign = "left";
+          c.fillStyle = "#171411";
+          c.font = '700 27px "Noto Sans SC", sans-serif';
+          c.fillText(`宜 · ${omen.doText}`, 124, 1094);
+          c.fillStyle = "#5C544B";
+          c.font = '500 26px "Noto Sans SC", sans-serif';
+          c.fillText(`忌 · ${omen.avoidText}`, 124, 1152);
+
+          c.fillStyle = "#948B80";
+          c.font = '700 22px "JetBrains Mono", monospace';
+          c.fillText("NEBUBU · 星卜卜 · 64 SOULS", 88, 1264);
+          c.textAlign = "right";
+          c.fillText("ONE TAIL STAR ✦", W - 88, 1264);
+
+          const url = cv.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `nebubu-fortune-${s.id}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          saveBtn.textContent = "签图已保存 ✓";
+        } catch (_) {
+          const shareText = `【今日星卜卜搭子签】#${String(s.num).padStart(2, "0")} ${s.name}（${s.archetype}）\n${s.voiceLine}\n宜：${omen.doText}\n${baseShareUrl}`;
+          await copyTextSafe(shareText);
+          saveBtn.textContent = "签文链接已复制 ✓";
+        }
+      }
+
+      function resolveHashSpecies() {
+        const raw = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim();
+        if (!raw || raw === "film" || raw === "stage" || raw === "index") return false;
+        const found = species.find(
+          (s) => s.id.toLowerCase() === raw.toLowerCase() || s.code.toLowerCase() === raw.toLowerCase()
+        );
+        if (!found) return false;
+        const idx = species.findIndex((s) => s.id === found.id);
+        if (idx >= 0) renderStage(idx, false);
+        openDossier(found.id);
+        return true;
+      }
+
       function initGlobalEvents() {
         tribeTabs.addEventListener("click", (e) => {
           const tab = e.target.closest("[data-tribe]");
@@ -2024,6 +2697,9 @@
           renderTribeTabs();
           renderIndexGrid();
         });
+
+        tribeTabs.addEventListener("scroll", updateTribeScrollFade, { passive: true });
+        window.addEventListener("resize", updateTribeScrollFade, { passive: true });
 
         if (trackTabs) {
           trackTabs.addEventListener("click", (e) => {
@@ -2058,21 +2734,7 @@
         });
 
         copyWechatBtn.addEventListener("click", async () => {
-          let ok = false;
-          if (navigator.clipboard && window.isSecureContext) {
-            try { await navigator.clipboard.writeText("Nebubu"); ok = true; } catch (_) {}
-          }
-          if (!ok) {
-            const ta = document.createElement("textarea");
-            ta.value = "Nebubu";
-            ta.setAttribute("readonly", "");
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            try { ok = document.execCommand("copy"); } catch (_) {}
-            document.body.removeChild(ta);
-          }
+          const ok = await copyTextSafe("Nebubu");
           copyFeedback.textContent = ok ? "COPIED: NEBUBU" : "SEARCH: NEBUBU";
         });
 
@@ -2080,6 +2742,44 @@
         document.getElementById("dossierPrevBtn").addEventListener("click", () => stepDossier(-1));
         document.getElementById("dossierNextBtn").addEventListener("click", () => stepDossier(1));
         dossierImg.addEventListener("click", () => { jellyVel = 0.25; });
+
+        if (dossierSiblingStrip) {
+          dossierSiblingStrip.addEventListener("click", (e) => {
+            const chip = e.target.closest("[data-sibling-id]");
+            if (chip) populateDossier(findById(chip.dataset.siblingId));
+          });
+        }
+
+        if (dossierShareBtn) {
+          dossierShareBtn.addEventListener("click", async () => {
+            const s = findById(dossierId);
+            const shareUrl = `${window.location.href.split("#")[0]}#${s.id}`;
+            const ok = await copyTextSafe(shareUrl);
+            dossierShareBtn.textContent = ok ? "LINK COPIED ✓" : `#${s.id}`;
+          });
+        }
+
+        // Touch swipe left/right & pull-down-to-close inside Dossier
+        let dTouchX = 0, dTouchY = 0, dTouching = false;
+        dossier.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" || e.target.closest("button, a")) return;
+          dTouching = true;
+          dTouchX = e.clientX;
+          dTouchY = e.clientY;
+        });
+        dossier.addEventListener("pointerup", (e) => {
+          if (!dTouching) return;
+          dTouching = false;
+          const dx = e.clientX - dTouchX;
+          const dy = e.clientY - dTouchY;
+          if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            stepDossier(dx < 0 ? 1 : -1);
+          } else if (dy > 85 && Math.abs(dy) > Math.abs(dx) * 1.4 && (!dossierBody || dossierBody.scrollTop <= 4)) {
+            closeDossier();
+          }
+        });
+        dossier.addEventListener("pointercancel", () => { dTouching = false; });
+
         document.getElementById("dossierAction").addEventListener("click", (e) => {
           if (document.getElementById("dossierAction").getAttribute("href") === "#stage") {
             e.preventDefault();
@@ -2088,6 +2788,25 @@
             closeDossier();
             stageSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
           }
+        });
+
+        // Fortune modal events
+        if (fortuneModal) {
+          document.getElementById("fortuneCloseBtn").addEventListener("click", closeFortuneModal);
+          document.getElementById("fortuneRedrawBtn").addEventListener("click", () => drawFortune(true));
+          document.getElementById("fortuneSaveBtn").addEventListener("click", exportFortunePoster);
+          document.getElementById("fortuneOpenDossierBtn").addEventListener("click", () => {
+            const targetId = fortuneSpecies ? fortuneSpecies.id : species[stagePos].id;
+            closeFortuneModal();
+            openDossier(targetId);
+          });
+          fortuneModal.addEventListener("click", (e) => {
+            if (e.target === fortuneModal) closeFortuneModal();
+          });
+        }
+
+        window.addEventListener("hashchange", () => {
+          resolveHashSpecies();
         });
       }
 
@@ -2119,6 +2838,7 @@
         renderTribeTabs();
         syncTrackTabs();
         renderIndexGrid();
+        resolveHashSpecies();
       }
 
       document.getElementById("year").textContent = String(new Date().getFullYear());
