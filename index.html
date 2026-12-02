@@ -1,69 +1,2013 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8f0">
-  <title>gnar127 — 把好奇心，做成好玩的东西</title>
-  <meta name="description" content="gnar127 的 AI 作品集。探索 City Runner、小鸭漫游记、Pet Online、Nebubu Invest、Diary 和更多小工具。与吉祥物 nebubu 一起，把想法变成作品。">
-  <meta property="og:title" content="gnar127 · AI 作品集">
-  <meta property="og:description" content="一些游戏，一些工具，还有一只叫 nebubu 的猫。欢迎来到我的创作现场。">
-  <meta property="og:image" content="https://gnar127.com/assets/projects/city-runner.webp">
-  <meta property="og:url" content="https://gnar127.com/">
-  <link rel="canonical" href="https://gnar127.com/">
-  <link rel="icon" type="image/png" href="assets/logo-128.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="projects.js" defer></script>
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#work">跳到作品</a>
-  <header class="header wrap" id="top">
-    <a class="wordmark" href="#top" aria-label="gnar127 首页">gnar<span>127</span><i aria-hidden="true">✳</i></a>
-    <nav aria-label="主导航">
-      <a href="#work">作品集</a>
-      <a href="#about">关于我与 nebubu</a>
-      <a class="github-link" href="https://github.com/Gnar127" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060F" />
+    <title>NEBUBU — 64 SOULS · 星卜卜</title>
+    <link rel="icon" type="image/png" href="assets/logo-128.png" />
+    <link rel="canonical" href="https://nebubu.co/" />
+    <meta
+      name="description"
+      content="NEBUBU（星卜卜）：64 种灵魂，同一颗尾尖星核。全屏交互剧场与微信小程序、微信小游戏物种档案。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NEBUBU — 64 SOULS · 星卜卜" />
+    <meta property="og:description" content="64 种灵魂，同一颗尾尖星核。微信小程序、微信小游戏与大世界物种宇宙。" />
+    <meta property="og:url" content="https://nebubu.co/" />
+    <meta property="og:image" content="assets/nebubu-promo-poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --font-display: "Outfit", "Noto Sans SC", "PingFang SC", sans-serif;
+        --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --paper: #FAF6EC;
+        --ink: #171411;
+        --ink-soft: #5C544B;
+        --ink-mute: #948B80;
+        --line: rgba(23, 20, 17, 0.13);
+        --line-strong: rgba(23, 20, 17, 0.35);
+        --dark: #05060F;
+        --dark-line: rgba(255, 255, 255, 0.16);
+        --stage-tint: rgba(255, 198, 120, 0.16);
+        --pad-x: clamp(16px, 3vw, 44px);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      :where(a, button, [tabindex="0"]):focus-visible {
+        outline: 2px solid #2D6A8E;
+        outline-offset: 2px;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      /* === DESKTOP MAGNETIC CURSOR (FINE POINTER ONLY) === */
+      .cursor-ring {
+        display: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .cursor-ring {
+          position: fixed;
+          top: 0;
+          left: 0;
+          z-index: 90;
+          pointer-events: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          margin: -22px 0 0 -22px;
+          border: 1px solid rgba(255, 255, 255, 0.55);
+          mix-blend-mode: difference;
+          opacity: 0;
+          transition: width 220ms ease, height 220ms ease, margin 220ms ease, opacity 200ms ease, background 220ms ease;
+        }
+
+        .cursor-ring.is-visible {
+          opacity: 1;
+        }
+
+        .cursor-ring.is-active {
+          width: 78px;
+          height: 78px;
+          margin: -39px 0 0 -39px;
+          background: rgba(255, 255, 255, 0.14);
+        }
+
+        .cursor-label {
+          font-family: var(--font-mono);
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          color: #FFFFFF;
+        }
+      }
+
+      /* === MINIMAL FULL-WIDTH HAIRLINE HEADER === */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        height: 58px;
+        padding: 0 var(--pad-x);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #FFFFFF;
+        border-bottom: 1px solid var(--dark-line);
+        background: rgba(5, 6, 15, 0.35);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: color 240ms ease, background 240ms ease, border-color 240ms ease;
+      }
+
+      .topbar.is-light {
+        color: var(--ink);
+        border-bottom-color: var(--line);
+        background: rgba(250, 246, 236, 0.88);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand img {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+      }
+
+      .brand-title {
+        font-family: var(--font-display);
+        font-size: 0.94rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+
+      .brand-sub {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        opacity: 0.62;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-links a,
+      .nav-shuffle {
+        position: relative;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        opacity: 0.82;
+        transition: opacity 180ms ease;
+      }
+
+      .nav-links a:hover,
+      .nav-shuffle:hover {
+        opacity: 1;
+      }
+
+      .nav-shuffle {
+        padding: 6px 12px;
+        border: 1px solid currentColor;
+      }
+
+      /* === ACT I: FULL-BLEED 100SVH COSMIC CINEMA === */
+      .act-film {
+        position: relative;
+        height: 100svh;
+        min-height: 580px;
+        width: 100%;
+        background: var(--dark);
+        color: #FFFFFF;
+        overflow: hidden;
+      }
+
+      .film-wrap {
+        position: absolute;
+        inset: 0;
+        transform: scale(var(--film-scale, 1)) translate3d(0, var(--film-y, 0px), 0);
+        will-change: transform;
+      }
+
+      .film-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 34%;
+      }
+
+      .film-scrim {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(5, 6, 15, 0.5) 0%, transparent 28%),
+          linear-gradient(0deg, rgba(5, 6, 15, 0.9) 0%, rgba(5, 6, 15, 0.32) 38%, transparent 70%);
+      }
+
+      .film-hud {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        padding: 78px var(--pad-x) clamp(28px, 5vh, 52px);
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .film-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.8rem, 8.2vw, 7.2rem);
+        font-weight: 800;
+        line-height: 0.94;
+        letter-spacing: -0.04em;
+      }
+
+      .film-title span {
+        display: block;
+        color: rgba(255, 255, 255, 0.66);
+        font-size: clamp(1.35rem, 3.3vw, 3rem);
+        margin-top: 8px;
+        letter-spacing: -0.02em;
+      }
+
+      .film-sub {
+        margin: 16px 0 0;
+        font-family: var(--font-mono);
+        font-size: clamp(0.68rem, 1.1vw, 0.82rem);
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .film-controls {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 14px;
+      }
+
+      .film-btns {
+        display: flex;
+        gap: 10px;
+      }
+
+      .hair-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 0 14px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+      }
+
+      .hair-btn:hover {
+        background: #FFFFFF;
+        color: #05060F;
+        border-color: #FFFFFF;
+      }
+
+      .scroll-cue {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.75);
+        animation: nudge 2.4s ease-in-out infinite;
+      }
+
+      @keyframes nudge {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(6px); }
+      }
+
+      /* === ACT II: FULL-SCREEN SEAMLESS CHARACTER THEATER === */
+      .act-stage {
+        position: relative;
+        height: 100svh;
+        min-height: 660px;
+        width: 100%;
+        background: var(--paper);
+        color: var(--ink);
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stage-ambient {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle at 50% 48%, var(--stage-tint) 0%, transparent 62%);
+        transition: background 450ms ease;
+      }
+
+      .stage-viewport {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 76px var(--pad-x) 48px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: minmax(0, 1fr);
+        touch-action: pan-y;
+        user-select: none;
+      }
+
+      .stage-viewport > * {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .stage-top-hud,
+      .stage-bot-hud {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .stage-top-hud {
+        align-items: center;
+      }
+
+      .stage-top-hud > *,
+      .stage-bot-hud > * {
+        min-width: 0;
+      }
+
+      .stage-counter {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+      }
+
+      .stage-tribe {
+        margin-left: 10px;
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+
+      .stage-shuffle-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 7px 14px;
+        border: 1px solid var(--line-strong);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        transition: background 180ms ease, color 180ms ease;
+      }
+
+      .stage-shuffle-btn:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      /* 3-Layer Parallax Centerpiece */
+      .stage-center {
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: visible;
+      }
+
+      .stage-wm {
+        position: absolute;
+        z-index: 1;
+        font-family: var(--font-display);
+        font-size: clamp(14rem, 36vw, 34rem);
+        font-weight: 800;
+        line-height: 0.8;
+        letter-spacing: 0.14em;
+        text-indent: 0.14em;
+        color: rgba(23, 20, 17, 0.045);
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .stage-figure-wrap {
+        position: relative;
+        z-index: 2;
+        width: min(490px, 78vw, 44vh);
+        aspect-ratio: 1 / 1;
+        cursor: pointer;
+        will-change: transform;
+      }
+
+      .stage-figure {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: opacity 180ms ease;
+        -webkit-mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
+        mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
+      }
+
+      .stage-figure.is-swapping {
+        opacity: 0.18;
+      }
+
+      .stage-locked,
+      .cell-locked,
+      .dossier-locked {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px;
+        text-align: center;
+        border: 1px solid rgba(255, 224, 130, 0.28);
+        background:
+          radial-gradient(circle at 50% 42%, var(--locked-glow, rgba(124, 231, 255, 0.35)), transparent 68%),
+          linear-gradient(155deg, #14173A 0%, #090B1E 100%);
+        color: #FFE082;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stage-locked {
+        display: none;
+        gap: 14px;
+      }
+
+      .stage-locked.is-visible {
+        display: flex;
+      }
+
+      .dossier-locked {
+        width: min(380px, 74vw);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        gap: 14px;
+      }
+
+      .locked-star {
+        width: 46px;
+        height: 46px;
+        filter: drop-shadow(0 0 14px rgba(255, 224, 130, 0.62));
+        animation: slow-spin 14s linear infinite;
+      }
+
+      .stage-locked .locked-star,
+      .dossier-locked .locked-star {
+        width: 84px;
+        height: 84px;
+      }
+
+      .locked-badge {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #FFE082;
+        text-transform: uppercase;
+      }
+
+      .locked-sub {
+        font-size: 0.78rem;
+        color: rgba(244, 240, 230, 0.72);
+        max-width: 85%;
+        line-height: 1.4;
+      }
+
+      #sparkCanvas {
+        position: absolute;
+        inset: -80px;
+        width: calc(100% + 160px);
+        height: calc(100% + 160px);
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .stage-name {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 4.4vw, 3.8rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .stage-en {
+        margin-left: 10px;
+        font-family: var(--font-mono);
+        font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+        color: var(--ink-mute);
+        font-weight: 600;
+      }
+
+      .stage-quote {
+        margin: 10px 0 0;
+        font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+        color: var(--ink-soft);
+        max-width: min(34rem, 100%);
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .stage-right-hud {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+      }
+
+      .stage-dna {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--ink-soft);
+      }
+
+      .stage-nav-btns {
+        display: flex;
+        align-items: center;
+      }
+
+      .stage-nav-btn {
+        min-width: 44px;
+        height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--line-strong);
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        margin-left: -1px;
+        transition: background 160ms ease, color 160ms ease;
+      }
+
+      .stage-nav-btn:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .stage-scrubber {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: var(--line);
+        z-index: 5;
+        cursor: pointer;
+      }
+
+      .stage-scrubber-fill {
+        height: 100%;
+        width: 5%;
+        background: var(--ink);
+        transition: width 260ms ease;
+      }
+
+      /* === KINETIC VELOCITY MARQUEE === */
+      .marquee-band {
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+        overflow: hidden;
+        padding: 13px 0;
+      }
+
+      .marquee-track {
+        display: flex;
+        white-space: nowrap;
+        will-change: transform;
+      }
+
+      .marquee-item {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--ink-soft);
+        padding-right: 36px;
+      }
+
+      /* === ACT III: ZERO-CARD SWISS 64-SPECIES GRID === */
+      .act-index {
+        background: var(--paper);
+        padding: 56px 0 0;
+      }
+
+      .index-head {
+        padding: 0 var(--pad-x);
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      .index-head h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.5vw, 3.8rem);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+      }
+
+      .index-count {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+      }
+
+      .filter-bar {
+        padding: 0 var(--pad-x);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .tribe-tabs {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .tribe-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tribe-tab {
+        position: relative;
+        flex: none;
+        padding: 14px 0;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--ink-mute);
+        white-space: nowrap;
+        transition: color 180ms ease;
+      }
+
+      .tribe-tab:hover,
+      .tribe-tab.is-active {
+        color: var(--ink);
+      }
+
+      .tribe-tab.is-active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: var(--ink);
+      }
+
+      .ready-filter {
+        flex: none;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+
+      .ready-filter.is-active {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+
+      .index-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .cell {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px 20px 20px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+        text-align: left;
+        transition: background 220ms ease;
+      }
+
+      .cell:hover {
+        background: #F4EFE2;
+      }
+
+      .cell-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--ink-mute);
+      }
+
+      .cell-media {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        display: grid;
+        place-items: center;
+        margin: 10px 0;
+      }
+
+      .cell-media img {
+        width: 90%;
+        height: 90%;
+        object-fit: contain;
+        transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        -webkit-mask-image: radial-gradient(closest-side, #000 68%, transparent 98%);
+        mask-image: radial-gradient(closest-side, #000 68%, transparent 98%);
+      }
+
+      .cell:hover .cell-media img {
+        transform: translateY(-6px) scale(1.05);
+      }
+
+      .cell:hover .cell-locked {
+        border-color: rgba(255, 224, 130, 0.56);
+      }
+
+      @keyframes slow-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .cell-name {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .cell-dna {
+        margin-top: 3px;
+        font-size: 0.75rem;
+        color: var(--ink-soft);
+      }
+
+      /* === ACT V: FULL-SCREEN EDITORIAL DOSSIER === */
+      .dossier {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: var(--paper);
+        color: var(--ink);
+        display: grid;
+        grid-template-rows: 58px 1fr;
+        transform: translateY(100%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+      }
+
+      .dossier.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .dossier-top {
+        padding: 0 var(--pad-x);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+
+      .dossier-top-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .dossier-top-actions button:hover {
+        text-decoration: underline;
+      }
+
+      .dossier-body {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        overflow-y: auto;
+      }
+
+      .dossier-visual {
+        display: grid;
+        place-items: center;
+        padding: 32px;
+        border-right: 1px solid var(--line);
+      }
+
+      .dossier-visual img {
+        width: min(460px, 76vw);
+        height: min(460px, 76vw);
+        object-fit: contain;
+        cursor: pointer;
+        -webkit-mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
+        mask-image: radial-gradient(closest-side, #000 66%, transparent 98%);
+      }
+
+      .dossier-specs {
+        padding: clamp(24px, 4vw, 54px) var(--pad-x);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .dossier-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        font-weight: 800;
+        line-height: 1.05;
+      }
+
+      .dossier-en {
+        margin-top: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--ink-mute);
+      }
+
+      .dossier-quote {
+        margin: 18px 0 24px;
+        font-size: 1.04rem;
+        line-height: 1.6;
+        color: var(--ink-soft);
+      }
+
+      .spec-table {
+        border-top: 1px solid var(--line);
+      }
+
+      .spec-row {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 14px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.88rem;
+      }
+
+      .spec-key {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-mute);
+        padding-top: 2px;
+      }
+
+      .stat-bars {
+        display: grid;
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .stat-line {
+        display: grid;
+        grid-template-columns: 44px 1fr 30px;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+      }
+
+      .stat-track {
+        height: 2px;
+        background: var(--line);
+      }
+
+      .stat-fill {
+        height: 100%;
+        background: var(--ink);
+        transition: width 320ms ease;
+      }
+
+      .dossier-cta {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .dossier-btn {
+        padding: 11px 20px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+
+      /* === FOOTER & MOBILE BAR === */
+      footer {
+        padding: 24px var(--pad-x);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 24px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--ink-mute);
+        background: var(--paper);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .footer-link {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--ink);
+        padding-bottom: 2px;
+        border-bottom: 1px solid transparent;
+        transition: border-color 160ms ease;
+      }
+
+      .footer-link:hover {
+        border-bottom-color: var(--ink);
+      }
+
+      .footer-copy {
+        padding: 6px 12px;
+        border: 1px solid var(--line-strong);
+        background: transparent;
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+      }
+
+      .footer-copy:hover {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+
+      .copy-feedback {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #2D6A8E;
+      }
+
+      .mobile-bar {
+        display: none;
+      }
+
+      @media (max-width: 1024px) {
+        .index-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .dossier-body {
+          grid-template-columns: 1fr;
+        }
+
+        .dossier-visual {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+      }
+
+      @media (max-width: 860px) {
+        .cursor-ring {
+          display: none !important;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .brand-sub {
+          display: none;
+        }
+
+        .film-hud {
+          padding-bottom: calc(74px + env(safe-area-inset-bottom));
+        }
+
+        .mobile-bar {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 45;
+          height: calc(52px + env(safe-area-inset-bottom));
+          padding-bottom: env(safe-area-inset-bottom);
+          border-top: 1px solid var(--line);
+          background: rgba(250, 246, 236, 0.95);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          color: var(--ink);
+        }
+
+        .mobile-bar a {
+          display: grid;
+          place-items: center;
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
+          font-weight: 700;
+          color: var(--ink-mute);
+          border-right: 1px solid var(--line);
+        }
+
+        .mobile-bar a:last-child {
+          border-right: 0;
+        }
+
+        .mobile-bar a.is-active {
+          color: var(--ink);
+          background: rgba(23, 20, 17, 0.05);
+        }
+
+        footer {
+          padding-bottom: calc(74px + env(safe-area-inset-bottom));
+        }
+
+        .stage-viewport {
+          padding: 70px var(--pad-x) calc(68px + env(safe-area-inset-bottom));
+        }
+      }
+
+      @media (max-width: 680px) {
+        .film-hud {
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-end;
+        }
+
+        .film-controls {
+          align-items: flex-start;
+        }
+
+        .stage-bot-hud {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .stage-right-hud {
+          width: 100%;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        .stage-dna {
+          display: none;
+        }
+
+        .index-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .filter-bar {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+        }
+
+        .ready-filter {
+          align-self: flex-start;
+          margin: 10px 0;
+        }
+
+        .index-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cell {
+          padding: 12px 12px 14px;
+        }
+
+        .dossier-visual img {
+          width: 220px;
+          height: 220px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Magnetic Physics Cursor (Desktop) -->
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+      <span class="cursor-label" id="cursorLabel"></span>
+    </div>
+
+    <!-- Minimal Hairline Topbar -->
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#film">
+        <img src="assets/logo-128.png" alt="Nebubu logo" />
+        <span class="brand-title">NEBUBU</span>
+        <span class="brand-sub">/ 星卜卜 · 64 SOULS</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#stage">STAGE 舞台</a>
+          <a href="#index">INDEX 64</a>
+          <a href="#footer">LINKS 入口</a>
+        </nav>
+        <button class="nav-shuffle" id="topShuffleBtn" type="button">SHUFFLE ✦</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ACT I: FULL-BLEED COSMIC CINEMA -->
+      <section class="act-film" id="film" data-section="film">
+        <div class="film-wrap" id="filmWrap">
+          <video
+            class="film-video"
+            id="heroFilmVideo"
+            src="assets/nebubu-promo.mp4"
+            poster="assets/nebubu-promo-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            disablepictureinpicture
+            tabindex="-1"
+          ></video>
+        </div>
+        <div class="film-scrim" aria-hidden="true"></div>
+        <div class="film-hud">
+          <div>
+            <h1 class="film-title">
+              NEBUBU
+              <span>64 种灵魂 · 同一颗尾尖星核</span>
+            </h1>
+            <p class="film-sub">WECHAT MINI GAMES · MINI PROGRAMS · OPEN WORLD</p>
+          </div>
+          <div class="film-controls">
+            <div class="film-btns">
+              <button class="hair-btn" id="heroFilmToggle" type="button">PAUSE</button>
+              <button class="hair-btn" id="heroFilmSound" type="button">SOUND OFF</button>
+            </div>
+            <a class="scroll-cue" href="#stage">SCROLL TO ENTER STAGE ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT II: FULL-SCREEN INTERACTIVE CHARACTER THEATER -->
+      <section class="act-stage" id="stage" data-section="stage">
+        <div class="stage-ambient" id="stageAmbient"></div>
+        <div class="stage-viewport" id="stageViewport">
+          <div class="stage-top-hud">
+            <div>
+              <span class="stage-counter" id="stageCounter">01 / 64</span>
+              <span class="stage-tribe" id="stageTribe">星际与赛博族 · 微信小游戏</span>
+            </div>
+            <button class="stage-shuffle-btn" id="stageShuffleBtn" type="button">SHUFFLE ✦</button>
+          </div>
+
+          <div class="stage-center">
+            <div class="stage-wm" id="stageWm" aria-hidden="true">01</div>
+            <div class="stage-figure-wrap" id="stageFigureWrap" title="点击互动弹跳 / 左右拖拽切换">
+              <canvas id="sparkCanvas"></canvas>
+              <img class="stage-figure" id="stageImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="01 宇航卜卜" />
+              <div class="stage-locked" id="stageLocked" aria-hidden="true">
+                <svg class="locked-star" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z" />
+                  <circle cx="12" cy="12" r="2.2" fill="#FFF8DC" />
+                </svg>
+                <span class="locked-badge">LOCKED · 未解锁</span>
+                <span class="locked-sub" id="stageLockedSub">尾尖星核孵化中</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-bot-hud">
+            <div>
+              <h2 class="stage-name">
+                <span id="stageName">宇航卜卜</span><span class="stage-en" id="stageEn">ASTRO</span>
+              </h2>
+              <p class="stage-quote" id="stageQuote">“舱门已开启，系好星光安全带，准备跳往下一颗小行星！”</p>
+            </div>
+            <div class="stage-right-hud">
+              <span class="stage-dna" id="stageDna">月尘银灰 × 宇航亮橘 · 1.0×</span>
+              <div class="stage-nav-btns">
+                <button class="stage-nav-btn" id="stagePrevBtn" type="button" aria-label="上一只">←</button>
+                <button class="stage-nav-btn" id="stageNextBtn" type="button" aria-label="下一只">→</button>
+                <button class="stage-nav-btn" id="stageSpecBtn" type="button">SPEC +</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-scrubber" id="stageScrubber" aria-hidden="true">
+          <div class="stage-scrubber-fill" id="stageScrubberFill"></div>
+        </div>
+      </section>
+
+      <!-- VELOCITY MARQUEE -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
+          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
+          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
+          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
+        </div>
+      </div>
+
+      <!-- ACT III: ZERO-CARD 64-SPECIES SWISS GRID -->
+      <section class="act-index" id="index" data-section="index">
+        <div class="index-head">
+          <h2>INDEX 64</h2>
+          <span class="index-count" id="indexCount">64 / 64 · 38 READY</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tribe-tabs" id="tribeTabs" role="tablist" aria-label="按族群筛选"></div>
+          <button class="ready-filter" id="onlyReadyToggle" type="button" aria-pressed="false">READY 38</button>
+        </div>
+
+        <div class="index-grid" id="indexGrid"></div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <span>© <span id="year"></span> NEBUBU · 星卜卜 · 64 SOULS · ONE TAIL STAR</span>
+      <div class="footer-links">
+        <a class="footer-link" href="https://invest.gnar127.com/" target="_blank" rel="noreferrer">INVEST ↗</a>
+        <a class="footer-link" href="diary/">DIARY ↗</a>
+        <a class="footer-link" href="https://asset.gnar127.com/" target="_blank" rel="noreferrer">ASSET ↗</a>
+        <button class="footer-copy" id="copyWechatBtn" type="button">WECHAT: NEBUBU</button>
+        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Hairline Bar -->
+    <nav class="mobile-bar" id="mobileBar" aria-label="移动端快捷导航">
+      <a class="is-active" href="#film" data-bar="film">FILM</a>
+      <a href="#stage" data-bar="stage">STAGE</a>
+      <a href="#index" data-bar="index">INDEX 64</a>
     </nav>
-  </header>
-  <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="sun" aria-hidden="true">✳</span> HELLO, I'M GNAR127</p>
-        <h1 id="hero-title">把好奇心，<br>做成<span class="scribble">好玩的东西<svg viewBox="0 0 420 22" preserveAspectRatio="none" aria-hidden="true"><path d="M5 13Q190 0 413 12M45 20Q200 7 360 18"/></svg></span>。</h1>
-        <p class="hero-description">一个和 AI 一起造东西的独立开发者。<br>做让人想玩的游戏，也做让日常轻松一点的工具。</p>
-        <div class="hero-actions"><a class="button primary" href="#work">逛逛我的作品 <span aria-hidden="true">↓</span></a><span class="hand-note">想到什么，就动手试试。<svg viewBox="0 0 70 32" aria-hidden="true"><path d="M66 3Q45 33 6 17m10-6L5 17l9 8"/></svg></span></div>
-        <div class="hero-footnote"><span class="status-dot" aria-hidden="true"></span> 持续创作中 <span class="separator">/</span> MADE WITH CURIOSITY & AI</div>
+
+    <!-- Full-Screen Editorial Character Dossier -->
+    <aside class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" aria-hidden="true">
+      <div class="dossier-top">
+        <span id="dossierCode">NBB-01 / 64</span>
+        <div class="dossier-top-actions">
+          <button id="dossierPrevBtn" type="button">← PREV</button>
+          <button id="dossierNextBtn" type="button">NEXT →</button>
+          <button id="dossierCloseBtn" type="button">CLOSE ×</button>
+        </div>
       </div>
-      <div class="hero-art">
-        <div class="mascot-backdrop"></div>
-        <span class="art-star star-one" aria-hidden="true">✳</span><span class="art-star star-two" aria-hidden="true">✦</span>
-        <span class="hello-bubble">嗨，欢迎来玩！</span>
-        <img class="hero-mascot" src="assets/nebubu-mascot.webp" alt="nebubu：蓝色星星眼、星星尾巴的奶油色小猫" width="1000" height="545" fetchpriority="high">
-        <div class="mascot-caption"><span class="caption-arrow" aria-hidden="true">↖</span> 这是 nebubu<br><small>我的吉祥物，也是创作搭子。</small></div>
-        <span class="orbit-note" aria-hidden="true">A LITTLE CAT, A LOT OF IDEAS.</span>
+
+      <div class="dossier-body">
+        <div class="dossier-visual" id="dossierVisual">
+          <img id="dossierImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="星卜卜高清展示" />
+        </div>
+
+        <div class="dossier-specs">
+          <h2 class="dossier-title" id="dossierTitle">01 宇航卜卜</h2>
+          <div class="dossier-en" id="dossierEn">ASTRO · 好奇收藏派</div>
+          <p class="dossier-quote" id="dossierQuote">“舱门已开启！”</p>
+
+          <div class="spec-table">
+            <div class="spec-row"><span class="spec-key">COLOR DNA</span><span id="dossierDna">月尘银灰 × 宇航亮橘</span></div>
+            <div class="spec-row"><span class="spec-key">SCALE</span><span id="dossierScale">1.0×</span></div>
+            <div class="spec-row"><span class="spec-key">TRIBE</span><span id="dossierTribe">星际与赛博族 · 星轨空港</span></div>
+            <div class="spec-row"><span class="spec-key">ROLE</span><span id="dossierRole">星际跳跃 / 失重闯关小游戏</span></div>
+            <div class="spec-row"><span class="spec-key">OUTFIT</span><span id="dossierVisualSpec">全套珠光白橙太空服</span></div>
+          </div>
+
+          <div class="stat-bars">
+            <div class="stat-line"><span>活力</span><div class="stat-track"><div class="stat-fill" id="dBarE" style="width:76%"></div></div><span id="dValE">76</span></div>
+            <div class="stat-line"><span>理性</span><div class="stat-track"><div class="stat-fill" id="dBarL" style="width:64%"></div></div><span id="dValL">64</span></div>
+            <div class="stat-line"><span>治愈</span><div class="stat-track"><div class="stat-fill" id="dBarC" style="width:78%"></div></div><span id="dValC">78</span></div>
+          </div>
+
+          <div class="dossier-cta">
+            <a class="dossier-btn" id="dossierAction" href="#stage">VIEW ON STAGE ↑</a>
+          </div>
+        </div>
       </div>
-    </section>
-    <section class="works wrap" id="work" aria-labelledby="works-title">
-      <div class="section-heading"><div><p class="eyebrow">THE THINGS I MAKE</p><h2 id="works-title">一些认真做的<span class="orange">小世界</span><span class="heading-star" aria-hidden="true">✴</span></h2></div><p>从一个「如果可以呢」开始，<br>慢慢变成你可以打开的作品。</p></div>
-      <div class="work-toolbar"><div class="filters" role="group" aria-label="按作品类别筛选">
-        <button type="button" class="filter active" data-filter="all" aria-pressed="true">全部作品 <span>07</span></button>
-        <button type="button" class="filter" data-filter="play" aria-pressed="false">游戏与陪伴 <span>03</span></button>
-        <button type="button" class="filter" data-filter="tools" aria-pressed="false">实用工具 <span>03</span></button>
-        <button type="button" class="filter" data-filter="dev" aria-pressed="false">开发者工具 <span>01</span></button>
-      </div><p class="work-count" id="work-count" role="status" aria-live="polite">7 个作品，继续生长中</p></div>
-      <div id="featured-project"></div><div class="project-grid" id="project-grid"></div>
-      <noscript><p>请启用 JavaScript 查看作品封面、介绍与宣传片。</p><ul><li><a href="https://cityhd.gnar127.com/">自由都市 City Runner</a></li><li><a href="films/lifesimu/">小鸭漫游记 · 宣传短片</a></li><li><a href="https://invest.gnar127.com/">Nebubu Invest</a></li><li><a href="diary/">Nebubu Diary</a></li><li><a href="https://asset.gnar127.com/">Asset Calculator</a></li><li><a href="https://api.gnar127.com/">Nebubu API</a></li><li><a href="https://github.com/Gnar127/pet_online">Pet Online · 项目仓库</a></li></ul></noscript>
-      <div class="work-end"><span aria-hidden="true">✳</span><p>还会有下一个好点子。<small>更多作品，正在慢慢长出来。</small></p><a href="https://github.com/Gnar127" target="_blank" rel="noreferrer">去 GitHub 看看进展 <span aria-hidden="true">↗</span></a></div>
-    </section>
-    <section class="about" id="about" aria-labelledby="about-title"><div class="about-inner wrap">
-      <div class="about-copy"><p class="eyebrow">ONE DEVELOPER & A LITTLE CAT</p><h2 id="about-title">我是 gnar127，<br>旁边这位是 <span class="orange">nebubu</span>。</h2><p>我喜欢把脑海里的小想法，变成能玩、能用的东西。AI 是我的创作伙伴，从第一行代码到一个新世界，我们一起把「试试看」变成现实。</p><p>nebubu 是这个创作空间里的吉祥物。一只温柔、好奇的小猫，陪我开发，也陪你发现下一个喜欢的作品。</p><a class="text-link" href="https://github.com/Gnar127" target="_blank" rel="noreferrer">在 GitHub 认识我 <span aria-hidden="true">↗</span></a></div>
-      <div class="about-film"><div class="film-label"><span>MEET NEBUBU</span><span>原版宣传片</span></div><video id="nebubu-film" controls playsinline preload="none" poster="assets/nebubu-promo-poster.jpg" aria-label="nebubu 原版品牌宣传片"><source src="assets/nebubu-promo.mp4" type="video/mp4">你的浏览器不支持视频播放。<a href="assets/nebubu-promo.mp4">打开 nebubu 宣传片</a></video><p>一点温柔，一点好奇，还有很多想做的事。</p></div>
-    </div></section>
-  </main>
-  <footer class="footer wrap"><div><a class="wordmark" href="#top">gnar<span>127</span><i aria-hidden="true">✳</i></a><p>小小的想法，也值得被做出来。</p></div><div class="footer-right"><a href="#work">所有作品</a><a href="https://github.com/Gnar127" target="_blank" rel="noreferrer">GitHub ↗</a><span>© <span id="year">2026</span> gnar127 · 有 nebubu 陪着</span></div></footer>
-</body>
+    </aside>
+
+    <script>
+      const FALLBACK = {
+        tribes: [
+          { key: "cosmos", name: "星际赛博", themeHex: "#2D6A8E" },
+          { key: "eastern", name: "东方国风", themeHex: "#C84B31" },
+          { key: "gourmet", name: "美味甜品", themeHex: "#D96F55" },
+          { key: "nature", name: "自然森海", themeHex: "#3A8F5C" },
+          { key: "arcane", name: "奇幻魔法", themeHex: "#6E5AC4" },
+          { key: "street", name: "街头潮玩", themeHex: "#3B825E" },
+          { key: "cozy", name: "居家睡衣", themeHex: "#7B6AA8" },
+          { key: "academy", name: "职业学院", themeHex: "#4A3F8F" }
+        ],
+        species: [
+          { id: "nbb-01-astro", num: 1, code: "NBB-01", tribe: "cosmos", tribeName: "星际与赛博族", trackLabel: "微信小游戏", habitat: "星轨空港", themeHex: "#2D6A8E", name: "宇航卜卜", codename: "Astro", archetype: "好奇收藏派", stats: { energy: 76, logic: 64, calm: 78 }, scale: "1.0×", colorDna: "月尘银灰 × 宇航亮橘", surfaceRole: "星际跳跃 / 失重闯关小游戏", voiceLine: "“舱门已开启，系好星光安全带，准备跳往下一颗小行星！”", visualSpec: "月尘银灰绒毛×宇航亮橘花纹，全套珠光白橙太空服", artPng: "assets/art/species_v2/nbb-01-astro.webp", artWebp: "assets/art/species_v2/nbb-01-astro.webp", hasArt: true },
+          { id: "nbb-09-lion", num: 9, code: "NBB-09", tribe: "eastern", tribeName: "东方与国风族", trackLabel: "微信小游戏", habitat: "朱雀星坊", themeHex: "#C84B31", name: "醒狮卜卜", codename: "Lion", archetype: "热血行动派", stats: { energy: 94, logic: 48, calm: 56 }, scale: "1.4×", colorDna: "暖象牙白 × 朱砂红", surfaceRole: "节庆派对 / 节奏敲鼓小游戏", voiceLine: "“咚咚锵！新年好运和第一名全都由本狮包揽啦！”", visualSpec: "暖象牙长绒×朱砂红花纹，红金醒狮虎头帽披风", artPng: "assets/art/species_v2/nbb-09-lion.webp", artWebp: "assets/art/species_v2/nbb-09-lion.webp", hasArt: true },
+          { id: "nbb-10-porcelain", num: 10, code: "NBB-10", tribe: "eastern", tribeName: "东方与国风族", trackLabel: "微信小游戏", habitat: "朱雀星坊", themeHex: "#C84B31", name: "青花卜卜", codename: "Porcelain", archetype: "冷静推演派", stats: { energy: 44, logic: 95, calm: 68 }, scale: "1.15×", colorDna: "纯雪瓷白 × 青花钴蓝", surfaceRole: "瓷器合成 / 国风拼图小游戏", voiceLine: "“釉色一笔不能乱，这枚星纹青花瓶终于烧制妥当了。”", visualSpec: "纯雪瓷白绒毛×青花钴蓝花纹，宋制青花汉服", artPng: "assets/art/species_v2/nbb-10-porcelain.webp", artWebp: "assets/art/species_v2/nbb-10-porcelain.webp", hasArt: true },
+          { id: "nbb-17-berry", num: 17, code: "NBB-17", tribe: "gourmet", tribeName: "美味与甜品族", trackLabel: "微信小游戏", habitat: "蜜糖烘焙街", themeHex: "#D96F55", name: "草莓奶油卜卜", codename: "Berry", archetype: "古灵精怪派", stats: { energy: 86, logic: 54, calm: 70 }, scale: "0.75×", colorDna: "草莓柔粉 × 奶霜白", surfaceRole: "甜品三消 / 蛋糕店经营", voiceLine: "“刚裱好最后一道奶油花边！甜度百分百！”", visualSpec: "草莓柔粉绒毛×奶霜白花纹，奶油蓬蓬裙", artPng: "assets/art/species_v2/nbb-17-berry.webp", artWebp: "assets/art/species_v2/nbb-17-berry.webp", hasArt: true },
+          { id: "nbb-26-jelly", num: 26, code: "NBB-26", tribe: "nature", tribeName: "自然与森海族", trackLabel: "微信小游戏", habitat: "翠屿珊瑚湾", themeHex: "#3A8F5C", name: "深海水母卜卜", codename: "Jelly", archetype: "深夜慢游派", stats: { energy: 32, logic: 62, calm: 95 }, scale: "0.8×", colorDna: "浅冰海蓝 × 暮夜靛蓝", surfaceRole: "深海探索 / 治愈放置小游戏", voiceLine: "“跟着海流慢慢飘着就好，海底的星光从不催任何人。”", visualSpec: "浅冰海蓝绒毛×暮夜靛蓝花纹，半透明水母欧根纱", artPng: "assets/art/species_v2/nbb-26-jelly.webp", artWebp: "assets/art/species_v2/nbb-26-jelly.webp", hasArt: true },
+          { id: "nbb-41-graffiti", num: 41, code: "NBB-41", tribe: "street", tribeName: "街头与潮玩族", trackLabel: "微信小游戏", habitat: "霓虹滑板场", themeHex: "#3B825E", name: "涂鸦卜卜", codename: "Graffiti", archetype: "古灵精怪派", stats: { energy: 86, logic: 54, calm: 70 }, scale: "1.25×", colorDna: "炭灰烟黑 × 荧光青绿", surfaceRole: "涂鸦创作 / 贴纸手账小程序", voiceLine: "“这面空白墙太单调了，喷两颗荧光星星上去才够酷！”", visualSpec: "炭灰烟黑绒毛×荧光青绿花纹，涂鸦卫衣与喷漆罐", artPng: "assets/art/species_v2/nbb-41-graffiti.webp", artWebp: "assets/art/species_v2/nbb-41-graffiti.webp", hasArt: true }
+        ]
+      };
+
+      let tribes = FALLBACK.tribes;
+      let species = FALLBACK.species;
+      let litList = [];
+      let filteredList = [];
+      let stagePos = 0;
+      let activeTribe = "all";
+      let onlyReady = false;
+      let dossierId = null;
+      let lastTrigger = null;
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      // Physics state for 60fps damped spring engine
+      let mouseNX = 0, mouseNY = 0;
+      let lerpX = 0, lerpY = 0;
+      let cursorX = -100, cursorY = -100, curTargetX = -100, curTargetY = -100;
+      let dragX = 0, dragTargetX = 0, isDragging = false, dragStartX = 0, dragStartY = 0, dragLocked = null;
+      let jellyScale = 1, jellyVel = 0;
+      let marqueeOffset = 0, lastScrollY = window.scrollY, scrollVel = 0;
+      let sparks = [];
+
+      const topbar = document.getElementById("topbar");
+      const filmSection = document.getElementById("film");
+      const filmWrap = document.getElementById("filmWrap");
+      const heroFilmVideo = document.getElementById("heroFilmVideo");
+      const heroFilmToggle = document.getElementById("heroFilmToggle");
+      const heroFilmSound = document.getElementById("heroFilmSound");
+
+      const stageSection = document.getElementById("stage");
+      const stageAmbient = document.getElementById("stageAmbient");
+      const stageViewport = document.getElementById("stageViewport");
+      const stageWm = document.getElementById("stageWm");
+      const stageFigureWrap = document.getElementById("stageFigureWrap");
+      const stageImg = document.getElementById("stageImg");
+      const stageLocked = document.getElementById("stageLocked");
+      const stageLockedSub = document.getElementById("stageLockedSub");
+      const stageCounter = document.getElementById("stageCounter");
+      const stageTribe = document.getElementById("stageTribe");
+      const stageName = document.getElementById("stageName");
+      const stageEn = document.getElementById("stageEn");
+      const stageQuote = document.getElementById("stageQuote");
+      const stageDna = document.getElementById("stageDna");
+      const stageScrubber = document.getElementById("stageScrubber");
+      const stageScrubberFill = document.getElementById("stageScrubberFill");
+      const sparkCanvas = document.getElementById("sparkCanvas");
+      const sparkCtx = sparkCanvas ? sparkCanvas.getContext("2d") : null;
+
+      const marqueeTrack = document.getElementById("marqueeTrack");
+      const tribeTabs = document.getElementById("tribeTabs");
+      const onlyReadyToggle = document.getElementById("onlyReadyToggle");
+      const indexCount = document.getElementById("indexCount");
+      const indexGrid = document.getElementById("indexGrid");
+
+      const copyWechatBtn = document.getElementById("copyWechatBtn");
+      const copyFeedback = document.getElementById("copyFeedback");
+
+      const dossier = document.getElementById("dossier");
+      const dossierVisual = document.getElementById("dossierVisual");
+      const dossierImg = document.getElementById("dossierImg");
+
+      const cursorRing = document.getElementById("cursorRing");
+      const cursorLabel = document.getElementById("cursorLabel");
+
+      function findById(id) {
+        return species.find((s) => s.id === id) || species[0];
+      }
+
+      function shortTribeName(name) {
+        return name.replace("与", "").replace("族", "");
+      }
+
+      /* === ACT I: VIDEO & SCROLL PARALLAX === */
+      function initFilm() {
+        if (!heroFilmVideo) return;
+        heroFilmVideo.muted = true;
+        const sync = () => {
+          heroFilmToggle.textContent = heroFilmVideo.paused ? "PLAY" : "PAUSE";
+          heroFilmSound.textContent = heroFilmVideo.muted ? "SOUND OFF" : "SOUND ON";
+        };
+        heroFilmVideo.addEventListener("play", sync);
+        heroFilmVideo.addEventListener("pause", sync);
+        heroFilmVideo.addEventListener("volumechange", sync);
+        sync();
+
+        heroFilmToggle.addEventListener("click", () => {
+          if (heroFilmVideo.paused) heroFilmVideo.play().catch(() => {});
+          else heroFilmVideo.pause();
+        });
+        heroFilmSound.addEventListener("click", () => {
+          heroFilmVideo.muted = !heroFilmVideo.muted;
+          if (!heroFilmVideo.muted && heroFilmVideo.paused) heroFilmVideo.play().catch(() => {});
+        });
+
+        if (reduceMotion) {
+          heroFilmVideo.removeAttribute("autoplay");
+          heroFilmVideo.pause();
+        }
+      }
+
+      /* === ACT II: CHARACTER THEATER === */
+      function emitSparks(cx, cy) {
+        if (reduceMotion || !sparkCanvas) return;
+        const colors = ["#FFE082", "#7CE7FF", "#FFAEBE", "#171411"];
+        for (let i = 0; i < 14; i++) {
+          const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.35;
+          const spd = 2.6 + Math.random() * 4.4;
+          sparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: 5 + Math.random() * 6,
+            life: 1,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI
+          });
+        }
+      }
+
+      function triggerBounce() {
+        jellyVel = 0.28;
+        if (sparkCanvas) {
+          emitSparks(sparkCanvas.width / 2, sparkCanvas.height / 2);
+        }
+      }
+
+      const LOCKED_STAR_SVG = `
+        <svg class="locked-star" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z" />
+          <circle cx="12" cy="12" r="2.2" fill="#FFF8DC" />
+        </svg>
+      `;
+
+      function renderStage(pos, withFade = true) {
+        if (!species.length) return;
+        stagePos = ((pos % species.length) + species.length) % species.length;
+        const s = species[stagePos];
+
+        stageCounter.textContent = `${String(stagePos + 1).padStart(2, "0")} / ${String(species.length).padStart(2, "0")}${s.hasArt ? "" : " · LOCKED"}`;
+        stageTribe.textContent = `${s.tribeName} · ${s.trackLabel}`;
+        stageWm.textContent = String(s.num).padStart(2, "0");
+        stageName.textContent = s.name;
+        stageEn.textContent = s.codename.toUpperCase();
+        stageQuote.textContent = s.voiceLine;
+        stageDna.textContent = `${s.colorDna} · ${s.scale}`;
+        stageSection.style.setProperty("--stage-tint", `${s.themeHex || "#E26D4D"}2B`);
+        stageScrubberFill.style.width = `${((stagePos + 1) / species.length) * 100}%`;
+
+        if (!s.hasArt) {
+          stageImg.style.display = "none";
+          stageImg.classList.remove("is-swapping");
+          stageLocked.style.setProperty("--locked-glow", `${s.themeHex || "#7CE7FF"}55`);
+          stageLockedSub.textContent = `星核孵化中 · ${s.colorDna}`;
+          stageLocked.classList.add("is-visible");
+          stageLocked.setAttribute("aria-hidden", "false");
+          jellyVel = 0.12;
+          return;
+        }
+
+        stageLocked.classList.remove("is-visible");
+        stageLocked.setAttribute("aria-hidden", "true");
+        stageImg.style.display = "block";
+
+        if (withFade && !reduceMotion) {
+          stageImg.classList.add("is-swapping");
+          window.setTimeout(() => {
+            stageImg.src = s.artWebp;
+            stageImg.alt = `${s.num} ${s.name}`;
+            stageImg.classList.remove("is-swapping");
+            jellyVel = 0.14;
+          }, 95);
+        } else {
+          stageImg.src = s.artWebp;
+          stageImg.alt = `${s.num} ${s.name}`;
+        }
+      }
+
+      function shuffleStage() {
+        const pool = litList.length > 1 ? litList : species;
+        if (pool.length < 2) return;
+        const current = species[stagePos];
+        let pick = current;
+        while (pick === current) pick = pool[Math.floor(Math.random() * pool.length)];
+        const idx = species.findIndex((x) => x.id === pick.id);
+        renderStage(idx >= 0 ? idx : 0, true);
+      }
+
+      function initStageInteractions() {
+        document.getElementById("stagePrevBtn").addEventListener("click", () => renderStage(stagePos - 1));
+        document.getElementById("stageNextBtn").addEventListener("click", () => renderStage(stagePos + 1));
+        document.getElementById("stageShuffleBtn").addEventListener("click", shuffleStage);
+        document.getElementById("topShuffleBtn").addEventListener("click", () => {
+          shuffleStage();
+          stageSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        });
+        document.getElementById("stageSpecBtn").addEventListener("click", (e) => {
+          if (species[stagePos]) openDossier(species[stagePos].id, e.currentTarget);
+        });
+
+        stageFigureWrap.addEventListener("click", () => {
+          if (Math.abs(dragTargetX) < 8) triggerBounce();
+        });
+
+        stageScrubber.addEventListener("click", (e) => {
+          const rect = stageScrubber.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+          renderStage(Math.floor(ratio * species.length));
+        });
+
+        // Elastic pointer/touch horizontal drag swipe
+        stageViewport.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button")) return;
+          isDragging = true;
+          dragLocked = null;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (finePointer) {
+            curTargetX = e.clientX;
+            curTargetY = e.clientY;
+            mouseNX = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseNY = (e.clientY / window.innerHeight) * 2 - 1;
+          }
+          if (!isDragging) return;
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+          if (!dragLocked) {
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) dragLocked = "h";
+            else if (Math.abs(dy) > 12) { isDragging = false; dragTargetX = 0; return; }
+          }
+          if (dragLocked === "h") {
+            dragTargetX = dx * 0.55;
+          }
+        }, { passive: true });
+
+        const endDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (dragTargetX < -42) renderStage(stagePos + 1);
+          else if (dragTargetX > 42) renderStage(stagePos - 1);
+          dragTargetX = 0;
+          dragLocked = null;
+        };
+        window.addEventListener("pointerup", endDrag);
+        window.addEventListener("pointercancel", endDrag);
+
+        window.addEventListener("keydown", (e) => {
+          if (dossier.classList.contains("is-open")) {
+            if (e.key === "Escape") closeDossier();
+            else if (e.key === "ArrowLeft") stepDossier(-1);
+            else if (e.key === "ArrowRight") stepDossier(1);
+            return;
+          }
+          const rect = stageSection.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.6 && rect.bottom > window.innerHeight * 0.4) {
+            if (e.key === "ArrowLeft") renderStage(stagePos - 1);
+            else if (e.key === "ArrowRight") renderStage(stagePos + 1);
+          }
+        });
+      }
+
+      /* === ACT III: SWISS 64 GRID === */
+      function renderTribeTabs() {
+        const tabs = [
+          `<button class="tribe-tab ${activeTribe === "all" ? "is-active" : ""}" type="button" data-tribe="all">ALL ${species.length}</button>`,
+          ...tribes.map(
+            (t) => `<button class="tribe-tab ${activeTribe === t.key ? "is-active" : ""}" type="button" data-tribe="${t.key}">${shortTribeName(t.name)}</button>`
+          )
+        ];
+        tribeTabs.innerHTML = tabs.join("");
+      }
+
+      function renderIndexGrid() {
+        filteredList = species.filter((s) => {
+          if (activeTribe !== "all" && s.tribe !== activeTribe) return false;
+          if (onlyReady && !s.hasArt) return false;
+          return true;
+        });
+
+        indexCount.textContent = `${filteredList.length} / ${species.length} · ${litList.length} READY`;
+
+        indexGrid.innerHTML = filteredList
+          .map((s) => {
+            const media = s.hasArt
+              ? `<img src="${s.artWebp}" alt="${s.name}" loading="lazy" decoding="async" />`
+              : `
+                <div class="cell-locked" style="--locked-glow:${s.themeHex || "#7CE7FF"}55;">
+                  ${LOCKED_STAR_SVG}
+                  <span class="locked-badge">未解锁 · 孵化中</span>
+                </div>
+              `;
+
+            return `
+              <button class="cell" type="button" data-species-id="${s.id}">
+                <div class="cell-top">
+                  <span>#${String(s.num).padStart(2, "0")}</span>
+                  <span>${s.scale}</span>
+                </div>
+                <div class="cell-media">${media}</div>
+                <div>
+                  <div class="cell-name">${s.name}</div>
+                  <div class="cell-dna">${s.colorDna}</div>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      /* === ACT V: FULL-SCREEN EDITORIAL DOSSIER === */
+      function populateDossier(s) {
+        if (!s) return;
+        dossierId = s.id;
+        document.getElementById("dossierCode").textContent = `${s.code} / ${String(species.length).padStart(2, "0")}`;
+        document.getElementById("dossierTitle").textContent = `${String(s.num).padStart(2, "0")} ${s.name}`;
+        document.getElementById("dossierEn").textContent = `${s.codename.toUpperCase()} · ${s.archetype}`;
+        document.getElementById("dossierQuote").textContent = s.voiceLine;
+        document.getElementById("dossierDna").textContent = s.colorDna;
+        document.getElementById("dossierScale").textContent = s.scale;
+        document.getElementById("dossierTribe").textContent = `${s.tribeName} · ${s.habitat}`;
+        document.getElementById("dossierRole").textContent = s.surfaceRole;
+        document.getElementById("dossierVisualSpec").textContent = s.visualSpec;
+
+        document.getElementById("dBarE").style.width = `${s.stats.energy}%`;
+        document.getElementById("dValE").textContent = s.stats.energy;
+        document.getElementById("dBarL").style.width = `${s.stats.logic}%`;
+        document.getElementById("dValL").textContent = s.stats.logic;
+        document.getElementById("dBarC").style.width = `${s.stats.calm}%`;
+        document.getElementById("dValC").textContent = s.stats.calm;
+
+        const prevLocked = dossierVisual.querySelector(".dossier-locked");
+        if (s.hasArt) {
+          dossierImg.style.display = "block";
+          dossierImg.src = s.artWebp;
+          dossierImg.alt = s.name;
+          if (prevLocked) prevLocked.remove();
+        } else {
+          dossierImg.style.display = "none";
+          const lockedEl = prevLocked || document.createElement("div");
+          lockedEl.className = "dossier-locked";
+          lockedEl.style.setProperty("--locked-glow", `${s.themeHex || "#7CE7FF"}55`);
+          lockedEl.innerHTML = `
+            ${LOCKED_STAR_SVG}
+            <span class="locked-badge">LOCKED · 未解锁</span>
+            <span class="locked-sub">星核孵化中 · ${s.colorDna}</span>
+          `;
+          if (!prevLocked) dossierVisual.appendChild(lockedEl);
+        }
+
+        const act = document.getElementById("dossierAction");
+        if (s.liveHref) {
+          act.textContent = `OPEN LIVE ${s.codename.toUpperCase()} ↗`;
+          act.href = s.liveHref;
+          if (s.liveHref.startsWith("http")) { act.target = "_blank"; act.rel = "noreferrer"; }
+          else { act.removeAttribute("target"); act.removeAttribute("rel"); }
+        } else {
+          act.textContent = "VIEW ON STAGE ↑";
+          act.href = "#stage";
+          act.removeAttribute("target");
+          act.removeAttribute("rel");
+        }
+      }
+
+      function openDossier(id, triggerEl) {
+        lastTrigger = triggerEl || document.activeElement;
+        populateDossier(findById(id));
+        dossier.classList.add("is-open");
+        dossier.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        window.requestAnimationFrame(() => document.getElementById("dossierCloseBtn").focus());
+      }
+
+      function closeDossier() {
+        if (!dossier.classList.contains("is-open")) return;
+        dossier.classList.remove("is-open");
+        dossier.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+      }
+
+      function stepDossier(delta) {
+        const list = filteredList.length ? filteredList : species;
+        const idx = list.findIndex((s) => s.id === dossierId);
+        const nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+        populateDossier(list[nextIdx]);
+      }
+
+      /* === 60FPS PHYSICS, PARALLAX, SPARKS & MAGNETIC CURSOR === */
+      function initPhysicsLoop() {
+        if (sparkCanvas) {
+          sparkCanvas.width = 460;
+          sparkCanvas.height = 460;
+        }
+
+        if (finePointer && !reduceMotion && cursorRing) {
+          window.addEventListener("mousemove", () => cursorRing.classList.add("is-visible"), { once: true });
+          document.addEventListener("mouseover", (e) => {
+            if (e.target.closest("#stageFigureWrap")) {
+              cursorRing.classList.add("is-active");
+              cursorLabel.textContent = "DRAG";
+            } else if (e.target.closest(".cell")) {
+              cursorRing.classList.add("is-active");
+              cursorLabel.textContent = "OPEN";
+            } else if (e.target.closest("button, a")) {
+              cursorRing.classList.add("is-active");
+              cursorLabel.textContent = "";
+            } else {
+              cursorRing.classList.remove("is-active");
+              cursorLabel.textContent = "";
+            }
+          });
+        }
+
+        if (reduceMotion) return;
+
+        function tick() {
+          const sy = window.scrollY;
+          const rawVel = sy - lastScrollY;
+          lastScrollY = sy;
+          scrollVel += (rawVel - scrollVel) * 0.14;
+
+          // Topbar adaptive contrast once past dark Film act
+          const filmBottom = filmSection.offsetHeight - 58;
+          topbar.classList.toggle("is-light", sy > filmBottom);
+
+          // Act I parallax scale & subtle drift
+          if (sy < filmSection.offsetHeight + 80) {
+            const p = Math.min(1, Math.max(0, sy / filmSection.offsetHeight));
+            filmWrap.style.setProperty("--film-scale", (1 + p * 0.08).toFixed(4));
+            filmWrap.style.setProperty("--film-y", `${(p * 42).toFixed(1)}px`);
+          }
+
+          // Damped pointer & swipe physics for Act II
+          lerpX += (mouseNX - lerpX) * 0.08;
+          lerpY += (mouseNY - lerpY) * 0.08;
+          dragX += (dragTargetX - dragX) * 0.22;
+
+          // Jelly spring bounce decay
+          jellyVel += (1 - jellyScale) * 0.22;
+          jellyVel *= 0.72;
+          jellyScale += jellyVel;
+
+          stageWm.style.transform = `translate3d(${(-lerpX * 18 + dragX * 0.28).toFixed(1)}px, ${(-lerpY * 12).toFixed(1)}px, 0)`;
+          const sx = (jellyScale).toFixed(4);
+          const syScale = (2 - jellyScale).toFixed(4);
+          const rotY = (lerpX * 7 + dragX * 0.05).toFixed(2);
+          const rotX = (-lerpY * 6).toFixed(2);
+          stageFigureWrap.style.transform =
+            `perspective(900px) translate3d(${(lerpX * 14 + dragX).toFixed(1)}px, ${(lerpY * 10).toFixed(1)}px, 0) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${sx}, ${syScale})`;
+
+          if (dossier.classList.contains("is-open")) {
+            dossierImg.style.transform = `perspective(900px) rotateX(${(-lerpY * 6).toFixed(2)}deg) rotateY(${(lerpX * 7).toFixed(2)}deg)`;
+          }
+
+          // Velocity-boosted marquee
+          const halfW = marqueeTrack.scrollWidth / 2 || 1200;
+          marqueeOffset -= 0.7 + Math.min(6, Math.abs(scrollVel) * 0.25);
+          if (marqueeOffset <= -halfW) marqueeOffset += halfW;
+          marqueeTrack.style.transform = `translate3d(${marqueeOffset.toFixed(1)}px, 0, 0)`;
+
+          // Spark burst canvas
+          if (sparkCtx && sparks.length) {
+            sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+            sparks = sparks.filter((sp) => sp.life > 0.04);
+            for (const sp of sparks) {
+              sp.x += sp.vx;
+              sp.y += sp.vy;
+              sp.vx *= 0.94;
+              sp.vy *= 0.94;
+              sp.life *= 0.91;
+              sparkCtx.save();
+              sparkCtx.translate(sp.x, sp.y);
+              sparkCtx.rotate(sp.rot);
+              sparkCtx.globalAlpha = sp.life;
+              sparkCtx.fillStyle = sp.color;
+              const r = sp.size * sp.life;
+              sparkCtx.beginPath();
+              sparkCtx.moveTo(0, -r);
+              sparkCtx.lineTo(r * 0.28, -r * 0.28);
+              sparkCtx.lineTo(r, 0);
+              sparkCtx.lineTo(r * 0.28, r * 0.28);
+              sparkCtx.lineTo(0, r);
+              sparkCtx.lineTo(-r * 0.28, r * 0.28);
+              sparkCtx.lineTo(-r, 0);
+              sparkCtx.lineTo(-r * 0.28, -r * 0.28);
+              sparkCtx.closePath();
+              sparkCtx.fill();
+              sparkCtx.restore();
+            }
+          }
+
+          // Magnetic cursor ring
+          if (finePointer && cursorRing) {
+            cursorX += (curTargetX - cursorX) * 0.2;
+            cursorY += (curTargetY - cursorY) * 0.2;
+            cursorRing.style.transform = `translate3d(${cursorX.toFixed(1)}px, ${cursorY.toFixed(1)}px, 0)`;
+          }
+
+          window.requestAnimationFrame(tick);
+        }
+        window.requestAnimationFrame(tick);
+      }
+
+      function initMobileDockSpy() {
+        const links = document.querySelectorAll("[data-bar]");
+        const secs = document.querySelectorAll("[data-section]");
+        if (!("IntersectionObserver" in window) || !secs.length) return;
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                const name = e.target.getAttribute("data-section");
+                links.forEach((a) => a.classList.toggle("is-active", a.dataset.bar === name));
+              }
+            });
+          },
+          { rootMargin: "-35% 0px -50% 0px", threshold: 0.05 }
+        );
+        secs.forEach((s) => obs.observe(s));
+      }
+
+      function initGlobalEvents() {
+        tribeTabs.addEventListener("click", (e) => {
+          const tab = e.target.closest("[data-tribe]");
+          if (!tab) return;
+          activeTribe = tab.dataset.tribe;
+          renderTribeTabs();
+          renderIndexGrid();
+        });
+
+        onlyReadyToggle.addEventListener("click", () => {
+          onlyReady = !onlyReady;
+          onlyReadyToggle.classList.toggle("is-active", onlyReady);
+          onlyReadyToggle.setAttribute("aria-pressed", String(onlyReady));
+          renderIndexGrid();
+        });
+
+        indexGrid.addEventListener("click", (e) => {
+          const cell = e.target.closest(".cell[data-species-id]");
+          if (cell) openDossier(cell.dataset.speciesId, cell);
+        });
+
+        copyWechatBtn.addEventListener("click", async () => {
+          let ok = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try { await navigator.clipboard.writeText("Nebubu"); ok = true; } catch (_) {}
+          }
+          if (!ok) {
+            const ta = document.createElement("textarea");
+            ta.value = "Nebubu";
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { ok = document.execCommand("copy"); } catch (_) {}
+            document.body.removeChild(ta);
+          }
+          copyFeedback.textContent = ok ? "COPIED: NEBUBU" : "SEARCH: NEBUBU";
+        });
+
+        document.getElementById("dossierCloseBtn").addEventListener("click", closeDossier);
+        document.getElementById("dossierPrevBtn").addEventListener("click", () => stepDossier(-1));
+        document.getElementById("dossierNextBtn").addEventListener("click", () => stepDossier(1));
+        dossierImg.addEventListener("click", () => { jellyVel = 0.25; });
+        document.getElementById("dossierAction").addEventListener("click", (e) => {
+          if (document.getElementById("dossierAction").getAttribute("href") === "#stage") {
+            e.preventDefault();
+            const idx = species.findIndex((x) => x.id === dossierId);
+            if (idx >= 0) renderStage(idx, false);
+            closeDossier();
+            stageSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+          }
+        });
+      }
+
+      async function boot() {
+        try {
+          const res = await fetch("data/species-64.json");
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.species) && data.species.length) {
+              tribes = data.tribes || FALLBACK.tribes;
+              species = data.species;
+            }
+          }
+        } catch (_) {}
+
+        litList = species.filter((s) => s.hasArt);
+        if (!litList.length) litList = species;
+        onlyReadyToggle.textContent = `READY ${litList.length}`;
+
+        renderStage(0, false);
+        renderTribeTabs();
+        renderIndexGrid();
+      }
+
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+      initFilm();
+      initStageInteractions();
+      initGlobalEvents();
+      initMobileDockSpy();
+      initPhysicsLoop();
+      boot();
+    </script>
+  </body>
 </html>
