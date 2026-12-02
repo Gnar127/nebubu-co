@@ -110,3 +110,8 @@ Nebubu is a cute companion AI tools brand. We build lightweight products that fe
 ## Long Intro Copy
 
 Nebubu is a brand built around cute companion AI tools. We believe AI should not only be powerful, but also warm, calm, and easy to live with. Whether it is helping you understand information, organize daily tasks, capture ideas, or make decisions with less pressure, Nebubu is designed to feel like a gentle and reliable presence by your side.
+
+## Strategic Evolution (WeChat Ecosystem & Species Framework)
+
+- **Primary Product Focus — WeChat Mini Programs & Mini Games**: Nebubu's core product layout centers on **WeChat Mini Programs (微信小程序)** and **WeChat Mini Games (微信小游戏)** — lightweight, zero-install, mobile-first experiences designed for everyday pockets of time rather than heavy standalone desktop/mobile installs.
+- **From Single Mascot to a Multi-Persona Species**: Nebubu is no longer a single fixed character, but an expandable **Galaxy Cat Species**. 官方物种中文名统一写作「星卜卜」（个体角色昵称统一采用「XXX卜卜」），不使用「布布」。Every skin or sub-species keeps the recognizable Nebubu silhouette while carrying clearly differentiated coat colors, star-tail crystals, accessories, voice lines, and independent personas — forming the unified character foundation for future mini-games and the Nebubu Open World. See `SPECIES_FRAMEWORK.md`.

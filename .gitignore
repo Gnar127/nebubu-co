@@ -1,5 +1,18 @@
-# promo working folders (source of truth for assets/ copies)
+# promo & raw generation working folders (source of truth for compressed assets/ copies)
+promo/
+promo2/
 promo3/
+nebubu-animate/species/
+nebubu-animate/species_v2/
+nebubu-animate/calibration_v2/
+nebubu-animate/nebubu-diary-key.png
+nebubu-animate/nebubu-moss-key.png
+nebubu-animate/nebubu-nebula-key.png
+nebubu-animate/nebubu-spark-key.png
+assets/art/species/
+assets/art/calibration_v2/
+assets/art/sheets_v2/
+assets/art/*.webp
 
 # wrangler files
 .wrangler
