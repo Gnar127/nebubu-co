@@ -4,16 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#05060F" />
-    <title>NEBUBU — 64 SOULS · 星卜卜</title>
+    <title>gnar127 × NEBUBU — AI 作品集与 64 星卜卜宇宙</title>
     <link rel="icon" type="image/png" href="assets/logo-128.png" />
     <link rel="canonical" href="https://nebubu.co/" />
     <meta
       name="description"
-      content="NEBUBU（星卜卜）：64 种灵魂，同一颗尾尖星核。全屏交互剧场与微信小程序、微信小游戏物种档案。"
+      content="gnar127 × NEBUBU（星卜卜）：自由都市、小鸭漫游记、Pet Online、Nebubu Invest / Diary / API、Asset Calculator，以及 64 只星卜卜全屏交互物种宇宙。"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="NEBUBU — 64 SOULS · 星卜卜" />
-    <meta property="og:description" content="64 种灵魂，同一颗尾尖星核。微信小程序、微信小游戏与大世界物种宇宙。" />
+    <meta property="og:title" content="gnar127 × NEBUBU — AI 作品集与 64 星卜卜宇宙" />
+    <meta property="og:description" content="07 个 AI 与互动作品，加上 64 只星卜卜全屏交互剧场与物种档案。" />
     <meta property="og:url" content="https://nebubu.co/" />
     <meta property="og:image" content="assets/nebubu-promo-poster.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -971,6 +971,381 @@
         letter-spacing: 0.06em;
       }
 
+      /* === ACT II: SELECTED WORKS (ZERO-CARD SWISS GRID) === */
+      .act-work {
+        background: var(--paper);
+        color: var(--ink);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .work-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding: clamp(44px, 7vw, 84px) var(--pad-x) 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .work-head h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 4.4rem);
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.03em;
+      }
+
+      .work-count {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--ink-mute);
+      }
+
+      .work-featured {
+        display: grid;
+        grid-template-columns: 1.18fr 0.82fr;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .work-featured-copy {
+        padding: clamp(24px, 4vw, 44px) var(--pad-x);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .work-kicker {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--ink-mute);
+      }
+
+      .work-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      .work-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--ink-mute);
+      }
+
+      .work-status.available .work-dot { background: #2B7A54; }
+      .work-status.development .work-dot { background: #C97B2A; }
+      .work-status.local .work-dot { background: #2D6A8E; }
+
+      .work-featured-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3.6vw, 3rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+      }
+
+      .work-featured-title small {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink-mute);
+        letter-spacing: 0.08em;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .work-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 22px 20px 24px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        transition: background 180ms ease;
+      }
+
+      .work-card:hover {
+        background: #F4EFE2;
+      }
+
+      .work-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #F4EFE2;
+        border: 1px solid var(--line);
+      }
+
+      .work-featured .work-media {
+        border: 0;
+        border-right: 1px solid var(--line);
+        height: 100%;
+        min-height: 260px;
+      }
+
+      .work-media img,
+      .work-media video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .work-media.is-concept img {
+        object-fit: contain;
+        padding: 16px;
+      }
+
+      .work-concept-note {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 3px 8px;
+        background: rgba(250, 246, 236, 0.92);
+        border: 1px solid var(--line);
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      .work-play-btn {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        background: rgba(5, 6, 15, 0.84);
+        color: #FFFFFF;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .work-play-btn:hover {
+        background: #05060F;
+        transform: translateY(-1px);
+      }
+
+      .work-card-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .work-card-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.24rem;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .work-card-title small {
+        margin-left: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--ink-mute);
+      }
+
+      .work-desc {
+        margin: 10px 0 14px;
+        font-size: 0.88rem;
+        line-height: 1.62;
+        color: var(--ink-soft);
+      }
+
+      .work-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--ink-mute);
+      }
+
+      .work-tags span::before {
+        content: "#";
+        opacity: 0.55;
+      }
+
+      .work-actions {
+        margin-top: 16px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+      }
+
+      .work-cta-primary {
+        padding: 10px 18px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+        transition: opacity 160ms ease;
+      }
+
+      .work-cta-primary:hover {
+        opacity: 0.86;
+      }
+
+      .work-link {
+        color: var(--ink);
+        padding-bottom: 2px;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .work-link:hover {
+        border-bottom-color: var(--ink);
+      }
+
+      .work-pending {
+        color: var(--ink-mute);
+        font-weight: 500;
+      }
+
+      .work-film-drawer {
+        border-top: 1px solid var(--line);
+        background: #05060F;
+        color: #FFFFFF;
+      }
+
+      .work-film-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px var(--pad-x);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+      }
+
+      .work-film-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .work-film-bar a {
+        color: rgba(255, 255, 255, 0.82);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      }
+
+      .work-film-close {
+        padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        color: #FFFFFF;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .work-film-drawer iframe {
+        display: block;
+        width: 100%;
+        height: min(620px, 62vw);
+        min-height: 260px;
+        border: 0;
+        background: #05060F;
+      }
+
+      /* === ACT V: CREATOR & MASCOT COLOPHON === */
+      .act-about {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+
+      .about-copy {
+        padding: clamp(40px, 6vw, 76px) var(--pad-x);
+        border-right: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .about-copy h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+      }
+
+      .about-copy p {
+        margin: 0;
+        max-width: 38rem;
+        font-size: 0.94rem;
+        line-height: 1.72;
+        color: var(--ink-soft);
+      }
+
+      .about-actions {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .about-mascot {
+        padding: clamp(32px, 5vw, 60px) var(--pad-x);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: radial-gradient(circle at 50% 48%, rgba(255, 224, 130, 0.2), transparent 68%);
+      }
+
+      .about-mascot img {
+        width: min(360px, 84%);
+        height: auto;
+        object-fit: contain;
+        -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 99%);
+        mask-image: radial-gradient(closest-side, #000 72%, transparent 99%);
+      }
+
       /* === FOOTER & MOBILE BAR === */
       footer {
         padding: 24px var(--pad-x);
@@ -1035,12 +1410,22 @@
       }
 
       @media (max-width: 1024px) {
-        .index-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
+        .work-featured,
         .dossier-body {
           grid-template-columns: 1fr;
+        }
+
+        .work-featured .work-media {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .work-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .index-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
         .dossier-visual {
@@ -1062,13 +1447,22 @@
           display: none;
         }
 
+        .act-about {
+          grid-template-columns: 1fr;
+        }
+
+        .about-copy {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
         .film-hud {
           padding-bottom: calc(74px + env(safe-area-inset-bottom));
         }
 
         .mobile-bar {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           position: fixed;
           left: 0;
           right: 0;
@@ -1138,9 +1532,14 @@
           display: none;
         }
 
-        .index-head {
+        .index-head,
+        .work-head {
           flex-direction: column;
           align-items: flex-start;
+        }
+
+        .work-grid {
+          grid-template-columns: 1fr;
         }
 
         .filter-bar {
@@ -1193,14 +1592,15 @@
     <header class="topbar" id="topbar">
       <a class="brand" href="#film">
         <img src="assets/logo-128.png" alt="Nebubu logo" />
-        <span class="brand-title">NEBUBU</span>
-        <span class="brand-sub">/ 星卜卜 · 64 SOULS</span>
+        <span class="brand-title">NEBUBU × GNAR127</span>
+        <span class="brand-sub">/ 作品与星卜卜 64 灵魂</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="主导航">
+          <a href="#work">WORKS 作品</a>
           <a href="#stage">STAGE 舞台</a>
           <a href="#index">INDEX 64</a>
-          <a href="#footer">LINKS 入口</a>
+          <a href="#about">ABOUT 关于</a>
         </nav>
         <button class="nav-shuffle" id="topShuffleBtn" type="button">SHUFFLE ✦</button>
       </div>
@@ -1229,21 +1629,42 @@
           <div>
             <h1 class="film-title">
               NEBUBU
-              <span>64 种灵魂 · 同一颗尾尖星核</span>
+              <span>gnar127 的创作宇宙 · 64 种星卜卜灵魂</span>
             </h1>
-            <p class="film-sub">WECHAT MINI GAMES · MINI PROGRAMS · OPEN WORLD</p>
+            <p class="film-sub">07 AI WORKS · INTERACTIVE GAMES · 64 SPECIES</p>
           </div>
           <div class="film-controls">
             <div class="film-btns">
               <button class="hair-btn" id="heroFilmToggle" type="button">PAUSE</button>
               <button class="hair-btn" id="heroFilmSound" type="button">SOUND OFF</button>
             </div>
-            <a class="scroll-cue" href="#stage">SCROLL TO ENTER STAGE ↓</a>
+            <a class="scroll-cue" href="#work">EXPLORE WORKS &amp; 64 SOULS ↓</a>
           </div>
         </div>
       </section>
 
-      <!-- ACT II: FULL-SCREEN INTERACTIVE CHARACTER THEATER -->
+      <!-- ACT II: GNAR127 SELECTED WORKS -->
+      <section class="act-work" id="work" data-section="work" aria-labelledby="worksTitle">
+        <div class="work-head">
+          <h2 id="worksTitle">WORKS 07</h2>
+          <span class="work-count" id="workCount" role="status" aria-live="polite">7 个作品 · 持续生长中</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="tribe-tabs" id="workFilterTabs" role="group" aria-label="按作品类别筛选">
+            <button class="tribe-tab is-active" type="button" data-work-filter="all" aria-pressed="true">ALL 07</button>
+            <button class="tribe-tab" type="button" data-work-filter="play" aria-pressed="false">PLAY 游戏与陪伴 03</button>
+            <button class="tribe-tab" type="button" data-work-filter="tools" aria-pressed="false">TOOLS 实用工具 03</button>
+            <button class="tribe-tab" type="button" data-work-filter="dev" aria-pressed="false">DEV 开发者 01</button>
+          </div>
+        </div>
+
+        <div id="featuredProject"></div>
+        <div class="work-grid" id="projectGrid"></div>
+        <div id="workFilmSlot"></div>
+      </section>
+
+      <!-- ACT III: FULL-SCREEN INTERACTIVE CHARACTER THEATER -->
       <section class="act-stage" id="stage" data-section="stage">
         <div class="stage-ambient" id="stageAmbient"></div>
         <div class="stage-viewport" id="stageViewport">
@@ -1296,10 +1717,10 @@
       <!-- VELOCITY MARQUEE -->
       <div class="marquee-band" aria-hidden="true">
         <div class="marquee-track" id="marqueeTrack">
-          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
-          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
-          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
-          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
+          <span class="marquee-item">GNAR127 × NEBUBU · 07 LIVE WORKS · 64 星卜卜灵魂 · ONE TAIL STAR · 自由都市 · 小鸭漫游记 · PET ONLINE · NEBUBU DIARY · </span>
+          <span class="marquee-item">GNAR127 × NEBUBU · 07 LIVE WORKS · 64 星卜卜灵魂 · ONE TAIL STAR · 自由都市 · 小鸭漫游记 · PET ONLINE · NEBUBU DIARY · </span>
+          <span class="marquee-item">GNAR127 × NEBUBU · 07 LIVE WORKS · 64 星卜卜灵魂 · ONE TAIL STAR · 自由都市 · 小鸭漫游记 · PET ONLINE · NEBUBU DIARY · </span>
+          <span class="marquee-item">GNAR127 × NEBUBU · 07 LIVE WORKS · 64 星卜卜灵魂 · ONE TAIL STAR · 自由都市 · 小鸭漫游记 · PET ONLINE · NEBUBU DIARY · </span>
         </div>
       </div>
 
@@ -1317,24 +1738,56 @@
 
         <div class="index-grid" id="indexGrid"></div>
       </section>
+
+      <!-- ACT V: CREATOR & MASCOT COLOPHON -->
+      <section class="act-about" id="about" data-section="about" aria-labelledby="aboutTitle">
+        <div class="about-copy">
+          <span class="mono" style="font-size:0.74rem;color:var(--ink-mute);">ONE DEVELOPER &amp; 64 STAR-TAIL SOULS</span>
+          <h2 id="aboutTitle">我是 gnar127，旁边是星卜卜（nebubu）。</h2>
+          <p>
+            喜欢把脑海里的一闪而过，做成真正能打开、能玩、能用起来的轻量世界——从 3D 驾驶《自由都市》、互动绘本《小鸭漫游记》、桌面陪伴《Pet Online》，到投资与交易记忆工具 Nebubu Invest / Diary / API。
+          </p>
+          <p>
+            星卜卜是所有作品共同的灵魂搭子：同一颗尾尖星核，演化出 64 种性格与色彩，陪伴每个灵感长成真实产品。
+          </p>
+          <div class="about-actions">
+            <a class="work-cta-primary" href="https://github.com/Gnar127" target="_blank" rel="noreferrer">GITHUB / GNAR127 ↗</a>
+            <button class="footer-copy" id="copyWechatBtn" type="button">WECHAT: NEBUBU</button>
+            <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="about-mascot">
+          <img
+            src="assets/nebubu-mascot.webp"
+            alt="nebubu 星卜卜：蓝色星星眼、尾尖带星星的奶油色小猫吉祥物"
+            width="1000"
+            height="545"
+            loading="lazy"
+          />
+          <span class="mono" style="font-size:0.72rem;color:var(--ink-mute);">NEBUBU · 吉祥物与创作搭子</span>
+        </div>
+      </section>
     </main>
 
     <footer id="footer">
-      <span>© <span id="year"></span> NEBUBU · 星卜卜 · 64 SOULS · ONE TAIL STAR</span>
+      <span>© <span id="year"></span> GNAR127 · NEBUBU 星卜卜</span>
       <div class="footer-links">
+        <a class="footer-link" href="https://cityhd.gnar127.com/" target="_blank" rel="noreferrer">自由都市 ↗</a>
+        <a class="footer-link" href="films/lifesimu/">小鸭短片 ↗</a>
         <a class="footer-link" href="https://invest.gnar127.com/" target="_blank" rel="noreferrer">INVEST ↗</a>
         <a class="footer-link" href="diary/">DIARY ↗</a>
         <a class="footer-link" href="https://asset.gnar127.com/" target="_blank" rel="noreferrer">ASSET ↗</a>
-        <button class="footer-copy" id="copyWechatBtn" type="button">WECHAT: NEBUBU</button>
-        <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+        <a class="footer-link" href="https://api.gnar127.com/" target="_blank" rel="noreferrer">API ↗</a>
+        <a class="footer-link" href="https://github.com/Gnar127" target="_blank" rel="noreferrer">GITHUB ↗</a>
       </div>
     </footer>
 
     <!-- Mobile Bottom Hairline Bar -->
     <nav class="mobile-bar" id="mobileBar" aria-label="移动端快捷导航">
       <a class="is-active" href="#film" data-bar="film">FILM</a>
+      <a href="#work" data-bar="work">WORKS</a>
       <a href="#stage" data-bar="stage">STAGE</a>
-      <a href="#index" data-bar="index">INDEX 64</a>
+      <a href="#index" data-bar="index">64</a>
     </nav>
 
     <!-- Full-Screen Editorial Character Dossier -->
@@ -1379,6 +1832,7 @@
       </div>
     </aside>
 
+    <script src="projects.js"></script>
     <script>
       const FALLBACK = {
         tribes: [
@@ -1804,7 +2258,10 @@
             if (e.target.closest("#stageFigureWrap")) {
               cursorRing.classList.add("is-active");
               cursorLabel.textContent = "DRAG";
-            } else if (e.target.closest(".cell")) {
+            } else if (e.target.closest("[data-play]")) {
+              cursorRing.classList.add("is-active");
+              cursorLabel.textContent = "PLAY";
+            } else if (e.target.closest(".cell, .work-cta-primary")) {
               cursorRing.classList.add("is-active");
               cursorLabel.textContent = "OPEN";
             } else if (e.target.closest("button, a")) {
@@ -2001,8 +2458,204 @@
         renderIndexGrid();
       }
 
+      /* === ACT II: SELECTED WORKS ENGINE === */
+      function initWorks() {
+        const works = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+        const workFilterTabs = document.getElementById("workFilterTabs");
+        const featuredEl = document.getElementById("featuredProject");
+        const gridEl = document.getElementById("projectGrid");
+        const countEl = document.getElementById("workCount");
+        const filmSlot = document.getElementById("workFilmSlot");
+        if (!workFilterTabs || !featuredEl || !gridEl) return;
+
+        const esc = (v) =>
+          String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        const isExternal = (u) => /^https?:\/\//.test(u);
+
+        function pauseAllMedia(exceptVideo) {
+          document.querySelectorAll("video").forEach((v) => {
+            if (v !== exceptVideo) v.pause();
+          });
+          if (filmSlot) filmSlot.innerHTML = "";
+          document.querySelectorAll('[aria-controls="film-lifesimu"]').forEach((btn) => {
+            btn.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        function renderWorkMedia(p) {
+          const playBtn =
+            p.video || p.film
+              ? `<button class="work-play-btn" type="button" data-play="${esc(p.id)}" aria-label="观看${esc(p.title)}宣传片"${
+                  p.film ? ' aria-expanded="false" aria-controls="film-lifesimu"' : ""
+                }><span>▶</span><span>${p.film ? "观看 48 秒短片" : "观看 3D 宣传片"}</span></button>`
+              : "";
+          const badge = p.concept ? '<span class="work-concept-note">概念封面</span>' : "";
+          return `
+            <div class="work-media ${p.concept ? "is-concept" : ""}" id="media-${esc(p.id)}">
+              <img src="${esc(p.cover)}" alt="${esc(p.alt)}" width="1280" height="720" loading="lazy" />
+              ${badge}
+              ${playBtn}
+            </div>
+          `;
+        }
+
+        function renderWorkActions(p, isFeatured) {
+          const entry = p.url
+            ? `<a class="${isFeatured ? "work-cta-primary" : "work-link"}" href="${esc(p.url)}"${
+                isExternal(p.url) ? ' target="_blank" rel="noreferrer"' : ""
+              }>${esc(p.action || "打开作品")} ↗</a>`
+            : '<span class="work-pending">子站筹备中</span>';
+          const repo = p.repo
+            ? `<a class="work-link" href="${esc(p.repo)}" target="_blank" rel="noreferrer">GitHub ↗</a>`
+            : "";
+          return `<div class="work-actions">${entry}${repo}</div>`;
+        }
+
+        function renderWorks(filter = "all") {
+          pauseAllMedia();
+          const visible = works.filter((p) => filter === "all" || p.category === filter);
+          const feat = visible.find((p) => p.featured);
+          const rest = visible.filter((p) => p !== feat);
+
+          if (feat) {
+            featuredEl.innerHTML = `
+              <article class="work-featured" id="work-${esc(feat.id)}" aria-labelledby="workTitle-${esc(feat.id)}">
+                ${renderWorkMedia(feat)}
+                <div class="work-featured-copy">
+                  <div class="work-kicker">
+                    <span>01 / FEATURED WORK</span>
+                    <span class="work-status ${esc(feat.state)}"><span class="work-dot" aria-hidden="true"></span>${esc(feat.status)}</span>
+                  </div>
+                  <div>
+                    <h3 class="work-featured-title" id="workTitle-${esc(feat.id)}">
+                      ${esc(feat.title)}
+                      ${feat.subtitle ? `<small>${esc(feat.subtitle).toUpperCase()}</small>` : ""}
+                    </h3>
+                    <p class="work-desc">${esc(feat.description)}</p>
+                    <div class="work-tags">${feat.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+                  </div>
+                  ${renderWorkActions(feat, true)}
+                </div>
+              </article>
+            `;
+          } else {
+            featuredEl.innerHTML = "";
+          }
+
+          gridEl.innerHTML = rest
+            .map(
+              (p) => `
+              <article class="work-card" id="work-${esc(p.id)}" aria-labelledby="workTitle-${esc(p.id)}">
+                <div>
+                  ${renderWorkMedia(p)}
+                  <div class="work-card-head">
+                    <h3 class="work-card-title" id="workTitle-${esc(p.id)}">
+                      ${esc(p.title)}
+                      ${p.subtitle ? `<small>${esc(p.subtitle)}</small>` : ""}
+                    </h3>
+                    <span class="work-status ${esc(p.state)}"><span class="work-dot" aria-hidden="true"></span>${esc(p.status)}</span>
+                  </div>
+                  <p class="work-desc">${esc(p.description)}</p>
+                </div>
+                <div>
+                  <div class="work-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+                  ${renderWorkActions(p, false)}
+                </div>
+              </article>
+            `
+            )
+            .join("");
+
+          if (countEl) {
+            countEl.textContent = `${visible.length} 个作品${filter === "all" ? " · 持续生长中" : ""}`;
+          }
+        }
+
+        // Sync category filter counts dynamically from PORTFOLIO_PROJECTS
+        workFilterTabs.querySelectorAll("[data-work-filter]").forEach((btn) => {
+          const f = btn.dataset.workFilter;
+          const n = works.filter((p) => f === "all" || p.category === f).length;
+          const label = btn.textContent.replace(/\s*\d+$/, "");
+          btn.textContent = `${label} ${String(n).padStart(2, "0")}`;
+        });
+
+        workFilterTabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-work-filter]");
+          if (!btn || btn.getAttribute("aria-pressed") === "true") return;
+          workFilterTabs.querySelectorAll("[data-work-filter]").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+          renderWorks(btn.dataset.workFilter);
+        });
+
+        document.getElementById("work").addEventListener("click", async (e) => {
+          const btn = e.target.closest("[data-play]");
+          if (!btn) return;
+          const p = works.find((item) => item.id === btn.dataset.play);
+          if (!p) return;
+
+          if (p.film && btn.getAttribute("aria-expanded") === "true") {
+            pauseAllMedia();
+            return;
+          }
+
+          pauseAllMedia();
+
+          if (p.video) {
+            const box = document.getElementById(`media-${p.id}`);
+            if (!box) return;
+            const v = document.createElement("video");
+            v.controls = true;
+            v.playsInline = true;
+            v.preload = "metadata";
+            v.poster = p.cover;
+            v.src = p.video;
+            v.setAttribute("aria-label", `${p.title}宣传片`);
+            box.replaceChildren(v);
+            v.play().catch(() => {});
+          } else if (p.film && filmSlot) {
+            btn.setAttribute("aria-expanded", "true");
+            filmSlot.innerHTML = `
+              <div class="work-film-drawer" id="film-lifesimu" aria-label="${esc(p.title)}宣传片">
+                <div class="work-film-bar">
+                  <span>河畔来信 · ${esc(p.filmNote || "48 秒概念宣传短片")}</span>
+                  <div class="work-film-bar-actions">
+                    <a href="${esc(p.film)}" target="_blank" rel="noreferrer">在独立页面观看 ↗</a>
+                    <button class="work-film-close" type="button">收起 ×</button>
+                  </div>
+                </div>
+                <iframe src="${esc(p.film)}" title="${esc(p.title)}宣传短片" allow="fullscreen" allowfullscreen></iframe>
+              </div>
+            `;
+            const drawer = document.getElementById("film-lifesimu");
+            drawer.querySelector(".work-film-close").addEventListener("click", () => {
+              pauseAllMedia();
+              btn.focus();
+            });
+            drawer.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+          }
+        });
+
+        document.addEventListener(
+          "play",
+          (e) => {
+            if (e.target instanceof HTMLVideoElement) pauseAllMedia(e.target);
+          },
+          true
+        );
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) pauseAllMedia();
+        });
+
+        renderWorks("all");
+      }
+
       document.getElementById("year").textContent = String(new Date().getFullYear());
       initFilm();
+      initWorks();
       initStageInteractions();
       initGlobalEvents();
       initMobileDockSpy();
