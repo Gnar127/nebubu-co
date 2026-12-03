@@ -85,6 +85,10 @@
         -webkit-user-drag: none;
       }
 
+      [hidden] {
+        display: none !important;
+      }
+
       :where(a, button, [tabindex="0"]):focus-visible {
         outline: 2px solid #2D6A8E;
         outline-offset: 2px;
@@ -1714,6 +1718,16 @@
           align-items: flex-start;
         }
 
+        .hero-quiz-btn {
+          margin-top: 12px;
+          padding: 9px 15px;
+          font-size: 0.9rem;
+        }
+
+        .stage-top-hud {
+          flex-wrap: wrap;
+        }
+
         .stage-bot-hud {
           flex-direction: column;
           align-items: flex-start;
@@ -1750,6 +1764,496 @@
         .dossier-visual img {
           width: 220px;
           height: 220px;
+        }
+      }
+
+      /* === SOUL-MATCH QUIZ MODAL & CTAS === */
+      .nav-quiz-link {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        color: var(--accent-cyan);
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .nav-quiz-link:hover {
+        opacity: 1;
+        transform: translateY(-1px);
+      }
+
+      .hero-quiz-btn {
+        margin-top: 18px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 20px;
+        border: 1px solid rgba(103, 232, 249, 0.72);
+        background: linear-gradient(135deg, rgba(103, 232, 249, 0.18), rgba(255, 224, 130, 0.14));
+        color: #FFFFFF;
+        font-family: var(--font-cute);
+        font-size: 1rem;
+        letter-spacing: 0.05em;
+        box-shadow: 0 10px 28px rgba(5, 6, 15, 0.55), 0 0 22px rgba(103, 232, 249, 0.24);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: transform 200ms ease, background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+      }
+
+      .hero-quiz-btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent-gold);
+        background: linear-gradient(135deg, rgba(103, 232, 249, 0.28), rgba(255, 224, 130, 0.24));
+        box-shadow: 0 14px 34px rgba(5, 6, 15, 0.68), 0 0 28px rgba(255, 224, 130, 0.28);
+      }
+
+      .stage-shuffle-btn.is-quiz {
+        border-color: var(--accent-cyan);
+        color: var(--accent-cyan);
+      }
+
+      .stage-shuffle-btn.is-quiz:hover {
+        background: var(--accent-cyan);
+        color: #060913;
+      }
+
+      .quiz-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 95;
+        background: rgba(4, 6, 13, 0.78);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms ease;
+      }
+
+      .quiz-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .quiz-card {
+        width: min(520px, 100%);
+        max-height: calc(100svh - 32px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line-strong);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 44px rgba(103, 232, 249, 0.14);
+        transform: translateY(18px) scale(0.97);
+        transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .quiz-backdrop.is-open .quiz-card {
+        transform: translateY(0) scale(1);
+      }
+
+      .quiz-head {
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .quiz-progress-track {
+        height: 3px;
+        width: 100%;
+        background: rgba(124, 231, 255, 0.1);
+      }
+
+      .quiz-progress-fill {
+        height: 100%;
+        width: 16.66%;
+        background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+        transition: width 260ms ease;
+      }
+
+      .quiz-body {
+        padding: 20px 22px 22px;
+      }
+
+      .quiz-step-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--accent-cyan);
+      }
+
+      .quiz-back-btn {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        transition: color 160ms ease;
+      }
+
+      .quiz-back-btn:hover {
+        color: var(--ink);
+      }
+
+      .quiz-back-btn[hidden] {
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .quiz-q-title {
+        margin: 0;
+        font-family: var(--font-cute);
+        font-size: clamp(1.38rem, 3.6vw, 1.75rem);
+        font-weight: 400;
+        line-height: 1.25;
+        letter-spacing: 0.02em;
+      }
+
+      .quiz-q-sub {
+        margin: 8px 0 18px;
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+        line-height: 1.5;
+      }
+
+      .quiz-opts {
+        display: grid;
+        gap: 10px;
+      }
+
+      .quiz-opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid var(--line);
+        background: #070B17;
+        text-align: left;
+        transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+      }
+
+      .quiz-opt:hover {
+        background: #121A36;
+        border-color: var(--accent-cyan);
+        transform: translateX(3px);
+      }
+
+      .quiz-opt.is-picked {
+        background: rgba(103, 232, 249, 0.14);
+        border-color: var(--accent-cyan);
+      }
+
+      .quiz-opt-key {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line-strong);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--accent-cyan);
+      }
+
+      .quiz-opt-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .quiz-opt-main {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.35;
+      }
+
+      .quiz-opt-hint {
+        font-size: 0.76rem;
+        color: var(--ink-mute);
+      }
+
+      .quiz-scan-view {
+        padding: 64px 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .quiz-scan-star {
+        width: 56px;
+        height: 56px;
+        animation: slow-spin 3.6s linear infinite;
+        filter: drop-shadow(0 0 18px rgba(255, 224, 130, 0.55));
+      }
+
+      @keyframes slow-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .quiz-nick-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .quiz-nick-input {
+        flex: 1;
+        min-width: 0;
+        height: 34px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        background: #070B17;
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        outline: none;
+      }
+
+      .quiz-nick-input::placeholder {
+        color: var(--ink-mute);
+      }
+
+      .quiz-nick-input:focus {
+        border-color: var(--accent-cyan);
+      }
+
+      .quiz-hero-box {
+        position: relative;
+        overflow: hidden;
+        padding: 20px 16px 12px;
+        border: 1px solid var(--line);
+        background:
+          linear-gradient(rgba(124, 231, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(124, 231, 255, 0.03) 1px, transparent 1px),
+          radial-gradient(circle at 50% 48%, var(--quiz-glow, rgba(103, 232, 249, 0.25)), transparent 68%),
+          #070B17;
+        background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+        display: grid;
+        place-items: center;
+      }
+
+      .quiz-result-wm {
+        position: absolute;
+        top: 6%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        font-family: var(--font-display);
+        font-size: clamp(6.4rem, 18vw, 9.6rem);
+        font-weight: 700;
+        line-height: 0.88;
+        color: rgba(243, 246, 255, 0.07);
+        -webkit-text-stroke: 2px rgba(103, 232, 249, 0.4);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .quiz-result-img {
+        position: relative;
+        z-index: 2;
+        width: min(210px, 52vw);
+        height: min(210px, 52vw);
+        object-fit: contain;
+        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.72));
+      }
+
+      .quiz-sync-strip {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        background: rgba(103, 232, 249, 0.08);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--accent-cyan);
+      }
+
+      .quiz-sync-strip strong {
+        color: var(--accent-gold);
+      }
+
+      .quiz-result-owner {
+        margin: 12px 0 2px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--ink-mute);
+        letter-spacing: 0.06em;
+      }
+
+      .quiz-result-name {
+        margin: 0;
+        font-family: var(--font-cute);
+        font-size: 1.9rem;
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        line-height: 1.15;
+      }
+
+      .quiz-result-code {
+        margin-left: 8px;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        color: var(--ink-mute);
+        white-space: nowrap;
+        display: inline-block;
+      }
+
+      .quiz-result-quote {
+        margin: 8px 0 12px;
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: var(--ink-soft);
+      }
+
+      .quiz-insight {
+        margin: 12px 0;
+        padding: 11px 13px;
+        border-left: 2px solid var(--accent-cyan);
+        background: #070B17;
+        font-size: 0.82rem;
+        line-height: 1.6;
+        color: var(--ink);
+      }
+
+      .quiz-besties {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .quiz-bestie-btn {
+        min-width: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        background: #070B17;
+        text-align: left;
+        transition: border-color 160ms ease, background 160ms ease;
+      }
+
+      .quiz-bestie-btn:hover {
+        border-color: var(--accent-cyan);
+        background: #121A36;
+      }
+
+      .quiz-bestie-btn img {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+        flex: none;
+      }
+
+      .quiz-bestie-meta {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .quiz-bestie-tag {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        color: var(--ink-mute);
+      }
+
+      .quiz-bestie-name {
+        font-family: var(--font-cute);
+        font-size: 0.88rem;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .quiz-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .quiz-btn {
+        padding: 10px 12px;
+        border: 1px solid var(--line-strong);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-align: center;
+        transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+      }
+
+      .quiz-btn:hover {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+
+      .quiz-btn.is-primary {
+        grid-column: 1 / -1;
+        background: linear-gradient(135deg, #67E8F9, #FFE082);
+        color: #060913;
+        border-color: transparent;
+      }
+
+      .quiz-btn.is-primary:hover {
+        opacity: 0.92;
+        color: #060913;
+      }
+
+      .quiz-poster-wrap {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--line);
+        text-align: center;
+      }
+
+      .quiz-poster-hint {
+        margin: 0 0 8px;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--accent-cyan);
+      }
+
+      .quiz-poster-preview {
+        width: min(290px, 82%);
+        height: auto;
+        margin: 0 auto;
+        border: 1px solid var(--line-strong);
+      }
+
+      @media (max-width: 520px) {
+        .quiz-besties,
+        .quiz-actions {
+          grid-template-columns: 1fr;
+        }
+
+        .quiz-body {
+          padding: 16px 16px 18px;
         }
       }
 
@@ -1798,6 +2302,7 @@
           <a href="#film">FILM 宣传片</a>
           <a href="#stage">STAGE 舞台</a>
           <a href="#index">INDEX 64</a>
+          <button class="nav-quiz-link" id="navQuizBtn" type="button">本命测试 ✦</button>
         </nav>
         <button class="nav-shuffle" id="topShuffleBtn" type="button">今日搭子 ✦</button>
       </div>
@@ -1874,6 +2379,7 @@
               <span class="film-tagline">64 种灵魂 · 同一颗尾尖星核</span>
             </h1>
             <p class="film-sub">WECHAT MINI GAMES · MINI PROGRAMS · OPEN WORLD</p>
+            <button class="hero-quiz-btn" id="heroQuizBtn" type="button">测测你的本命星卜卜 ✦</button>
           </div>
           <div class="film-controls">
             <div class="film-btns">
@@ -1896,7 +2402,8 @@
             </div>
             <div class="stage-top-actions">
               <button class="stage-shuffle-btn" id="stageShuffleBtn" type="button">SHUFFLE ↻</button>
-              <button class="stage-shuffle-btn is-solid" id="stageFortuneBtn" type="button">抽今日签 ✦</button>
+              <button class="stage-shuffle-btn" id="stageFortuneBtn" type="button">今日签</button>
+              <button class="stage-shuffle-btn is-quiz" id="stageQuizBtn" type="button">测本命 ✦</button>
             </div>
           </div>
 
@@ -2082,6 +2589,74 @@
           <button class="fortune-btn is-primary" id="fortuneSaveBtn" type="button">保存分享签图 ↓</button>
           <button class="fortune-btn" id="fortuneRedrawBtn" type="button">再抽一签 ↻</button>
           <button class="fortune-btn" id="fortuneOpenDossierBtn" type="button">查看完整档案 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Viral 6-Question Soul-Match Quiz Modal -->
+    <div class="quiz-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizHeaderTitle" aria-hidden="true">
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-head">
+          <span id="quizHeaderTitle"><svg class="fortune-star-mini" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>SOUL MATCH · 测测你的本命星卜卜</span>
+          <button class="fortune-close" id="quizCloseBtn" type="button">CLOSE ×</button>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div class="quiz-body" id="quizStepView">
+          <div class="quiz-step-bar">
+            <span id="quizStepCounter">QUESTION 01 / 06</span>
+            <button class="quiz-back-btn" id="quizBackBtn" type="button" hidden>← 上一题</button>
+          </div>
+          <h3 class="quiz-q-title" id="quizQTitle"></h3>
+          <p class="quiz-q-sub" id="quizQSub"></p>
+          <div class="quiz-opts" id="quizOpts"></div>
+        </div>
+
+        <div class="quiz-scan-view" id="quizScanView" hidden>
+          <svg class="quiz-scan-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z" />
+            <circle cx="12" cy="12" r="2.4" fill="#FFF8DC" />
+          </svg>
+          <div class="mono" style="font-size:0.78rem;color:var(--accent-cyan);">STAR-CORE RESONANCE SCANNING…</div>
+          <div style="font-size:0.9rem;color:var(--ink-soft);">正在从 64 种灵魂中匹配与你同频的尾尖星核</div>
+        </div>
+
+        <div class="quiz-body" id="quizResultView" hidden>
+          <div class="quiz-nick-row">
+            <input class="quiz-nick-input" id="quizNickname" type="text" maxlength="16" placeholder="输入昵称印在海报上（可选）" aria-label="输入你的昵称" />
+          </div>
+          <div class="quiz-hero-box" id="quizHeroBox">
+            <div class="quiz-result-wm" id="quizResultWm" aria-hidden="true">01</div>
+            <img class="quiz-result-img" id="quizResultImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="你的本命星卜卜" />
+          </div>
+          <div class="quiz-sync-strip">
+            <span id="quizSyncScore">灵魂契合度 <strong>96.8%</strong></span>
+            <span id="quizTribeBadge">星际与赛博族 · 好奇收藏派</span>
+          </div>
+          <div class="quiz-result-owner" id="quizResultOwner">你的本命星卜卜</div>
+          <h3 class="quiz-result-name">
+            <span id="quizResultName">宇航卜卜</span><span class="quiz-result-code" id="quizResultCode">NBB-01</span>
+          </h3>
+          <p class="quiz-result-quote" id="quizResultQuote"></p>
+          <div class="stat-bars">
+            <div class="stat-line"><span>活力</span><div class="stat-track"><div class="stat-fill" id="qBarE"></div></div><span id="qValE">0</span></div>
+            <div class="stat-line"><span>理性</span><div class="stat-track"><div class="stat-fill" id="qBarL"></div></div><span id="qValL">0</span></div>
+            <div class="stat-line"><span>治愈</span><div class="stat-track"><div class="stat-fill" id="qBarC"></div></div><span id="qValC">0</span></div>
+          </div>
+          <div class="quiz-insight" id="quizInsight"></div>
+          <div class="quiz-besties" id="quizBesties"></div>
+          <div class="quiz-actions">
+            <button class="quiz-btn is-primary" id="quizPosterBtn" type="button">生成并保存 3:4 专属海报 ↓</button>
+            <button class="quiz-btn" id="quizShareBtn" type="button">复制分享文案 ✦</button>
+            <button class="quiz-btn" id="quizDossierBtn" type="button">查看完整档案 →</button>
+            <button class="quiz-btn" id="quizRetryBtn" type="button" style="grid-column:1/-1;">再测一次 ↻</button>
+          </div>
+          <div class="quiz-poster-wrap" id="quizPosterWrap" hidden>
+            <p class="quiz-poster-hint" id="quizPosterHint">海报已生成 ✓ 手机端可长按下方图片保存 / 发小红书</p>
+            <img class="quiz-poster-preview" id="quizPosterPreview" alt="本命星卜卜 3:4 分享海报" />
+          </div>
         </div>
       </div>
     </div>
@@ -2414,6 +2989,10 @@
         window.addEventListener("pointercancel", endDrag);
 
         window.addEventListener("keydown", (e) => {
+          if (quizModal && quizModal.classList.contains("is-open")) {
+            if (e.key === "Escape") closeQuizModal();
+            return;
+          }
           if (fortuneModal && fortuneModal.classList.contains("is-open")) {
             if (e.key === "Escape") closeFortuneModal();
             return;
@@ -2994,9 +3573,469 @@
         }
       }
 
+      /* === 6-QUESTION VIRAL SOUL-MATCH QUIZ & 3:4 POSTER ENGINE === */
+      const quizModal = document.getElementById("quizModal");
+      const quizStepView = document.getElementById("quizStepView");
+      const quizScanView = document.getElementById("quizScanView");
+      const quizResultView = document.getElementById("quizResultView");
+      const quizProgressFill = document.getElementById("quizProgressFill");
+      const quizStepCounter = document.getElementById("quizStepCounter");
+      const quizBackBtn = document.getElementById("quizBackBtn");
+      const quizQTitle = document.getElementById("quizQTitle");
+      const quizQSub = document.getElementById("quizQSub");
+      const quizOpts = document.getElementById("quizOpts");
+      const quizNickname = document.getElementById("quizNickname");
+      const quizPosterWrap = document.getElementById("quizPosterWrap");
+      const quizPosterPreview = document.getElementById("quizPosterPreview");
+      let quizStep = 0;
+      let quizAnswers = [];
+      let quizMatch = null;
+      let quizSyncPct = "97.2%";
+      let quizTrigger = null;
+
+      // Exact 25x25 Version-2 QR matrix (ECC M) for https://nebubu.co/#quiz
+      const QR_QUIZ_ROWS = [
+        "1111111010011010101111111", "1000001010111000101000001", "1011101011000110001011101",
+        "1011101001101111101011101", "1011101011100010101011101", "1000001001010100001000001",
+        "1111111010101010101111111", "0000000000011101000000000", "1001111111111011110010111",
+        "0000000101010001000111110", "1111001101100011001001001", "1110110010110011001111111",
+        "0101101110001000101100001", "1011000100100101000010010", "1110001011011111001011111",
+        "1010110010010000000101101", "1010001010100101111110110", "0000000010011101100010110",
+        "1111111011110110101010001", "1000001011101101100010010", "1011101010001011111110011",
+        "1011101011000100011000011", "1011101001101111000011111", "1000001000000000001110111",
+        "1111111011001110101001001"
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          title: "推开星屿任意门，你最想降落到哪片风景里？",
+          sub: "第一眼心动的宇宙坐标，往往藏着你的灵魂底色。",
+          options: [
+            { label: "霓虹闪烁的失重太空港与赛博滑道", hint: "未来感 · 机械 · 光速穿行", t: { cosmos: 5, street: 4 }, e: 14, l: 10 },
+            { label: "青花飞檐的东方夜坊与薄雾森林", hint: "雅韵 · 东方 · 灵动自然", t: { eastern: 5, nature: 4 }, c: 14, l: 8 },
+            { label: "飘着烤松饼香气的云朵糖果小镇", hint: "治愈 · 甜点 · 暖灯小屋", t: { gourmet: 5, cozy: 4 }, c: 16, e: -4 },
+            { label: "飘浮着魔药星尘与古老卷轴的高塔", hint: "神秘 · 秩序 · 占星秘境", t: { arcane: 5, academy: 4 }, l: 14, c: 6 }
+          ]
+        },
+        {
+          title: "挑一张随身带着的小物件，你会选哪样？",
+          sub: "它能折射出你最舒服的生活质感。",
+          options: [
+            { label: "一枚能看见星座轨迹的透明水晶仪", hint: "星辰与神秘共鸣", t: { cosmos: 4, arcane: 4, gourmet: 3 }, e: 10, c: 6 },
+            { label: "一把刻着朱砂云纹与潮酷贴纸的小折扇", hint: "国风锋芒与街头态度", t: { eastern: 4, street: 4, academy: 3 }, e: 14, l: 10 },
+            { label: "一本夹着晒干树叶的柔软棉布手账本", hint: "森海呼吸与睡衣温柔", t: { nature: 4, cozy: 4, cosmos: 3 }, c: 14, e: -6 },
+            { label: "一只装满日程卡和微甜水果糖的铁皮盒", hint: "学院秩序与烟火美味", t: { academy: 4, gourmet: 4, street: 3 }, l: 12, e: 6 }
+          ]
+        },
+        {
+          title: "难得清闲的周六深夜，你通常会怎么给自己充电？",
+          sub: "没有任何催促的时候，灵魂就会露出身形。",
+          options: [
+            { label: "戴上耳机把节奏拉满，去兜风或挑战高分", hint: "高能释放 · 热血直球", a: { "热血行动派": 5, "古灵精怪派": 3 }, e: 34, l: -12, c: -20, sc: 0.25 },
+            { label: "泡杯饮品独自拆解有趣的新点子或看书", hint: "冷静推演 · 好奇收藏", a: { "冷静推演派": 5, "好奇收藏派": 3 }, e: -16, l: 34, c: 4, sc: 0.05 },
+            { label: "钻进蓬松被窝听风听雨，彻底放空发呆", hint: "深夜慢游 · 松弛禅意", a: { "深夜慢游派": 5, "松弛禅意派": 4 }, e: -32, l: 4, c: 34, sc: -0.15 },
+            { label: "收拾好书桌顺手记下今天的温柔碎片", hint: "细腻共情 · 元气管家", a: { "细腻共情派": 5, "元气管家派": 4 }, e: -4, l: 14, c: 24, sc: -0.05 }
+          ]
+        },
+        {
+          title: "突然遇到一件完全没预料到的麻烦事，你第一反应是？",
+          sub: "直觉比理性更快一步亮出你的底牌。",
+          options: [
+            { label: "迅速拆成三步清单，冷静找出最优突破口", hint: "秩序感与全局掌控", a: { "冷静推演派": 4, "元气管家派": 4 }, l: 24, c: 8, trk: 2 },
+            { label: "管他那么多，先冲上去试一回合再说！", hint: "行动力比犹豫重要", a: { "热血行动派": 4, "好奇收藏派": 4 }, e: 24, l: -4, trk: -2 },
+            { label: "突然脑洞大开，用大家想不到的奇招绕过去", hint: "灵感跳跃 · 拒绝套路", a: { "古灵精怪派": 4, "深夜慢游派": 4 }, e: 6, c: 14, sc: -0.1 },
+            { label: "先深呼吸安抚好心情，天塌下来也有办法", hint: "情绪稳定 · 温柔托底", a: { "细腻共情派": 4, "松弛禅意派": 5 }, c: 26, e: -14, sc: 0.1 }
+          ]
+        },
+        {
+          title: "理想中贴身陪伴你的小猫搭子，最希望它是哪种气场？",
+          sub: "选一个最想把它揣进口袋或放在桌面的模样。",
+          options: [
+            { label: "袖珍软萌团子，能乖乖窝在掌心眨眼睛", hint: "娇小可爱 · 轻盈无压力", sc_pref: 0.80, trk: -1, slotMod: [0, 4] },
+            { label: "全副武装大只佬，带在身边安全感直接拉满", hint: "气场霸气 · 存在感爆棚", sc_pref: 1.35, trk: -1, slotMod: [1, 5] },
+            { label: "干净利落小帮手，稳稳蹲在键盘或笔记本旁", hint: "实用日常 · 细腻敏锐", sc_pref: 0.98, trk: 3, slotMod: [2, 6] },
+            { label: "带着反差萌与一点神秘故事感的独特伙伴", hint: "个性鲜明 · 越相处越甜", sc_pref: 1.12, trk: 1, slotMod: [3, 7] }
+          ]
+        },
+        {
+          title: "最后一步：选择此刻最吸引你的尾尖星核频率！",
+          sub: "四束不同颜色的星光正在与你的电波共振。",
+          options: [
+            { label: "炽金火花 · 点燃当下的行动力与好运气", hint: "活力充能 · 勇往直前", a: { "热血行动派": 2, "元气管家派": 2 } },
+            { label: "深空冰蓝 · 让杂乱的思绪瞬间清澈透亮", hint: "冷静笃定 · 自在笃行", a: { "冷静推演派": 2, "松弛禅意派": 2 } },
+            { label: "晚霞甜桃 · 把一整天的疲惫揉成棉花糖", hint: "温柔贴贴 · 满血回蓝", a: { "细腻共情派": 2, "好奇收藏派": 2 } },
+            { label: "极光幻紫 · 召唤今天意想不到的浪漫彩蛋", hint: "古灵精怪 · 奇妙频率", a: { "古灵精怪派": 2, "深夜慢游派": 2 } }
+          ]
+        }
+      ];
+
+      const ARCHETYPE_INSIGHTS = {
+        "热血行动派": "你身上有极强的开机即战力，不喜欢在原地内耗，只要认定一件事就会发光冲刺；你的星卜卜搭子正是你最好的加速助推器。",
+        "冷静推演派": "你在嘈杂世界里总能保持一丝清醒的观测角度，擅长在细节与规律里拼出全局蓝图；这只冷静同频的小猫最懂你的步调。",
+        "细腻共情派": "你能精准察觉空气里微妙的情绪起伏，看似平静却总在悄悄照顾身边人；你需要一只同样温柔懂分寸的星卜卜互相取暖。",
+        "深夜慢游派": "白天把能量分给世界后，夜晚才是你真正的宇宙主场。这只陪你在凌晨宇宙慢飘的星卜卜，永远不催你赶进度。",
+        "好奇收藏派": "你的眼睛对一切新鲜事物都亮晶晶的，哪怕一只独特的配色、一枚小贴纸都能让你开心半天——它和你一样爱收集闪光。",
+        "松弛禅意派": "你天生带一点“随他去吧”的可贵松弛感，知道不必按别人的时钟赶路；这只高治愈属性的星卜卜会为你守住每天的发呆时间。",
+        "元气管家派": "你既保留了孩子气的热忱，又能把乱糟糟的日常整理出清晰秩序。这只可靠搭子会陪你稳稳拿捏生活的节奏。",
+        "古灵精怪派": "脑回路从不按常规出牌就是你的超能力！枯燥的规则留给别人，这只鬼马精灵星卜卜专程来陪你把日常玩出新花样。"
+      };
+
+      function computeQuizMatch(answers) {
+        const tW = {}, aW = {};
+        let eT = 62, lT = 66, cT = 74, scT = 1.0, trkPref = 0;
+
+        answers.forEach((choice, qIdx) => {
+          const eff = QUIZ_QUESTIONS[qIdx].options[choice];
+          if (eff.t) Object.entries(eff.t).forEach(([k, v]) => { tW[k] = (tW[k] || 0) + v; });
+          if (eff.a) Object.entries(eff.a).forEach(([k, v]) => { aW[k] = (aW[k] || 0) + v; });
+          eT += eff.e || 0;
+          lT += eff.l || 0;
+          cT += eff.c || 0;
+          scT += eff.sc || 0;
+          if (typeof eff.sc_pref === "number") scT = (scT + eff.sc_pref) / 2;
+          trkPref += eff.trk || 0;
+        });
+
+        const q5 = answers[4], q6 = answers[5];
+        const slotMods = QUIZ_QUESTIONS[4].options[q5].slotMod;
+        const halfPref = eT > cT || answers[3] === 1 || answers[3] === 3 ? 1 : 0;
+
+        let best = species[0];
+        let bestScore = -1e9;
+
+        for (const s of species) {
+          let sc = (tW[s.tribe] || 0) * 3.8 + (aW[s.archetype] || 0) * 2.2;
+          const st = s.stats;
+          const dist =
+            Math.abs(st.energy - Math.max(20, Math.min(98, eT))) +
+            Math.abs(st.logic - Math.max(20, Math.min(98, lT))) +
+            Math.abs(st.calm - Math.max(20, Math.min(98, cT)));
+          sc -= dist * 0.08;
+          const scaleNum = parseFloat(String(s.scale).replace("×", "")) || 1;
+          sc -= Math.abs(scaleNum - scT) * 6.0;
+          if (trkPref > 0 && s.track === "miniprogram") sc += 2.2;
+          if (trkPref < 0 && s.track === "minigame") sc += 1.8;
+          const inTribe = (s.num - 1) % 8;
+          if (slotMods.includes(inTribe)) sc += 11.0;
+          if (inTribe % 4 === q6) sc += 8.0;
+          if (Math.floor(inTribe / 4) === halfPref) sc += 4.5;
+          if (sc > bestScore) {
+            bestScore = sc;
+            best = s;
+          }
+        }
+
+        const syncNum = (93.4 + ((best.num * 7 + answers.reduce((acc, v, i) => acc + v * (i + 3), 0)) % 58) * 0.1).toFixed(1);
+        return { s: best, sync: `${syncNum}%` };
+      }
+
+      function pickQuizBesties(match) {
+        const sameTribe = species.find((x) => x.tribe === match.tribe && x.id !== match.id) || species[0];
+        const alt = species.find((x) => x.tribe !== match.tribe && x.archetype !== match.archetype && x.num !== sameTribe.num) || species[1];
+        return [
+          { tag: "同频死党 · 同族", item: sameTribe },
+          { tag: "反差互补 · 异族", item: alt }
+        ];
+      }
+
+      function updateQuizOwnerLine() {
+        if (!quizMatch) return;
+        const nick = quizNickname ? quizNickname.value.trim() : "";
+        document.getElementById("quizResultOwner").textContent = nick ? `「${nick}」的本命星卜卜 · SOUL MATCH` : "你的本命星卜卜 · SOUL MATCH";
+      }
+
+      function renderQuizStep() {
+        const q = QUIZ_QUESTIONS[quizStep];
+        quizStepView.hidden = false;
+        quizScanView.hidden = true;
+        quizResultView.hidden = true;
+        quizProgressFill.style.width = `${((quizStep + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+        quizStepCounter.textContent = `QUESTION ${String(quizStep + 1).padStart(2, "0")} / 06`;
+        quizBackBtn.hidden = quizStep === 0;
+        quizQTitle.textContent = q.title;
+        quizQSub.textContent = q.sub;
+
+        const letters = ["A", "B", "C", "D"];
+        const picked = quizAnswers[quizStep];
+        quizOpts.innerHTML = q.options
+          .map(
+            (opt, idx) => `
+              <button class="quiz-opt ${picked === idx ? "is-picked" : ""}" type="button" data-q-choice="${idx}">
+                <span class="quiz-opt-key">${letters[idx]}</span>
+                <span class="quiz-opt-text">
+                  <span class="quiz-opt-main">${opt.label}</span>
+                  <span class="quiz-opt-hint">${opt.hint}</span>
+                </span>
+              </button>
+            `
+          )
+          .join("");
+      }
+
+      function showQuizResult() {
+        const res = computeQuizMatch(quizAnswers);
+        quizMatch = res.s;
+        quizSyncPct = res.sync;
+
+        quizStepView.hidden = true;
+        quizScanView.hidden = true;
+        quizResultView.hidden = false;
+        quizProgressFill.style.width = "100%";
+        if (quizPosterWrap) quizPosterWrap.hidden = true;
+
+        const numStr = String(quizMatch.num).padStart(2, "0");
+        document.getElementById("quizHeroBox").style.setProperty("--quiz-glow", `${quizMatch.themeHex || "#67E8F9"}4A`);
+        document.getElementById("quizResultWm").textContent = numStr;
+        const rImg = document.getElementById("quizResultImg");
+        rImg.src = quizMatch.artWebp;
+        rImg.alt = quizMatch.name;
+
+        document.getElementById("quizSyncScore").innerHTML = `灵魂契合度 <strong>${quizSyncPct}</strong> · TOP 1.6%`;
+        document.getElementById("quizTribeBadge").textContent = `${quizMatch.tribeName} · ${quizMatch.archetype}`;
+        updateQuizOwnerLine();
+        document.getElementById("quizResultName").textContent = quizMatch.name;
+        document.getElementById("quizResultCode").textContent = quizMatch.code;
+        document.getElementById("quizResultQuote").textContent = quizMatch.voiceLine;
+
+        document.getElementById("qBarE").style.width = `${quizMatch.stats.energy}%`;
+        document.getElementById("qValE").textContent = quizMatch.stats.energy;
+        document.getElementById("qBarL").style.width = `${quizMatch.stats.logic}%`;
+        document.getElementById("qValL").textContent = quizMatch.stats.logic;
+        document.getElementById("qBarC").style.width = `${quizMatch.stats.calm}%`;
+        document.getElementById("qValC").textContent = quizMatch.stats.calm;
+
+        document.getElementById("quizInsight").textContent =
+          ARCHETYPE_INSIGHTS[quizMatch.archetype] || ARCHETYPE_INSIGHTS["好奇收藏派"];
+
+        const besties = pickQuizBesties(quizMatch);
+        document.getElementById("quizBesties").innerHTML = besties
+          .map(
+            (b) => `
+              <button class="quiz-bestie-btn" type="button" data-bestie-id="${b.item.id}">
+                <img src="${b.item.artWebp}" alt="${b.item.name}" loading="lazy" />
+                <span class="quiz-bestie-meta">
+                  <span class="quiz-bestie-tag">${b.tag}</span>
+                  <span class="quiz-bestie-name">#${String(b.item.num).padStart(2, "0")} ${b.item.name}</span>
+                </span>
+              </button>
+            `
+          )
+          .join("");
+
+        document.getElementById("quizPosterBtn").textContent = "生成并保存 3:4 专属海报 ↓";
+        document.getElementById("quizShareBtn").textContent = "复制分享文案 ✦";
+
+        const stageIdx = species.findIndex((x) => x.id === quizMatch.id);
+        if (stageIdx >= 0) renderStage(stageIdx, true);
+      }
+
+      function drawQuizQr(c, ox, oy, size) {
+        const n = QR_QUIZ_ROWS.length;
+        const quiet = Math.round(size * 0.08);
+        const mod = (size - quiet * 2) / n;
+        c.fillStyle = "#FFFFFF";
+        c.fillRect(ox, oy, size, size);
+        c.fillStyle = "#060913";
+        for (let r = 0; r < n; r++) {
+          const row = QR_QUIZ_ROWS[r];
+          for (let col = 0; col < n; col++) {
+            if (row[col] === "1") {
+              c.fillRect(ox + quiet + col * mod, oy + quiet + r * mod, Math.ceil(mod), Math.ceil(mod));
+            }
+          }
+        }
+      }
+
+      async function exportQuizPoster() {
+        const s = quizMatch || species[stagePos];
+        if (!s) return;
+        const btn = document.getElementById("quizPosterBtn");
+        btn.textContent = "正在渲染高清海报…";
+
+        try {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = s.artWebp;
+          });
+
+          const W = 1080, H = 1440;
+          const cv = document.createElement("canvas");
+          cv.width = W;
+          cv.height = H;
+          const c = cv.getContext("2d");
+
+          // Deep cosmic obsidian backdrop + subtle grid
+          c.fillStyle = "#060913";
+          c.fillRect(0, 0, W, H);
+          c.strokeStyle = "rgba(103, 232, 249, 0.05)";
+          c.lineWidth = 1;
+          for (let x = 0; x < W; x += 48) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+          for (let y = 0; y < H; y += 48) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+
+          c.strokeStyle = "rgba(103, 232, 249, 0.55)";
+          c.lineWidth = 3;
+          c.strokeRect(40, 40, W - 80, H - 80);
+          c.strokeStyle = "rgba(103, 232, 249, 0.18)";
+          c.lineWidth = 1.5;
+          c.strokeRect(54, 54, W - 108, H - 108);
+
+          const nick = quizNickname ? quizNickname.value.trim() : "";
+          const topLabel = nick ? `「${nick}」的本命星卜卜测试报告` : "NEBUBU · 本命星卜卜测试报告";
+          c.fillStyle = "#67E8F9";
+          c.font = '700 26px "Fredoka", "M PLUS Rounded 1c", sans-serif';
+          c.fillText(topLabel, 86, 114);
+          c.textAlign = "right";
+          c.fillStyle = "#FFE082";
+          c.fillText(`契合度 ${quizSyncPct}`, W - 86, 114);
+          c.textAlign = "left";
+
+          c.strokeStyle = "rgba(103, 232, 249, 0.2)";
+          c.beginPath();
+          c.moveTo(86, 144);
+          c.lineTo(W - 86, 144);
+          c.stroke();
+
+          // Species radial glow + giant Codex numeral behind specimen
+          const grad = c.createRadialGradient(W / 2, 430, 30, W / 2, 430, 320);
+          grad.addColorStop(0, `${s.themeHex || "#67E8F9"}66`);
+          grad.addColorStop(1, "rgba(6, 9, 19, 0)");
+          c.fillStyle = grad;
+          c.fillRect(100, 150, W - 200, 560);
+
+          const numText = String(s.num).padStart(2, "0");
+          c.textAlign = "center";
+          c.font = '700 320px "Fredoka", sans-serif';
+          c.fillStyle = "rgba(243, 246, 255, 0.06)";
+          c.strokeStyle = "rgba(103, 232, 249, 0.36)";
+          c.lineWidth = 4;
+          c.fillText(numText, W / 2, 492);
+          c.strokeText(numText, W / 2, 492);
+
+          c.drawImage(img, (W - 500) / 2, 178, 500, 500);
+
+          c.fillStyle = "#67E8F9";
+          c.font = '700 24px "Fredoka", "M PLUS Rounded 1c", sans-serif';
+          c.fillText(`${s.code} · ${s.tribeName} · ${s.archetype}`, W / 2, 732);
+
+          c.fillStyle = "#F3F6FF";
+          c.font = '700 68px "ZCOOL KuaiLe", "Fredoka", sans-serif';
+          c.fillText(s.name, W / 2, 816);
+
+          c.fillStyle = "#A8B5D1";
+          c.font = '500 28px "M PLUS Rounded 1c", sans-serif';
+          const qLines = wrapCanvasLines(c, s.voiceLine, W - 210).slice(0, 2);
+          qLines.forEach((ln, i) => c.fillText(ln, W / 2, 878 + i * 40));
+
+          // 3 Stat Bars
+          const statItems = [
+            ["活力", s.stats.energy],
+            ["理性", s.stats.logic],
+            ["治愈", s.stats.calm]
+          ];
+          c.textAlign = "left";
+          statItems.forEach(([lbl, val], idx) => {
+            const y = 968 + idx * 38;
+            c.fillStyle = "#6B7A9E";
+            c.font = '700 22px "M PLUS Rounded 1c", sans-serif';
+            c.fillText(lbl, 94, y);
+            c.fillStyle = "rgba(103, 232, 249, 0.14)";
+            c.fillRect(164, y - 13, 720, 8);
+            const barGrad = c.createLinearGradient(164, 0, 884, 0);
+            barGrad.addColorStop(0, "#67E8F9");
+            barGrad.addColorStop(1, "#FFE082");
+            c.fillStyle = barGrad;
+            c.fillRect(164, y - 13, Math.round(720 * (val / 100)), 8);
+            c.fillStyle = "#F3F6FF";
+            c.textAlign = "right";
+            c.fillText(String(val), W - 94, y);
+            c.textAlign = "left";
+          });
+
+          // Insight box + besties
+          const insight = ARCHETYPE_INSIGHTS[s.archetype] || "";
+          c.fillStyle = "#0B1022";
+          c.fillRect(86, 1084, W - 172, 134);
+          c.strokeStyle = "rgba(103, 232, 249, 0.25)";
+          c.strokeRect(86, 1084, W - 172, 134);
+          c.fillStyle = "#F3F6FF";
+          c.font = '500 24px "M PLUS Rounded 1c", sans-serif';
+          const iLines = wrapCanvasLines(c, insight, W - 236).slice(0, 2);
+          iLines.forEach((ln, i) => c.fillText(ln, 114, 1132 + i * 36));
+          const besties = pickQuizBesties(s);
+          c.fillStyle = "#FFE082";
+          c.font = '700 22px "M PLUS Rounded 1c", sans-serif';
+          c.fillText(
+            `✦ 最佳拍档：#${String(besties[0].item.num).padStart(2, "0")} ${besties[0].item.name}  /  #${String(besties[1].item.num).padStart(2, "0")} ${besties[1].item.name}`,
+            114,
+            1198
+          );
+
+          // Bottom QR Footer
+          c.fillStyle = "#67E8F9";
+          c.font = '700 26px "Fredoka", sans-serif';
+          c.fillText("测测你的本命星卜卜 ✦", 86, 1296);
+          c.fillStyle = "#A8B5D1";
+          c.font = '600 22px "Fredoka", sans-serif';
+          c.fillText("打开官网或扫码解锁你的 64 星卜卜灵魂图鉴", 86, 1334);
+          c.fillStyle = "#6B7A9E";
+          c.fillText("NEBUBU.CO/#QUIZ", 86, 1368);
+
+          drawQuizQr(c, W - 226, 1244, 140);
+
+          const url = cv.toDataURL("image/png");
+          if (quizPosterPreview && quizPosterWrap) {
+            quizPosterPreview.src = url;
+            quizPosterWrap.hidden = false;
+            quizPosterWrap.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+          }
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `nebubu-soul-${s.id}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          btn.textContent = "海报已保存 ✓（可长按下方转发）";
+        } catch (_) {
+          btn.textContent = "生成失败，请改用复制分享文案";
+        }
+      }
+
+      function openQuizModal(triggerEl) {
+        if (!quizModal) return;
+        quizTrigger = triggerEl || document.activeElement;
+        quizStep = 0;
+        quizAnswers = [];
+        quizMatch = null;
+        if (quizPosterWrap) quizPosterWrap.hidden = true;
+        renderQuizStep();
+        quizModal.classList.add("is-open");
+        quizModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        try { history.replaceState(null, "", "#quiz"); } catch (_) {}
+        window.requestAnimationFrame(() => document.getElementById("quizCloseBtn").focus());
+      }
+
+      function closeQuizModal() {
+        if (!quizModal || !quizModal.classList.contains("is-open")) return;
+        quizModal.classList.remove("is-open");
+        quizModal.setAttribute("aria-hidden", "true");
+        if (!dossier.classList.contains("is-open") && (!fortuneModal || !fortuneModal.classList.contains("is-open"))) {
+          document.body.style.overflow = "";
+        }
+        if ((window.location.hash || "").toLowerCase() === "#quiz") syncUrlHash("");
+        if (quizTrigger && typeof quizTrigger.focus === "function") quizTrigger.focus();
+      }
+
       function resolveHashSpecies() {
         const raw = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim();
         if (!raw || raw === "film" || raw === "stage" || raw === "index") return false;
+        if (raw.toLowerCase() === "quiz") {
+          openQuizModal();
+          return true;
+        }
         const found = species.find(
           (s) => s.id.toLowerCase() === raw.toLowerCase() || s.code.toLowerCase() === raw.toLowerCase()
         );
@@ -3120,6 +4159,63 @@
           });
           fortuneModal.addEventListener("click", (e) => {
             if (e.target === fortuneModal) closeFortuneModal();
+          });
+        }
+
+        // Soul-match quiz modal events
+        ["heroQuizBtn", "navQuizBtn", "stageQuizBtn"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("click", (e) => openQuizModal(e.currentTarget));
+        });
+
+        if (quizModal) {
+          document.getElementById("quizCloseBtn").addEventListener("click", closeQuizModal);
+          quizModal.addEventListener("click", (e) => {
+            if (e.target === quizModal) closeQuizModal();
+          });
+          quizBackBtn.addEventListener("click", () => {
+            if (quizStep > 0) {
+              quizStep--;
+              renderQuizStep();
+            }
+          });
+          quizOpts.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-q-choice]");
+            if (!btn) return;
+            quizAnswers[quizStep] = Number(btn.dataset.qChoice);
+            if (quizStep < QUIZ_QUESTIONS.length - 1) {
+              quizStep++;
+              renderQuizStep();
+            } else if (reduceMotion) {
+              showQuizResult();
+            } else {
+              quizStepView.hidden = true;
+              quizScanView.hidden = false;
+              window.setTimeout(showQuizResult, 620);
+            }
+          });
+          if (quizNickname) quizNickname.addEventListener("input", updateQuizOwnerLine);
+          document.getElementById("quizPosterBtn").addEventListener("click", exportQuizPoster);
+          document.getElementById("quizShareBtn").addEventListener("click", async () => {
+            const s = quizMatch || species[0];
+            const nick = quizNickname ? quizNickname.value.trim() : "";
+            const who = nick ? `${nick} 测出了` : "我测出了";
+            const msg = `${who}本命星卜卜：#${String(s.num).padStart(2, "0")} ${s.name}（${s.archetype} · 契合度 ${quizSyncPct}）！\n${s.voiceLine}\n64 只全独立配色宇宙小猫等你匹配 👉 https://nebubu.co/#quiz`;
+            const ok = await copyTextSafe(msg);
+            document.getElementById("quizShareBtn").textContent = ok ? "文案已复制 ✓" : "请手动复制链接";
+          });
+          document.getElementById("quizDossierBtn").addEventListener("click", () => {
+            const id = quizMatch ? quizMatch.id : species[0].id;
+            closeQuizModal();
+            openDossier(id);
+          });
+          document.getElementById("quizRetryBtn").addEventListener("click", () => openQuizModal(quizTrigger));
+          document.getElementById("quizBesties").addEventListener("click", (e) => {
+            const b = e.target.closest("[data-bestie-id]");
+            if (!b) return;
+            const id = b.dataset.bestieId;
+            closeQuizModal();
+            openDossier(id);
           });
         }
 
