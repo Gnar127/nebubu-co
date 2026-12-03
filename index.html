@@ -20,23 +20,28 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Quicksand:wght@600;700&family=ZCOOL+KuaiLe&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --font-display: "Outfit", "Noto Sans SC", "PingFang SC", sans-serif;
-        --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        --paper: #FAF6EC;
-        --ink: #171411;
-        --ink-soft: #5C544B;
-        --ink-mute: #948B80;
-        --line: rgba(23, 20, 17, 0.13);
-        --line-strong: rgba(23, 20, 17, 0.35);
-        --dark: #05060F;
-        --dark-line: rgba(255, 255, 255, 0.16);
-        --stage-tint: rgba(255, 198, 120, 0.16);
+        --font-display: "Fredoka", "ZCOOL KuaiLe", "M PLUS Rounded 1c", "PingFang SC", "Hiragino Maru Gothic ProN", sans-serif;
+        --font-cute: "ZCOOL KuaiLe", "Fredoka", "M PLUS Rounded 1c", "PingFang SC", sans-serif;
+        --font-body: "Quicksand", "M PLUS Rounded 1c", "PingFang SC", "Microsoft YaHei", sans-serif;
+        --font-mono: "Fredoka", "Quicksand", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --paper: #060913;
+        --surface: #0B1022;
+        --surface-hover: #131C3A;
+        --ink: #F3F6FF;
+        --ink-soft: #A8B5D1;
+        --ink-mute: #6B7A9E;
+        --line: rgba(124, 231, 255, 0.14);
+        --line-strong: rgba(124, 231, 255, 0.34);
+        --dark: #04060D;
+        --dark-line: rgba(124, 231, 255, 0.16);
+        --accent-cyan: #67E8F9;
+        --accent-gold: #FFE082;
+        --stage-tint: rgba(103, 232, 249, 0.18);
         --pad-x: clamp(16px, 3vw, 44px);
       }
 
@@ -89,6 +94,86 @@
         font-family: var(--font-mono);
         letter-spacing: 0.06em;
         text-transform: uppercase;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .stage-counter,
+      .cell-top,
+      .stat-line,
+      .index-count {
+        font-variant-numeric: tabular-nums;
+      }
+
+      @keyframes star-twinkle {
+        0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.94; }
+        50% { transform: scale(1.14) rotate(8deg); opacity: 1; }
+      }
+
+      @keyframes letter-bob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-2.5px); }
+      }
+
+      .nav-wordmark-svg {
+        display: block;
+        height: 22px;
+        width: auto;
+        max-width: 100%;
+      }
+
+      .hero-wordmark-svg {
+        display: block;
+        width: min(500px, 84vw);
+        height: auto;
+        max-width: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 14px 30px rgba(5, 6, 15, 0.42));
+      }
+
+      .hero-wordmark-svg .hero-star {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: star-twinkle 3.4s ease-in-out infinite;
+      }
+
+      .hero-wordmark-svg .hero-letters {
+        animation: letter-bob 4.8s ease-in-out infinite;
+      }
+
+      .stage-tail-flourish {
+        display: block;
+        width: min(176px, 46vw);
+        height: 16px;
+        max-width: 100%;
+        margin-top: 8px;
+      }
+
+      .index-wordmark-svg {
+        display: block;
+        height: clamp(42px, 6.4vw, 72px);
+        width: auto;
+        max-width: 100%;
+      }
+
+      .fortune-star-mini {
+        width: 14px;
+        height: 14px;
+        flex: none;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 6px;
+        animation: star-twinkle 3.2s ease-in-out infinite;
       }
 
       /* === DESKTOP MAGNETIC CURSOR (FINE POINTER ONLY) === */
@@ -158,7 +243,7 @@
       .topbar.is-light {
         color: var(--ink);
         border-bottom-color: var(--line);
-        background: rgba(250, 246, 236, 0.88);
+        background: rgba(6, 9, 19, 0.9);
       }
 
       .brand {
@@ -274,12 +359,15 @@
         letter-spacing: -0.04em;
       }
 
-      .film-title span {
+      .film-title span.film-tagline {
         display: block;
-        color: rgba(255, 255, 255, 0.66);
-        font-size: clamp(1.35rem, 3.3vw, 3rem);
-        margin-top: 8px;
-        letter-spacing: -0.02em;
+        font-family: var(--font-cute);
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.84);
+        font-size: clamp(1.3rem, 3.2vw, 2.7rem);
+        margin-top: 10px;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
       }
 
       .film-sub {
@@ -341,7 +429,11 @@
         height: 100svh;
         min-height: 660px;
         width: 100%;
-        background: var(--paper);
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(rgba(124, 231, 255, 0.032) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(124, 231, 255, 0.032) 1px, transparent 1px);
+        background-size: 48px 48px;
         color: var(--ink);
         overflow: hidden;
         border-bottom: 1px solid var(--line);
@@ -453,12 +545,17 @@
         position: absolute;
         z-index: 1;
         font-family: var(--font-display);
-        font-size: clamp(14rem, 36vw, 34rem);
-        font-weight: 800;
+        font-size: clamp(16rem, 40vw, 36rem);
+        font-weight: 700;
         line-height: 0.8;
-        letter-spacing: 0.14em;
-        text-indent: 0.14em;
-        color: rgba(23, 20, 17, 0.045);
+        letter-spacing: 0.08em;
+        text-indent: 0.08em;
+        background: linear-gradient(180deg, rgba(243, 246, 255, 0.22) 0%, rgba(103, 232, 249, 0.07) 68%, rgba(103, 232, 249, 0.01) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 2.5px rgba(243, 246, 255, 0.3);
+        filter: drop-shadow(0 0 38px var(--stage-glow, rgba(103, 232, 249, 0.34)));
         pointer-events: none;
         will-change: transform;
       }
@@ -476,9 +573,8 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        transition: opacity 180ms ease;
-        -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
-        mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+        transition: opacity 180ms ease, filter 320ms ease;
+        filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 26px var(--figure-glow, rgba(103, 232, 249, 0.28)));
       }
 
       .stage-figure.is-swapping {
@@ -496,11 +592,11 @@
 
       .stage-name {
         margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(1.85rem, 4.4vw, 3.8rem);
-        font-weight: 800;
-        line-height: 1;
-        letter-spacing: -0.03em;
+        font-family: var(--font-cute);
+        font-size: clamp(2rem, 4.6vw, 4rem);
+        font-weight: 400;
+        line-height: 1.08;
+        letter-spacing: 0.03em;
       }
 
       .stage-en {
@@ -588,17 +684,30 @@
       }
 
       .marquee-item {
-        font-family: var(--font-mono);
-        font-size: 0.76rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--font-display);
+        font-size: 0.86rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
         color: var(--ink-soft);
         padding-right: 36px;
       }
 
+      .marquee-star {
+        width: 12px;
+        height: 12px;
+        flex: none;
+      }
+
       /* === ACT III: ZERO-CARD SWISS 64-SPECIES GRID === */
       .act-index {
-        background: var(--paper);
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(rgba(124, 231, 255, 0.032) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(124, 231, 255, 0.032) 1px, transparent 1px);
+        background-size: 48px 48px;
         padding: 56px 0 0;
       }
 
@@ -633,7 +742,7 @@
         padding: 0 var(--pad-x);
         border-top: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
-        background: rgba(250, 246, 236, 0.92);
+        background: rgba(6, 9, 19, 0.9);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         display: flex;
@@ -834,22 +943,55 @@
         padding: 18px 20px 20px;
         border-right: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
-        background: var(--paper);
+        background: var(--surface);
         text-align: left;
+        overflow: hidden;
         transition: background 220ms ease;
       }
 
+      .cell::before,
+      .cell::after {
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 200ms ease;
+      }
+
+      .cell::before {
+        top: 6px;
+        left: 6px;
+        border-top: 1.5px solid var(--accent-cyan);
+        border-left: 1.5px solid var(--accent-cyan);
+      }
+
+      .cell::after {
+        bottom: 6px;
+        right: 6px;
+        border-bottom: 1.5px solid var(--accent-cyan);
+        border-right: 1.5px solid var(--accent-cyan);
+      }
+
       .cell:hover {
-        background: #F4EFE2;
+        background: var(--surface-hover);
+      }
+
+      .cell:hover::before,
+      .cell:hover::after {
+        opacity: 0.9;
       }
 
       .cell-top {
+        position: relative;
+        z-index: 3;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 6px;
         font-family: var(--font-mono);
-        font-size: 0.7rem;
+        font-size: 0.72rem;
         color: var(--ink-mute);
       }
 
@@ -858,9 +1000,9 @@
         align-items: center;
         gap: 5px;
         padding: 2px 7px;
-        border: 1px solid rgba(43, 122, 84, 0.38);
-        background: rgba(43, 122, 84, 0.1);
-        color: #1F6342;
+        border: 1px solid rgba(52, 211, 153, 0.45);
+        background: rgba(52, 211, 153, 0.14);
+        color: #34D399;
         font-family: var(--font-mono);
         font-size: 0.63rem;
         font-weight: 700;
@@ -871,25 +1013,68 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #2B7A54;
+        background: #34D399;
         display: inline-block;
       }
 
       .cell-media {
+        position: relative;
         width: 100%;
         aspect-ratio: 1 / 1;
         display: grid;
         place-items: center;
-        margin: 10px 0;
+        margin: 8px 0 10px;
+      }
+
+      .cell-media::before {
+        content: "";
+        position: absolute;
+        inset: 12%;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--cell-accent, #67E8F9) 0%, transparent 72%);
+        opacity: 0.14;
+        pointer-events: none;
+        transition: opacity 260ms ease, transform 260ms ease;
+      }
+
+      .cell:hover .cell-media::before {
+        opacity: 0.28;
+        transform: scale(1.08);
+      }
+
+      .cell-wm {
+        position: absolute;
+        top: -2%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        font-family: var(--font-display);
+        font-size: clamp(5.4rem, 11vw, 9rem);
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: 0.06em;
+        color: rgba(243, 246, 255, 0.075);
+        -webkit-text-stroke: 1.8px rgba(103, 232, 249, 0.34);
+        pointer-events: none;
+        user-select: none;
+        transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1), -webkit-text-stroke-color 240ms ease, filter 240ms ease;
+      }
+
+      .cell:hover .cell-wm {
+        transform: translateX(-50%) scale(1.06) translateY(-4px);
+        -webkit-text-stroke-color: var(--cell-accent, #67E8F9);
+        filter: drop-shadow(0 0 22px var(--cell-accent, rgba(103, 232, 249, 0.45)));
       }
 
       .cell-media img {
-        width: 90%;
-        height: 90%;
+        position: relative;
+        z-index: 2;
+        width: 84%;
+        height: 84%;
+        margin-top: 12%;
         object-fit: contain;
         transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
-        -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
-        mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+        filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.65));
       }
 
       .cell:hover .cell-media img {
@@ -897,10 +1082,16 @@
       }
 
       .cell-name {
-        font-family: var(--font-display);
-        font-size: 1.05rem;
-        font-weight: 700;
+        font-family: var(--font-cute);
+        font-size: 1.12rem;
+        font-weight: 400;
+        letter-spacing: 0.03em;
         color: var(--ink);
+        transition: transform 220ms ease;
+      }
+
+      .cell:hover .cell-name {
+        transform: translateX(3px);
       }
 
       .cell-dna {
@@ -912,7 +1103,7 @@
       .cell-role {
         margin-top: 5px;
         padding-top: 6px;
-        border-top: 1px dashed rgba(23, 20, 17, 0.1);
+        border-top: 1px dashed rgba(124, 231, 255, 0.14);
         font-size: 0.72rem;
         color: var(--ink-mute);
         white-space: nowrap;
@@ -974,19 +1165,43 @@
       }
 
       .dossier-visual {
+        position: relative;
+        overflow: hidden;
         display: grid;
         place-items: center;
         padding: 32px;
         border-right: 1px solid var(--line);
+        background:
+          radial-gradient(circle at 50% 48%, var(--dossier-glow, rgba(103, 232, 249, 0.2)), transparent 64%),
+          var(--surface);
+      }
+
+      .dossier-wm {
+        position: absolute;
+        top: 6%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        font-family: var(--font-display);
+        font-size: clamp(10rem, 22vw, 18rem);
+        font-weight: 700;
+        line-height: 0.88;
+        letter-spacing: 0.06em;
+        color: rgba(243, 246, 255, 0.06);
+        -webkit-text-stroke: 2px rgba(103, 232, 249, 0.34);
+        filter: drop-shadow(0 0 34px var(--dossier-glow, rgba(103, 232, 249, 0.28)));
+        pointer-events: none;
+        user-select: none;
       }
 
       .dossier-visual img {
+        position: relative;
+        z-index: 2;
         width: min(460px, 76vw);
         height: min(460px, 76vw);
         object-fit: contain;
         cursor: pointer;
-        -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
-        mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+        filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 24px var(--dossier-glow, rgba(103, 232, 249, 0.22)));
       }
 
       .dossier-specs {
@@ -998,10 +1213,11 @@
 
       .dossier-title {
         margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(2rem, 4vw, 3.4rem);
-        font-weight: 800;
-        line-height: 1.05;
+        font-family: var(--font-cute);
+        font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        line-height: 1.1;
       }
 
       .dossier-en {
@@ -1061,7 +1277,7 @@
 
       .stat-fill {
         height: 100%;
-        background: var(--ink);
+        background: linear-gradient(90deg, #67E8F9, #FFE082);
         transition: width 320ms ease;
       }
 
@@ -1090,12 +1306,12 @@
       .sibling-chip {
         aspect-ratio: 1 / 1;
         border: 1px solid var(--line);
-        background: #F4EFE2;
+        background: #0F172A;
         padding: 3px;
         display: grid;
         place-items: center;
-        opacity: 0.68;
-        transition: opacity 160ms ease, border-color 160ms ease, transform 160ms ease;
+        opacity: 0.72;
+        transition: opacity 160ms ease, border-color 160ms ease, transform 160ms ease, background 160ms ease;
       }
 
       .sibling-chip img {
@@ -1106,14 +1322,15 @@
 
       .sibling-chip:hover {
         opacity: 1;
+        background: #172342;
         transform: translateY(-2px);
       }
 
       .sibling-chip.is-current {
         opacity: 1;
-        border-color: var(--ink);
-        box-shadow: inset 0 0 0 1px var(--ink);
-        background: var(--paper);
+        border-color: var(--accent-cyan);
+        box-shadow: inset 0 0 0 1px var(--accent-cyan);
+        background: #152242;
       }
 
       .dossier-cta {
@@ -1183,10 +1400,10 @@
         width: min(440px, 100%);
         max-height: calc(100svh - 40px);
         overflow-y: auto;
-        background: var(--paper);
+        background: var(--surface);
         color: var(--ink);
-        border: 1px solid var(--ink);
-        box-shadow: 0 28px 70px rgba(5, 6, 15, 0.35);
+        border: 1px solid var(--line-strong);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 40px rgba(103, 232, 249, 0.12);
         transform: translateY(18px) scale(0.97);
         transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
       }
@@ -1225,8 +1442,7 @@
         width: min(210px, 54vw);
         height: min(210px, 54vw);
         object-fit: contain;
-        -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
-        mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.65));
         transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
@@ -1249,9 +1465,10 @@
 
       .fortune-name {
         margin: 6px 0 0;
-        font-family: var(--font-display);
-        font-size: 1.65rem;
-        font-weight: 800;
+        font-family: var(--font-cute);
+        font-size: 1.8rem;
+        font-weight: 400;
+        letter-spacing: 0.03em;
         line-height: 1.15;
       }
 
@@ -1266,7 +1483,7 @@
         padding: 12px 14px;
         border-top: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
-        background: #F4EFE2;
+        background: #070B17;
         text-align: left;
         font-size: 0.8rem;
         line-height: 1.65;
@@ -1369,7 +1586,7 @@
       .copy-feedback {
         font-size: 0.72rem;
         font-weight: 700;
-        color: #2D6A8E;
+        color: var(--accent-cyan);
       }
 
       .footer-credit {
@@ -1432,7 +1649,7 @@
           height: calc(52px + env(safe-area-inset-bottom));
           padding-bottom: env(safe-area-inset-bottom);
           border-top: 1px solid var(--line);
-          background: rgba(250, 246, 236, 0.95);
+          background: rgba(6, 9, 19, 0.94);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
           color: var(--ink);
@@ -1454,7 +1671,7 @@
 
         .mobile-bar a.is-active {
           color: var(--ink);
-          background: rgba(23, 20, 17, 0.05);
+          background: rgba(103, 232, 249, 0.12);
         }
 
         footer {
@@ -1526,6 +1743,10 @@
           padding: 12px 12px 14px;
         }
 
+        .cell-wm {
+          font-size: 4.6rem;
+        }
+
         .dossier-visual img {
           width: 220px;
           height: 220px;
@@ -1557,7 +1778,19 @@
     <header class="topbar" id="topbar">
       <a class="brand" href="#film">
         <img src="assets/logo-128.png" alt="Nebubu logo" />
-        <span class="brand-title">NEBUBU</span>
+        <svg class="nav-wordmark-svg" viewBox="0 0 198 46" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 36V14L29 36V14" />
+            <path d="M59 14H45Q41 14 41 18V32Q41 36 45 36H59M41 25H54" transform="rotate(-3 50 25)" />
+            <path d="M71 14V36M71 14H81C88 14 88 24 81 24H71M71 24H82C90 24 90 36 82 36H71" transform="rotate(2 80 25)" />
+            <path d="M100 14V28C100 37 115 37 115 28V14" transform="rotate(-2 107 25)" />
+            <path d="M128 14V36M128 14H138C145 14 145 24 138 24H128M128 24H139C147 24 147 36 139 36H128" transform="rotate(2.5 137 25)" />
+            <path d="M158 14V28C158 37 173 37 173 28V14" transform="rotate(-2 165 25)" />
+          </g>
+          <path d="M9 12L12 5L16 11M25 11L29 5L32 12" fill="currentColor" />
+          <path d="M186 7L188 12.2L193.5 14L188 15.8L186 21L184 15.8L178.5 14L184 12.2Z" fill="#FFE082" />
+        </svg>
+        <span class="sr-only">NEBUBU</span>
         <span class="brand-sub">/ 星卜卜 · 64 SOULS</span>
       </a>
       <div class="nav-right">
@@ -1592,8 +1825,53 @@
         <div class="film-hud">
           <div>
             <h1 class="film-title">
-              NEBUBU
-              <span>64 种灵魂 · 同一颗尾尖星核</span>
+              <svg class="hero-wordmark-svg" viewBox="0 0 560 138" fill="none" aria-hidden="true">
+                <g class="hero-letters">
+                  <!-- Soft plush depth drop-outline -->
+                  <g transform="translate(3,6)" stroke="rgba(255,224,130,0.22)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M34 104V38L82 104V38" transform="rotate(-4 58 71)" />
+                    <path d="M160 38H122Q118 38 118 44V98Q118 104 122 104H160M118 71H152" transform="rotate(3 140 71)" />
+                    <path d="M194 38V104M194 38H222C242 38 242 70 222 70H194M194 70H226C248 70 248 104 226 104H194" transform="rotate(-2.5 219 71)" />
+                    <path d="M278 38V80C278 108 324 108 324 80V38" transform="rotate(3 301 71)" />
+                    <path d="M356 38V104M356 38H384C404 38 404 70 384 70H356M356 70H388C410 70 410 104 388 104H356" transform="rotate(-2 381 71)" />
+                    <path d="M438 38V80C438 108 484 108 484 80V38" transform="rotate(2.5 461 71)" />
+                  </g>
+                  <!-- Cat ears perched on N -->
+                  <g transform="rotate(-4 58 71)">
+                    <path d="M24 34L33 11L46 31Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" />
+                    <path d="M29 30L34 17L41 28Z" fill="#FFAEBE" />
+                    <path d="M70 31L82 11L92 34Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" />
+                    <path d="M75 28L82 17L87 30Z" fill="#FFAEBE" />
+                  </g>
+                  <!-- Plump bubbly main lettering -->
+                  <g stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M34 104V38L82 104V38" transform="rotate(-4 58 71)" />
+                    <path d="M160 38H122Q118 38 118 44V98Q118 104 122 104H160M118 71H152" transform="rotate(3 140 71)" />
+                    <path d="M194 38V104M194 38H222C242 38 242 70 222 70H194M194 70H226C248 70 248 104 226 104H194" transform="rotate(-2.5 219 71)" />
+                    <path d="M278 38V80C278 108 324 108 324 80V38" transform="rotate(3 301 71)" />
+                    <path d="M356 38V104M356 38H384C404 38 404 70 384 70H356M356 70H388C410 70 410 104 388 104H356" transform="rotate(-2 381 71)" />
+                    <path d="M438 38V80C438 108 484 108 484 80V38" transform="rotate(2.5 461 71)" />
+                  </g>
+                  <!-- Glossy toy sheen highlights -->
+                  <g stroke="rgba(124,231,255,0.42)" stroke-width="3.2" stroke-linecap="round">
+                    <path d="M126 45H150" transform="rotate(3 140 71)" />
+                    <path d="M202 44H220" transform="rotate(-2.5 219 71)" />
+                    <path d="M284 46V74" transform="rotate(3 301 71)" />
+                    <path d="M364 44H382" transform="rotate(-2 381 71)" />
+                  </g>
+                  <!-- Looping cat-tail curve from trailing U to Star Core -->
+                  <path d="M484 79C508 92 526 76 530 55" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" />
+                </g>
+                <!-- Glowing Star Core + mini sparkle dots -->
+                <g class="hero-star">
+                  <path d="M532 22L537.5 36.5L552 42L537.5 47.5L532 62L526.5 47.5L512 42L526.5 36.5Z" fill="#FFE082" />
+                  <circle cx="532" cy="42" r="4.2" fill="#FFF8DC" />
+                </g>
+                <path d="M261 12L263 17L268 19L263 21L261 26L259 21L254 19L259 17Z" fill="#7CE7FF" opacity="0.88" />
+                <circle cx="508" cy="18" r="3" fill="#FFAEBE" opacity="0.9" />
+              </svg>
+              <span class="sr-only">NEBUBU</span>
+              <span class="film-tagline">64 种灵魂 · 同一颗尾尖星核</span>
             </h1>
             <p class="film-sub">WECHAT MINI GAMES · MINI PROGRAMS · OPEN WORLD</p>
           </div>
@@ -1635,6 +1913,10 @@
               <h2 class="stage-name">
                 <span id="stageName">宇航卜卜</span><span class="stage-en" id="stageEn">ASTRO</span>
               </h2>
+              <svg class="stage-tail-flourish" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+                <path d="M4 10Q42 3 80 10T150 9" stroke="#67E8F9" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+                <path d="M164 2L166.2 7.2L171.5 9L166.2 10.8L164 16L161.8 10.8L156.5 9L161.8 7.2Z" fill="#FFE082" />
+              </svg>
               <p class="stage-quote" id="stageQuote">“舱门已开启，系好星光安全带，准备跳往下一颗小行星！”</p>
             </div>
             <div class="stage-right-hud">
@@ -1656,17 +1938,35 @@
       <!-- VELOCITY MARQUEE -->
       <div class="marquee-band" aria-hidden="true">
         <div class="marquee-track" id="marqueeTrack">
-          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
-          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
-          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
-          <span class="marquee-item">NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA · </span>
+          <span class="marquee-item"><svg class="marquee-star" viewBox="0 0 24 24"><path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA</span>
+          <span class="marquee-item"><svg class="marquee-star" viewBox="0 0 24 24"><path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA</span>
+          <span class="marquee-item"><svg class="marquee-star" viewBox="0 0 24 24"><path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA</span>
+          <span class="marquee-item"><svg class="marquee-star" viewBox="0 0 24 24"><path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>NEBUBU · 64 UNIQUE COLORWAYS · 星卜卜星屿宇宙 · WECHAT MINI GAMES · WECHAT MINI PROGRAMS · ZERO DUPLICATE DNA</span>
         </div>
       </div>
 
       <!-- ACT III: ZERO-CARD 64-SPECIES SWISS GRID -->
       <section class="act-index" id="index" data-section="index">
         <div class="index-head">
-          <h2>INDEX 64</h2>
+          <h2>
+            <svg class="index-wordmark-svg" viewBox="0 0 384 92" fill="none" aria-hidden="true">
+              <g stroke="#F3F6FF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 24V66" transform="rotate(-3 22 45)" />
+                <path d="M48 66V24L78 66V24" transform="rotate(2 63 45)" />
+                <path d="M104 24V66M104 24H120C144 24 144 66 120 66H104" transform="rotate(-2 121 45)" />
+                <path d="M186 24H160Q156 24 156 29V61Q156 66 160 66H186M156 45H179" transform="rotate(2.5 171 45)" />
+                <path d="M206 24L238 66M238 24L206 66" transform="rotate(-2 222 45)" />
+              </g>
+              <path d="M22 4L24 9.5L29.5 11.5L24 13.5L22 19L20 13.5L14.5 11.5L20 9.5Z" fill="#FFE082" />
+              <g stroke="#67E8F9" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M297 25C277 21 267 35 267 52C267 64 277 67 287 67C297 67 303 59 303 52C303 44 295 40 285 40C275 40 269 46 267 52" transform="rotate(-3 285 45)" />
+                <path d="M344 66V24L320 53H354" transform="rotate(3 337 45)" />
+              </g>
+              <path d="M264 78Q308 86 348 75" stroke="#67E8F9" stroke-width="2.4" stroke-linecap="round" opacity="0.52" />
+              <path d="M362 64L364.5 70L370.5 72.5L364.5 75L362 81L359.5 75L353.5 72.5L359.5 70Z" fill="#FFE082" />
+            </svg>
+            <span class="sr-only">INDEX 64</span>
+          </h2>
           <span class="index-count" id="indexCount">64 / 64 · ALL COMPLETE</span>
         </div>
 
@@ -1726,6 +2026,7 @@
 
       <div class="dossier-body">
         <div class="dossier-visual" id="dossierVisual">
+          <div class="dossier-wm" id="dossierWm" aria-hidden="true">01</div>
           <img id="dossierImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="星卜卜高清展示" />
         </div>
 
@@ -1765,7 +2066,7 @@
     <div class="fortune-backdrop" id="fortuneModal" role="dialog" aria-modal="true" aria-labelledby="fortuneName" aria-hidden="true">
       <div class="fortune-card" id="fortuneCard">
         <div class="fortune-head">
-          <span id="fortuneDate">DAILY COMPANION · 今日陪伴签</span>
+          <span><svg class="fortune-star-mini" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFE082" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg><span id="fortuneDate">DAILY COMPANION · 今日陪伴签</span></span>
           <button class="fortune-close" id="fortuneCloseBtn" type="button">CLOSE ×</button>
         </div>
         <div class="fortune-art" id="fortuneArt">
@@ -1978,7 +2279,7 @@
       /* === ACT II: CHARACTER THEATER === */
       function emitSparks(cx, cy) {
         if (reduceMotion || !sparkCanvas) return;
-        const colors = ["#FFE082", "#7CE7FF", "#FFAEBE", "#171411"];
+        const colors = ["#FFE082", "#67E8F9", "#FFAEBE", "#FFFFFF"];
         for (let i = 0; i < 14; i++) {
           const ang = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.35;
           const spd = 2.6 + Math.random() * 4.4;
@@ -2014,7 +2315,9 @@
         stageEn.textContent = s.codename.toUpperCase();
         stageQuote.textContent = s.voiceLine;
         stageDna.textContent = `${s.colorDna} · ${s.scale}`;
-        stageSection.style.setProperty("--stage-tint", `${s.themeHex || "#E26D4D"}2B`);
+        stageSection.style.setProperty("--stage-tint", `${s.themeHex || "#67E8F9"}38`);
+        stageSection.style.setProperty("--stage-glow", `${s.themeHex || "#67E8F9"}66`);
+        stageSection.style.setProperty("--figure-glow", `${s.themeHex || "#67E8F9"}4A`);
         stageScrubberFill.style.width = `${((stagePos + 1) / species.length) * 100}%`;
 
         if (stageLiveBtn) {
@@ -2213,7 +2516,7 @@
         indexGrid.innerHTML = filteredList
           .map(
             (s) => `
-              <button class="cell" type="button" data-species-id="${s.id}">
+              <button class="cell" type="button" data-species-id="${s.id}" style="--cell-accent:${s.themeHex || "#67E8F9"};">
                 <div class="cell-top">
                   <span>#${String(s.num).padStart(2, "0")} · ${s.scale}</span>
                   ${
@@ -2223,6 +2526,7 @@
                   }
                 </div>
                 <div class="cell-media">
+                  <span class="cell-wm" aria-hidden="true">${String(s.num).padStart(2, "0")}</span>
                   <img src="${s.artWebp}" alt="${s.name}" loading="lazy" decoding="async" />
                 </div>
                 <div>
@@ -2265,6 +2569,9 @@
         document.getElementById("dBarC").style.width = `${s.stats.calm}%`;
         document.getElementById("dValC").textContent = s.stats.calm;
 
+        const dossierWmEl = document.getElementById("dossierWm");
+        if (dossierWmEl) dossierWmEl.textContent = String(s.num).padStart(2, "0");
+        dossierVisual.style.setProperty("--dossier-glow", `${s.themeHex || "#67E8F9"}38`);
         dossierImg.style.display = "block";
         dossierImg.src = s.artWebp;
         dossierImg.alt = s.name;
@@ -2597,68 +2904,79 @@
           cv.height = H;
           const c = cv.getContext("2d");
 
-          c.fillStyle = "#FAF6EC";
+          c.fillStyle = "#070B17";
           c.fillRect(0, 0, W, H);
-          c.strokeStyle = "#171411";
+          c.strokeStyle = "rgba(103, 232, 249, 0.55)";
           c.lineWidth = 3;
           c.strokeRect(42, 42, W - 84, H - 84);
-          c.strokeStyle = "rgba(23, 20, 17, 0.16)";
+          c.strokeStyle = "rgba(103, 232, 249, 0.2)";
           c.lineWidth = 1.5;
           c.strokeRect(56, 56, W - 112, H - 112);
 
-          c.fillStyle = "#171411";
-          c.font = '700 26px "JetBrains Mono", monospace';
+          c.fillStyle = "#F3F6FF";
+          c.font = '700 26px "Fredoka", sans-serif';
           c.fillText("NEBUBU · 今日星卜卜搭子签", 88, 118);
           c.textAlign = "right";
-          c.fillStyle = "#5C544B";
+          c.fillStyle = "#67E8F9";
           c.fillText(todayStamp(), W - 88, 118);
           c.textAlign = "left";
 
-          c.strokeStyle = "rgba(23, 20, 17, 0.15)";
+          c.strokeStyle = "rgba(103, 232, 249, 0.2)";
           c.beginPath();
           c.moveTo(88, 148);
           c.lineTo(W - 88, 148);
           c.stroke();
 
-          const grad = c.createRadialGradient(W / 2, 460, 30, W / 2, 460, 290);
-          grad.addColorStop(0, `${s.themeHex || "#E26D4D"}33`);
-          grad.addColorStop(1, "rgba(250, 246, 236, 0)");
+          const grad = c.createRadialGradient(W / 2, 460, 30, W / 2, 460, 320);
+          grad.addColorStop(0, `${s.themeHex || "#67E8F9"}55`);
+          grad.addColorStop(1, "rgba(7, 11, 23, 0)");
           c.fillStyle = grad;
           c.fillRect(140, 170, W - 280, 580);
+
+          // Giant background Codex numeral behind specimen
+          c.textAlign = "center";
+          c.font = '700 300px "Fredoka", sans-serif';
+          c.fillStyle = "rgba(243, 246, 255, 0.06)";
+          c.strokeStyle = "rgba(103, 232, 249, 0.34)";
+          c.lineWidth = 4;
+          const numText = String(s.num).padStart(2, "0");
+          c.fillText(numText, W / 2, 510);
+          c.strokeText(numText, W / 2, 510);
 
           c.drawImage(img, (W - 520) / 2, 195, 520, 520);
 
           c.textAlign = "center";
-          c.fillStyle = "#948B80";
-          c.font = '700 24px "JetBrains Mono", monospace';
+          c.fillStyle = "#67E8F9";
+          c.font = '700 24px "Fredoka", sans-serif';
           c.fillText(`${s.code} · ${s.archetype} · ${s.colorDna}`, W / 2, 775);
 
-          c.fillStyle = "#171411";
-          c.font = '800 64px "Outfit", "Noto Sans SC", sans-serif';
+          c.fillStyle = "#F3F6FF";
+          c.font = '700 64px "ZCOOL KuaiLe", "Fredoka", sans-serif';
           c.fillText(s.name, W / 2, 855);
 
-          c.fillStyle = "#5C544B";
-          c.font = '500 30px "Noto Sans SC", sans-serif';
+          c.fillStyle = "#A8B5D1";
+          c.font = '500 30px "M PLUS Rounded 1c", sans-serif';
           const qLines = wrapCanvasLines(c, s.voiceLine, W - 220).slice(0, 2);
           qLines.forEach((ln, i) => c.fillText(ln, W / 2, 922 + i * 44));
 
-          c.fillStyle = "#F4EFE2";
+          c.fillStyle = "#0D1428";
           c.fillRect(88, 1028, W - 176, 172);
-          c.strokeStyle = "rgba(23, 20, 17, 0.16)";
+          c.strokeStyle = "rgba(103, 232, 249, 0.25)";
           c.strokeRect(88, 1028, W - 176, 172);
 
           c.textAlign = "left";
-          c.fillStyle = "#171411";
-          c.font = '700 27px "Noto Sans SC", sans-serif';
+          c.fillStyle = "#F3F6FF";
+          c.font = '700 27px "M PLUS Rounded 1c", sans-serif';
           c.fillText(`宜 · ${omen.doText}`, 124, 1094);
-          c.fillStyle = "#5C544B";
-          c.font = '500 26px "Noto Sans SC", sans-serif';
+          c.fillStyle = "#A8B5D1";
+          c.font = '500 26px "M PLUS Rounded 1c", sans-serif';
           c.fillText(`忌 · ${omen.avoidText}`, 124, 1152);
 
-          c.fillStyle = "#948B80";
-          c.font = '700 22px "JetBrains Mono", monospace';
+          c.fillStyle = "#6B7A9E";
+          c.font = '700 22px "Fredoka", sans-serif';
           c.fillText("NEBUBU · 星卜卜 · 64 SOULS", 88, 1264);
           c.textAlign = "right";
+          c.fillStyle = "#FFE082";
           c.fillText("ONE TAIL STAR ✦", W - 88, 1264);
 
           const url = cv.toDataURL("image/png");
