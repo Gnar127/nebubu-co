@@ -13,11 +13,11 @@
   <link rel="icon" href="assets/hub/badge.svg">
   <link rel="preload" as="image" media="(orientation: landscape)" href="assets/hub/sky.webp">
   <link rel="preload" as="image" media="(orientation: portrait)" href="assets/hub/sky-mobile.webp">
-  <link rel="stylesheet" href="hub/site.css?v=cinema2">
-  <link rel="stylesheet" href="hub/library.css">
+  <link rel="stylesheet" href="hub/site.css?v=album1">
+  <link rel="stylesheet" href="hub/library.css?v=album1">
   <script defer src="world-data.js"></script>
-  <script defer src="hub/library.js"></script>
-  <script defer src="hub/site.js?v=cinema2"></script>
+  <script defer src="hub/library.js?v=album1"></script>
+  <script defer src="hub/site.js?v=album1"></script>
   <script defer src="hub/stage.js"></script>
 </head>
 <body>
@@ -30,6 +30,7 @@
  <symbol id="i-rotate" viewBox="0 0 28 24"><path d="M4 9c2-5 8-6 13-5 4 .6 9 3 9 7s-5 7-12 7-12-3-12-7M6 15l-4-4-1 5"/><path d="M11 10.5h.1m5.8 0h.1" stroke-width="3.8"/></symbol>
  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M16.2 7.8l-2.7 5.7-5.7 2.7 2.7-5.7z" fill="currentColor" stroke-width="1.2"/></symbol>
  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.8 6.5H7L9 3.8h6l2 2.7h3.2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H3.8a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12.9" r="4"/><path d="M18.7 9.5h.1"/></symbol>
  <symbol id="i-pad" viewBox="0 0 24 24"><path d="M8 5C4 5 3 8 2 13s.5 9 5 4l1-1h8l1 1c4.5 5 6 1 5-4S20 5 16 5z"/><path d="M5.5 10.5h4m-2-2v4m7-1h.1m2.7-2h.1"/></symbol>
  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 12V5a1.7 1.7 0 0 1 3.4 0v5q1.6-2.4 3.3.3 1.8-1.6 3.3 1 3.4-1.3 3 3L20.5 21h-10L5 14q-1.3-3.7 4-1ZM2 7V3M0 5h4"/></symbol>
 </defs></svg>
@@ -131,7 +132,17 @@
   </section>
 
   <section id="friends" class="section" aria-labelledby="friends-title">
-    <div class="intro"><p class="flag">MEET THE CREW</p><h2 id="friends-title">64 只星卜卜</h2><p>爱冒险，爱发呆，也有爱把清晨烤成面包的。</p></div>
+    <div class="intro"><p class="flag">MEET THE CREW</p><h2 id="friends-title">64 只星卜卜</h2><p>拍入队照那天，队长给你留了个座位。</p></div>
+    <div class="album-invite">
+      <div class="prints-row">
+        <a href="album/index.html#nbb-09-lion"><img loading="lazy" src="assets/team/thumb/nbb-09-lion.webp" alt="醒狮卜卜 · 鼓上的橘子" width="320" height="320"></a>
+        <a href="album/index.html#nbb-26-jelly"><img loading="lazy" src="assets/team/thumb/nbb-26-jelly.webp" alt="深海水母卜卜 · 等等小海龟" width="320" height="320"></a>
+        <a href="album/index.html"><img loading="lazy" src="assets/team/thumb/founder.webp" alt="创始星卜卜 · 给你留的座位" width="320" height="320"></a>
+        <a href="album/index.html#nbb-17-berry"><img loading="lazy" src="assets/team/thumb/nbb-17-berry.webp" alt="草莓奶油卜卜 · 少了一口的蛋糕" width="320" height="320"></a>
+        <a href="album/index.html#nbb-01-astro"><img loading="lazy" src="assets/team/thumb/nbb-01-astro.webp" alt="宇航卜卜 · 甜甜圈星环" width="320" height="320"></a>
+      </div>
+      <a href="album/index.html" class="pill sun"><svg><use href="#i-camera"/></svg>翻开入队相册<svg><use href="#i-right"/></svg></a>
+    </div>
     <div id="parade" aria-label="星卜卜居民，点击查看小传"></div>
     <div class="actions"><button class="pill blue" data-library="book">打开全图鉴 <svg><use href="#i-arrow"/></svg></button><button class="pill light" data-library="quiz"><svg><use href="#i-star"/></svg>测测我的本命</button></div>
   </section>

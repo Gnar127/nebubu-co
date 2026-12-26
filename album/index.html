@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>入队相册 · NEBUBU 星卜卜</title>
+<meta name="theme-color" content="#0d3c89">
+<meta name="description" content="翻开星卜卜的入队相册，从创始星卜卜到八族的 64 位居民，每张照片都有自己的小故事。">
+<meta property="og:image" content="https://gnar127.com/assets/team/founder.webp">
+<link rel="icon" href="../assets/hub/badge.svg">
+<link rel="stylesheet" href="album.css">
+<script defer src="collection.js"></script>
+<script defer src="album.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 0C14 9 15 10 24 12C15 14 14 15 12 24C10 15 9 14 0 12C9 10 10 9 12 0Z"/></symbol>
+</defs></svg>
+<header>
+  <a class="brand" href="../index.html#friends" aria-label="返回星卜卜主站"><svg class="back"><use href="#arrow"/></svg><img src="../assets/hub/badge.svg" alt="" width="49" height="44"><b>NEBUBU</b></a>
+  <h1>入队相册</h1>
+  <nav><button id="sharePhoto" aria-label="分享这张照片"><svg><use href="#share"/></svg></button>
+    <button id="browse" aria-expanded="false" aria-controls="catalog"><svg><use href="#grid"/></svg><span>全部照片</span></button>
+  </nav>
+</header>
+<main>
+  <section id="reader" aria-label="翻看入队照">
+    <div class="spread" tabindex="0" aria-label="使用左右方向键翻页">
+      <div class="leaf left">
+        <figure>
+          <a id="expand" aria-label="放大照片">
+            <img id="photo" width="1254" height="1254" fetchpriority="high" alt="">
+            <svg><use href="#zoom"/></svg>
+          </a>
+          <figcaption><b id="name"></b><span id="code"></span></figcaption>
+        </figure>
+      </div>
+      <div class="spine" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <article class="leaf right" aria-live="polite">
+        <div class="place"><svg><use href="#star"/></svg><span id="island"></span><span id="stamp"></span></div>
+        <h2 id="title"></h2>
+        <div id="story"></div>
+        <div class="actions"><a id="profile"></a><a id="savePhoto" download><svg><use href="#save"/></svg>保存照片</a></div>
+      </article>
+      <button class="turn prev" aria-label="上一张"><svg class="back"><use href="#arrow"/></svg></button>
+      <button class="turn next" aria-label="下一张"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <div class="strip" aria-label="相邻照片">
+      <div id="thumbs"></div>
+      <div id="progress"><b></b><span></span></div>
+    </div>
+  </section>
+  <section id="catalog" aria-label="全部照片" hidden>
+    <div class="filters">
+      <div id="tribes" role="group" aria-label="按族群筛选"><button data-tribe="" aria-pressed="true">全部</button></div>
+      <label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜名字、编号、岛屿或故事" aria-label="搜名字、编号、岛屿或故事" id="search"></label>
+    </div>
+    <p id="matches" role="status"></p>
+    <div id="gridList"></div>
+  </section>
+  <noscript>请启用 JavaScript 翻看入队照。<a href="../assets/team/founder.webp">查看队长的照片</a></noscript>
+</main>
+<dialog id="large" aria-label="大图">
+  <img alt="" width="1254" height="1254">
+  <button class="exit" aria-label="关闭大图"><svg><use href="#cross"/></svg></button>
+</dialog>
+<p role="status" id="toast" hidden></p>
+</body>
+</html>

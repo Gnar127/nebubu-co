@@ -110,7 +110,8 @@ try{
 select(chosen)
 $('sidegames').innerHTML=[[1,'星轨跃迁','太空跳跃'],[17,'星光蛋糕屋','甜品消除'],[42,'星光打碟','节奏音游']].map(([n,title,desc])=>'<a href="'+species[n-1].liveHref+'">'+photo(n)+'<span>'+title+'<small>'+desc+'</small></span>'+icon('right')+'</a>').join('')
 const resident=n=>'<button data-library="'+n+'" aria-label="认识'+name(n)+'">'+photo(n)+name(n)+'</button>'
-$('parade').innerHTML=[[17,9,33,1,54,42,26,59,18,61,37,50],[47,14,32,51,10,6,28,62,20,35,25,45]].map(row=>'<div class="belt">'+row.map(resident).join('')+row.map(n=>resident(n).replace('<button','<button aria-hidden="true" tabindex="-1"')).join('')+'</div>').join('')
+const parade=[17,9,33,1,54,42,26,59,18,61,37,50,47,14,32,51,10,6,28,62,20,35,25,45]
+$('parade').innerHTML='<div class="belt">'+parade.map(resident).join('')+parade.map(n=>resident(n).replace('<button','<button aria-hidden="true" tabindex="-1"')).join('')+'</div>'
 // Media is local. Only the active clip or the user's music selection should be audible.
 if('IntersectionObserver' in window){
   const paradeIO=new IntersectionObserver(([e])=>$('parade').classList.toggle('rail-off',!e.isIntersecting))

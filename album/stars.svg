@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 520" fill="#def6ff">
+<defs>
+<path id="s" d="M0-12C1-3 2-2 9 0 2 2 1 3 0 12-1 3-2 2-9 0-2-2-1-3 0-12"/>
+<g id="d"><circle r="2" cx="22" cy="13"/><circle r="1.5" cx="49" cy="78"/><circle r="2" cx="120" cy="32"/><circle r="1" cx="143" cy="94"/><circle r="1.6" cx="186" cy="59"/><circle r="1.2" cx="54" cy="131"/><circle r="2.4" cx="158" cy="174"/><circle r="1" cx="13" cy="197"/></g></defs>
+<g opacity=".43"><use href="#d" x="5" y="52"/><use href="#d" x="205" y="270"/><use href="#d" x="263" y="12"/><use href="#d" x="425" y="181"/><use href="#d" x="541" y="291"/><use href="#d" x="19" y="274"/><use href="#d" x="532" y="21"/></g>
+<g opacity=".85"><use href="#s" x="112" y="182" fill="#ffdc62"/><use href="#s" transform="translate(654 85) scale(.6)"/><use href="#s" transform="translate(296 112) scale(.4)"/><use href="#s" transform="translate(88 439) scale(.7)"/><use href="#s" transform="translate(607 462) scale(.9)" fill="#ffe497"/><use href="#s" x="487" y="341"/><use href="#s" transform="translate(392 288) scale(.5)"/></g>
+</svg>

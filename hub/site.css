@@ -134,9 +134,31 @@ h3{font-size:clamp(30px,3.42vw,59px);line-height:1.25;font-weight:900}
 #sidegames svg{width:18px;height:18px}
 #friends{background:#ebf8ff;--r:clamp(152px,13.6vw,265px)}
 #friends .intro>p:last-child{margin-top:16px}
+.album-invite{text-align:center;position:relative;isolation:isolate;margin:clamp(32px,3.5vw,55px) auto 0;width:min(90%,1160px)}
+.prints-row{display:flex;align-items:center;justify-content:center}
+.prints-row a{display:block;flex:none;width:22%;padding:clamp(5px,.66vw,10px);background:#fffef9;border-radius:7%;box-shadow:0 4px 5px #14346b12,0 13px 24px #153b7526;transform:rotate(var(--tilt)) translateY(var(--drop));transition:transform .3s cubic-bezier(.2,.75,.3,1)}
+.prints-row a+a{margin-left:-2.6%}
+.prints-row img{width:100%;border-radius:5%}
+.prints-row a:nth-child(1){--tilt:-11deg;--drop:10%}
+.prints-row a:nth-child(2){--tilt:-6deg;--drop:1%;z-index:1}
+.prints-row a:nth-child(3){--tilt:-1deg;--drop:-3%;width:24%;z-index:2}
+.prints-row a:nth-child(4){--tilt:6deg;--drop:1%;z-index:1}
+.prints-row a:nth-child(5){--tilt:11deg;--drop:10%}
+.prints-row a:nth-child(3):before{content:"";position:absolute;top:-4%;left:33%;width:34%;height:10%;transform:rotate(-6deg);background:repeating-linear-gradient(45deg,#ffce42ce 0 6px,#ffe38ad6 6px 12px)}
+.album-invite .pill{z-index:4;margin-top:-1.4em}
+.album-invite .pill svg:last-child{width:1em}
+@media (hover:hover){.prints-row a:hover{transform:translateY(-7%) rotate(0) scale(1.05);z-index:3}}
+@media(max-width:660px){
+  .prints-row a:is(:first-child,:last-child){display:none}
+  .prints-row a{width:36%}
+  .prints-row a+a{margin-left:-5%}
+  .prints-row a:nth-child(2){margin-left:0;--tilt:-9deg}
+  .prints-row a:nth-child(3){width:41%}
+  .prints-row a:nth-child(4){--tilt:9deg}
+  .album-invite .pill{margin-top:-.9em}
+}
 #parade{display:flex;gap:18px;flex-flow:column;overflow:hidden;isolation:isolate;mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);margin:42px 0 0;padding:8px 0}
-.belt{display:flex;width:max-content;animation:parade 82s linear infinite}
-.belt:nth-child(2){animation-direction:reverse;animation-duration:70s}
+.belt{display:flex;width:max-content;animation:parade 142s linear infinite}
 @keyframes parade{to{transform:translateX(-50%)}}
 .belt:hover,.belt:focus-within{animation-play-state:paused}
 .belt button{display:flex;align-items:center;flex-direction:column;width:var(--r);gap:8px;font-weight:700}

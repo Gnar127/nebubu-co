@@ -352,6 +352,7 @@
       ${pic(s,false)}
       ${arrows?labeled('right','下一只'):''}
       <strong>${s.codename} · ${s.scale}</strong>
+      <a class="photo-pin" href="album/index.html#${s.id}" aria-label="看${s.name}的入队照"><img width="64" height="64" src="assets/team/thumb/${s.id}.webp" alt="">入队照</a>
     </div>`;
   }
   function favButton(s) {
@@ -651,7 +652,7 @@
     }
   });
   dialog.addEventListener('touchstart',e=>{
-    if (!detail||e.touches.length!==1||!e.target.closest('.art')||e.target.closest('button')) {swipe=null;return;}
+    if (!detail||e.touches.length!==1||!e.target.closest('.art')||e.target.closest('button,a')) {swipe=null;return;}
     swipe=e.touches[0];
   },{passive:true});
   dialog.addEventListener('touchend',e=>{
