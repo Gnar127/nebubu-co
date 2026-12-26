@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070B17" />
+    <title>NEBUBU — 64 SOULS · 星卜卜 2.5D 星屿漫游</title>
+    <link rel="icon" type="image/png" href="assets/logo-128.png" />
+    <link rel="canonical" href="https://nebubu.co/story.html" />
+    <meta
+      name="description"
+      content="NEBUBU（星卜卜）：64 种灵魂，同一颗尾尖星核。2.5D 多平面视差星屿故事站、64 灵魂交互剧场、微信小游戏与物种全图鉴。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NEBUBU — 64 SOULS · 星卜卜 2.5D 星屿漫游" />
+    <meta property="og:description" content="推开 2.5D 星屿画卷，遇见 64 只尾尖发光的宇宙小猫，试玩 3 款自研小游戏与本命测试。" />
+    <meta property="og:url" content="https://nebubu.co/story.html" />
+    <meta property="og:image" content="assets/nebubu-promo-poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Serif+SC:wght@600;700&family=Quicksand:wght@600;700&family=ZCOOL+KuaiLe&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="world.css" />
+  </head>
+  <body>
+    <!-- Unified Dynamic Ambient Particle Layer -->
+    <canvas class="world-particles" id="worldParticles" aria-hidden="true"></canvas>
+
+    <!-- Minimal Translucent Storybook Topbar -->
+    <header class="topbar" id="topbar">
+      <a class="brand" href="index.html" title="返回星卜卜主站" aria-label="返回星卜卜主站">
+        <img src="assets/logo-128.png" alt="Nebubu logo" width="28" height="28" />
+        <svg class="nav-wordmark-svg" viewBox="0 0 198 46" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 36V14L29 36V14" />
+            <path d="M59 14H45Q41 14 41 18V32Q41 36 45 36H59M41 25H54" transform="rotate(-3 50 25)" />
+            <path d="M71 14V36M71 14H81C88 14 88 24 81 24H71M71 24H82C90 24 90 36 82 36H71" transform="rotate(2 80 25)" />
+            <path d="M100 14V28C100 37 115 37 115 28V14" transform="rotate(-2 107 25)" />
+            <path d="M128 14V36M128 14H138C145 14 145 24 138 24H128M128 24H139C147 24 147 36 139 36H128" transform="rotate(2.5 137 25)" />
+            <path d="M158 14V28C158 37 173 37 173 28V14" transform="rotate(-2 165 25)" />
+          </g>
+          <path d="M9 12L12 5L16 11M25 11L29 5L32 12" fill="currentColor" />
+          <path d="M186 7L188 12.2L193.5 14L188 15.8L186 21L184 15.8L178.5 14L184 12.2Z" fill="#F8DA92" />
+        </svg>
+        <span class="sr-only">NEBUBU</span>
+        <span class="brand-sub">/ 星卜卜 · 64 SOULS</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主导航">
+          <a class="nav-link is-active" href="#ch-arrival" data-nav-chapter="ch-arrival">星屿漫游</a>
+          <a class="nav-link" href="#ch-theater" data-nav-chapter="ch-theater">64 剧场</a>
+          <a class="nav-link" href="games/index.html">小游戏 03</a>
+          <button class="nav-link" id="navCodexBtn" type="button" data-open-codex="all">全图鉴 64</button>
+        </nav>
+        <div class="nav-actions">
+          <button class="nav-pill nav-pill--secondary" id="topShuffleBtn" type="button">今日签 ✦</button>
+          <button class="nav-pill nav-pill--gold" id="topQuizBtn" type="button">本命测试</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Right-Edge 6-Chapter 2.5D Depth Rail -->
+    <nav class="chapter-rail" id="chapterRail" aria-label="章节导航">
+      <a class="rail-dot is-active" href="#ch-arrival" data-rail="ch-arrival">
+        <span class="rail-label">01 序幕 · 星屿</span>
+        <span class="rail-pip" aria-hidden="true"></span>
+      </a>
+      <a class="rail-dot" href="#ch-cosmos" data-rail="ch-cosmos">
+        <span class="rail-label">02 星轨空港</span>
+        <span class="rail-pip" aria-hidden="true"></span>
+      </a>
+      <a class="rail-dot" href="#ch-bazaar" data-rail="ch-bazaar">
+        <span class="rail-label">03 云端夜坊</span>
+        <span class="rail-pip" aria-hidden="true"></span>
+      </a>
+      <a class="rail-dot" href="#ch-rain" data-rail="ch-rain">
+        <span class="rail-label">04 星雨霓巷</span>
+        <span class="rail-pip" aria-hidden="true"></span>
+      </a>
+      <a class="rail-dot" href="#ch-theater" data-rail="ch-theater">
+        <span class="rail-label">05 64 灵魂剧场</span>
+        <span class="rail-pip" aria-hidden="true"></span>
+      </a>
+      <a class="rail-dot" href="#ch-finale" data-rail="ch-finale">
+        <span class="rail-label">06 星光镜海</span>
+        <span class="rail-pip" aria-hidden="true"></span>
+      </a>
+    </nav>
+
+    <main class="world-main">
+      <!-- ================================================================
+           CHAPTER 01 · 序幕：尾尖星核（星屿观星台）
+           ================================================================ -->
+      <section class="chapter chapter--arrival" id="ch-arrival" data-chapter="ch-arrival" data-particle="starlight" aria-labelledby="heroTitle">
+        <div class="chapter-sticky">
+          <!-- Plane 0: Far Star Archipelago Background -->
+          <div class="plane plane--bg" data-depth="bg" data-dir="1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch01-bg-m.webp" />
+              <img src="assets/parallax/ch01-bg.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+            </picture>
+          </div>
+
+          <!-- Plane 1: Transparent Chroma-Keyed Floating Stone Observatory Terrace -->
+          <div class="plane plane--mid" data-depth="mid" data-dir="1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch01-mid-m.webp" />
+              <img class="ch01-mid-img" src="assets/parallax/ch01-mid.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+            </picture>
+          </div>
+
+          <!-- Plane 2: Secondary Companions (Slightly Recessed Depth) -->
+          <div class="plane plane--cast-back" data-depth="cast-back" data-dir="1">
+            <div class="hero-lineup">
+              <figure class="actor actor--ch01-raincoat">
+                <img src="assets/art/species_v2/nbb-43-raincoat.webp" alt="撑透明伞的雨衣卜卜" width="720" height="720" />
+                <span class="tail-star" style="--tail-x:81.8%;--tail-y:53%;--tail-rgb:154 240 255;--tail-delay:-1.8s;"></span>
+              </figure>
+              <figure class="actor actor--ch01-berry">
+                <img src="assets/art/species_v2/nbb-17-berry.webp" alt="戴草莓帽的草莓奶油卜卜" width="720" height="720" />
+                <span class="tail-star" style="--tail-x:17.6%;--tail-y:53%;--tail-rgb:255 142 178;--tail-delay:-3.4s;"></span>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Plane 3: Focal Hero Nebubu (Closer Parallax Plane) -->
+          <div class="plane plane--cast-hero" data-depth="cast-hero" data-dir="1">
+            <div class="hero-lineup">
+              <figure class="actor actor--ch01-original">
+                <img src="assets/nebubu-original-hero.webp" alt="灰白原版星卜卜，尾尖亮着蓝色星核" width="728" height="920" fetchpriority="high" />
+                <span class="tail-star" style="--tail-x:87.6%;--tail-y:50%;--tail-size:28%;--tail-rgb:135 226 255;"></span>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Sightline Scrim -->
+          <div class="sightline-scrim sightline-scrim--top" aria-hidden="true"></div>
+
+          <!-- Plane 4: Foreground Optical Star-Crystal Silhouettes (Fastest Parallax) -->
+          <div class="plane plane--fg" data-depth="fg" data-dir="1" aria-hidden="true">
+            <svg class="fg-bokeh fg-bokeh--ch01-left" viewBox="0 0 360 240" fill="none">
+              <defs>
+                <linearGradient id="crysA" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#84EAFF" stop-opacity="0.72" />
+                  <stop offset="55%" stop-color="#22365E" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#070B17" stop-opacity="0.98" />
+                </linearGradient>
+                <linearGradient id="crysGold" x1="0" y1="0" x2="0.6" y2="1">
+                  <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.88" />
+                  <stop offset="100%" stop-color="#29304E" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+              <path d="M-12 248L28 118L84 156L134 248Z" fill="url(#crysA)" />
+              <path d="M52 248L98 92L132 142L180 248Z" fill="url(#crysGold)" opacity="0.82" />
+              <path d="M126 248L164 172L218 248Z" fill="#0B1328" opacity="0.94" />
+              <circle cx="98" cy="92" r="18" fill="#FFE6A3" opacity="0.28" />
+            </svg>
+            <svg class="fg-bokeh fg-bokeh--ch01-right" viewBox="0 0 360 240" fill="none">
+              <path d="M372 248L322 104L268 158L220 248Z" fill="url(#crysA)" />
+              <path d="M294 248L244 128L204 184L170 248Z" fill="url(#crysGold)" opacity="0.78" />
+              <circle cx="322" cy="104" r="16" fill="#84EAFF" opacity="0.26" />
+            </svg>
+          </div>
+
+          <!-- Narrative Foreground Copy -->
+          <div class="arrival-copy">
+            <div class="arrival-head" data-depth="beat">
+              <span class="chapter-eyebrow"><i></i>CHAPTER 01 · STAR ARCHIPELAGO<i></i></span>
+              <h1 id="heroTitle" style="margin:0;">
+                <svg class="hero-wordmark-svg" viewBox="0 0 560 138" fill="none" aria-hidden="true">
+                  <g class="hero-letters">
+                    <g transform="translate(3,6)" stroke="rgba(248,218,146,0.28)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M34 104V38L82 104V38" transform="rotate(-4 58 71)" />
+                      <path d="M160 38H122Q118 38 118 44V98Q118 104 122 104H160M118 71H152" transform="rotate(3 140 71)" />
+                      <path d="M194 38V104M194 38H222C242 38 242 70 222 70H194M194 70H226C248 70 248 104 226 104H194" transform="rotate(-2.5 219 71)" />
+                      <path d="M278 38V80C278 108 324 108 324 80V38" transform="rotate(3 301 71)" />
+                      <path d="M356 38V104M356 38H384C404 38 404 70 384 70H356M356 70H388C410 70 410 104 388 104H356" transform="rotate(-2 381 71)" />
+                      <path d="M438 38V80C438 108 484 108 484 80V38" transform="rotate(2.5 461 71)" />
+                    </g>
+                    <g transform="rotate(-4 58 71)">
+                      <path d="M24 34L33 11L46 31Z" fill="#FFFDF7" stroke="#FFFDF7" stroke-width="5" stroke-linejoin="round" />
+                      <path d="M29 30L34 17L41 28Z" fill="#FFAEBE" />
+                      <path d="M70 31L82 11L92 34Z" fill="#FFFDF7" stroke="#FFFDF7" stroke-width="5" stroke-linejoin="round" />
+                      <path d="M75 28L82 17L87 30Z" fill="#FFAEBE" />
+                    </g>
+                    <g stroke="#FFFDF7" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M34 104V38L82 104V38" transform="rotate(-4 58 71)" />
+                      <path d="M160 38H122Q118 38 118 44V98Q118 104 122 104H160M118 71H152" transform="rotate(3 140 71)" />
+                      <path d="M194 38V104M194 38H222C242 38 242 70 222 70H194M194 70H226C248 70 248 104 226 104H194" transform="rotate(-2.5 219 71)" />
+                      <path d="M278 38V80C278 108 324 108 324 80V38" transform="rotate(3 301 71)" />
+                      <path d="M356 38V104M356 38H384C404 38 404 70 384 70H356M356 70H388C410 70 410 104 388 104H356" transform="rotate(-2 381 71)" />
+                      <path d="M438 38V80C438 108 484 108 484 80V38" transform="rotate(2.5 461 71)" />
+                    </g>
+                    <path d="M484 79C508 92 526 76 530 55" stroke="#FFFDF7" stroke-width="8.5" stroke-linecap="round" />
+                  </g>
+                  <g>
+                    <path d="M532 22L537.5 36.5L552 42L537.5 47.5L532 62L526.5 47.5L512 42L526.5 36.5Z" fill="#F8DA92" />
+                    <circle cx="532" cy="42" r="4.2" fill="#FFFDF7" />
+                  </g>
+                  <path d="M261 12L263 17L268 19L263 21L261 26L259 21L254 19L259 17Z" fill="#84EAFF" opacity="0.92" />
+                </svg>
+                <span class="sr-only">NEBUBU 星卜卜</span>
+              </h1>
+              <p class="arrival-tagline">64 种灵魂 · 同一颗尾尖星核</p>
+            </div>
+
+            <div class="arrival-bottom">
+              <div class="hero-actions">
+                <a class="btn btn--primary" href="#ch-cosmos">开启星屿漫游 <span aria-hidden="true">↓</span></a>
+                <button class="btn btn--ghost" type="button" data-open-codex="all">翻开 64 物种图鉴</button>
+                <button class="btn btn--ghost" id="heroFilmOpen" type="button" aria-haspopup="dialog">播放宣传片 <span aria-hidden="true">▷</span></button>
+              </div>
+              <span class="scroll-cue" aria-hidden="true">SCROLL TO EXPLORE 2.5D WORLD ↓</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 02 · 星轨空港：跃入失重（星际与赛博族）
+           ================================================================ -->
+      <section class="chapter" id="ch-cosmos" data-chapter="ch-cosmos" data-particle="cosmos" style="--beat-accent:#FF9D5C;" aria-labelledby="ch02Title">
+        <div class="chapter-sticky">
+          <!-- Plane 0: Ringed Pastel-Amber Planet Cosmos -->
+          <div class="plane plane--bg" data-depth="bg" data-dir="-1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch02-bg-m.webp" />
+              <img src="assets/parallax/ch02-bg.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <!-- Plane 1: Floating Pearl-White & Cobalt Spaceport Launch Deck -->
+          <div class="plane plane--mid" data-depth="mid" data-dir="1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch02-mid-m.webp" />
+              <img src="assets/parallax/ch02-mid.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <!-- Plane 2: Secondary Cosmos Cast -->
+          <div class="plane plane--cast-back" data-depth="cast-back" data-dir="1">
+            <figure class="actor actor--float actor--ch02-mecha">
+              <img src="assets/art/species_v2/nbb-03-mecha.webp" alt="03 机甲卜卜" width="720" height="720" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="actor actor--float actor--ch02-hover">
+              <img src="assets/art/species_v2/nbb-06-hover.webp" alt="06 霓虹滑手卜卜" width="720" height="720" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+
+          <!-- Plane 3: Focal Hero — 01 Astro Nebubu -->
+          <div class="plane plane--cast-hero" data-depth="cast-hero" data-dir="1">
+            <figure class="actor actor--float actor--ch02-astro">
+              <img src="assets/art/species_v2/nbb-01-astro.webp" alt="01 宇航卜卜" width="720" height="720" loading="lazy" decoding="async" />
+              <span class="tail-star" style="--tail-x:18%;--tail-y:54%;--tail-rgb:255 157 92;"></span>
+            </figure>
+          </div>
+
+          <!-- Sightline Scrim (Left Cobalt Negative Space) -->
+          <div class="sightline-scrim sightline-scrim--left" aria-hidden="true"></div>
+
+          <!-- Plane 4: Foreground Drifting Brushed-Silver Asteroids -->
+          <div class="plane plane--fg" data-depth="fg" data-dir="-1" aria-hidden="true">
+            <img class="fg-rocks-bl" src="assets/parallax/ch02-fg-rocks.webp" alt="" loading="lazy" decoding="async" />
+            <img class="fg-rocks-tr" src="assets/parallax/ch02-fg-rocks.webp" alt="" loading="lazy" decoding="async" />
+          </div>
+
+          <!-- Editorial Beat & Direct Game Gateway -->
+          <div class="beat-layer beat-layer--left">
+            <div class="beat-content" data-depth="beat">
+              <span class="beat-kicker">CHAPTER 02 · 星轨空港 · COSMOS</span>
+              <h2 class="beat-title" id="ch02Title">推开舱门，<br />跃入失重星轨</h2>
+              <p class="beat-sub">
+                在星屿最外环的琥珀行星轨道上，宇航卜卜、机甲卜卜与霓虹滑手正沿着发光航道切线起跳——每一颗尾尖星核，都是失重宇宙里的温柔信标。
+              </p>
+
+              <div class="beat-cast-pills">
+                <button class="cast-chip" type="button" data-open-dossier="nbb-01-astro">
+                  <img src="assets/art/species_v2/nbb-01-astro.webp" alt="" loading="lazy" />01 宇航卜卜
+                </button>
+                <button class="cast-chip" type="button" data-open-dossier="nbb-03-mecha">
+                  <img src="assets/art/species_v2/nbb-03-mecha.webp" alt="" loading="lazy" />03 机甲卜卜
+                </button>
+                <button class="cast-chip" type="button" data-open-dossier="nbb-06-hover">
+                  <img src="assets/art/species_v2/nbb-06-hover.webp" alt="" loading="lazy" />06 霓虹滑手
+                </button>
+              </div>
+
+              <a class="game-portal arcade-card" href="games/astro-hop/index.html">
+                <img src="assets/art/species_v2/nbb-01-astro.webp" alt="01 宇航卜卜" width="56" height="56" loading="lazy" />
+                <span class="game-portal-body">
+                  <span class="game-portal-tag">PLAYABLE MINI-GAME · 01 / 03</span>
+                  <span class="game-portal-title">宇航卜卜 · 星轨跃迁</span>
+                  <span class="game-portal-desc">沿小行星切线一键弹射，穿越冰晶星收集星核</span>
+                </span>
+                <span class="game-portal-go" aria-hidden="true">▶</span>
+              </a>
+
+              <div class="beat-actions">
+                <button class="btn btn--ghost" type="button" data-open-codex="cosmos">探索星际赛博族 (08) →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 03 · 云端夜坊与甜品云镇（东方国风 × 美味甜品族）
+           ================================================================ -->
+      <section class="chapter" id="ch-bazaar" data-chapter="ch-bazaar" data-particle="lantern" style="--beat-accent:#FF9EC2;" aria-labelledby="ch03Title">
+        <div class="chapter-sticky">
+          <!-- Plane 0: Floating Rose-Gold Lantern Cloud Pavilions -->
+          <div class="plane plane--bg" data-depth="bg" data-dir="1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch03-bg-m.webp" />
+              <img src="assets/parallax/ch03-bg.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <!-- Plane 1: Transparent Vermilion-Porcelain Arched Bridge & Lantern Tea Stall -->
+          <div class="plane plane--mid" data-depth="mid" data-dir="-1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch03-mid-m.webp" />
+              <img src="assets/parallax/ch03-mid.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <!-- Plane 2: Secondary Eastern & Lantern Cast -->
+          <div class="plane plane--cast-back" data-depth="cast-back" data-dir="-1">
+            <figure class="actor actor--ch03-porcelain">
+              <img src="assets/art/species_v2/nbb-10-porcelain.webp" alt="10 青花卜卜" width="720" height="720" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="actor actor--ch03-lantern">
+              <img src="assets/art/species_v2/nbb-13-lantern.webp" alt="13 灯笼卜卜" width="720" height="720" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+
+          <!-- Plane 3: Focal Hero — 17 Berry Cream Nebubu -->
+          <div class="plane plane--cast-hero" data-depth="cast-hero" data-dir="-1">
+            <figure class="actor actor--ch03-berry">
+              <img src="assets/art/species_v2/nbb-17-berry.webp" alt="17 草莓奶油卜卜" width="720" height="720" loading="lazy" decoding="async" />
+              <span class="tail-star" style="--tail-x:18%;--tail-y:53%;--tail-rgb:255 158 194;"></span>
+            </figure>
+          </div>
+
+          <!-- Sightline Scrim (Right Plum-Rose Negative Space) -->
+          <div class="sightline-scrim sightline-scrim--right" aria-hidden="true"></div>
+
+          <!-- Plane 4: Foreground Swinging Eastern Paper Lantern & Sakura Branch -->
+          <div class="plane plane--fg" data-depth="fg" data-dir="1" aria-hidden="true">
+            <svg class="fg-lantern-svg" viewBox="0 0 140 270" fill="none">
+              <defs>
+                <radialGradient id="lanGlow" cx="50%" cy="48%" r="54%">
+                  <stop offset="0%" stop-color="#FFF9DF" />
+                  <stop offset="56%" stop-color="#FFCA6A" />
+                  <stop offset="100%" stop-color="#DC5B35" />
+                </radialGradient>
+              </defs>
+              <line x1="70" y1="0" x2="70" y2="74" stroke="#3B1E18" stroke-width="3.5" />
+              <rect x="44" y="72" width="52" height="12" rx="4" fill="#4A211A" />
+              <ellipse cx="70" cy="136" rx="46" ry="56" fill="url(#lanGlow)" />
+              <ellipse cx="70" cy="136" rx="28" ry="55" stroke="#B64926" stroke-opacity="0.34" stroke-width="2" />
+              <path d="M26 116C48 122 92 122 114 116M24 136C48 142 92 142 116 136M28 156C48 162 92 162 112 156" stroke="#B64926" stroke-opacity="0.28" stroke-width="1.8" />
+              <rect x="48" y="188" width="44" height="11" rx="4" fill="#4A211A" />
+              <circle cx="70" cy="206" r="5" fill="#F8DA92" />
+              <path d="M64 210L61 258M70 211L70 264M76 210L79 258" stroke="#D9483B" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+
+            <svg class="fg-blossom-svg" viewBox="0 0 340 220" fill="none">
+              <path d="M-12 216C52 176 114 150 186 132C228 122 264 102 296 76" stroke="#2D1720" stroke-width="12" stroke-linecap="round" />
+              <path d="M98 162C122 132 148 106 184 90" stroke="#2D1720" stroke-width="7" stroke-linecap="round" />
+              <g fill="#FFC2D6" opacity="0.92">
+                <circle cx="186" cy="90" r="14" /><circle cx="202" cy="84" r="12" /><circle cx="195" cy="104" r="11" />
+                <circle cx="268" cy="94" r="15" /><circle cx="286" cy="84" r="13" /><circle cx="278" cy="108" r="11" />
+                <circle cx="116" cy="144" r="13" /><circle cx="132" cy="136" r="11" />
+                <circle cx="58" cy="176" r="16" /><circle cx="78" cy="166" r="13" />
+              </g>
+              <g fill="#FFE6A3">
+                <circle cx="194" cy="92" r="4" /><circle cx="276" cy="95" r="4.5" /><circle cx="124" cy="142" r="3.5" /><circle cx="68" cy="172" r="4.5" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right-Aligned Editorial Beat -->
+          <div class="beat-layer beat-layer--right">
+            <div class="beat-content" data-depth="beat">
+              <span class="beat-kicker">CHAPTER 03 · 云端夜坊 · EASTERN & GOURMET</span>
+              <h2 class="beat-title" id="ch03Title">灯火渡红桥，<br />晚风裹甜香</h2>
+              <p class="beat-sub">
+                穿行过浮空飞檐与温暖纸灯，青花卜卜在桥畔泡一盏星茶，草莓奶油卜卜把刚出炉的星光蛋糕端上云朵柜台——日常的治愈，从不喧哗。
+              </p>
+
+              <div class="beat-cast-pills">
+                <button class="cast-chip" type="button" data-open-dossier="nbb-17-berry">
+                  <img src="assets/art/species_v2/nbb-17-berry.webp" alt="" loading="lazy" />17 草莓奶油
+                </button>
+                <button class="cast-chip" type="button" data-open-dossier="nbb-10-porcelain">
+                  <img src="assets/art/species_v2/nbb-10-porcelain.webp" alt="" loading="lazy" />10 青花卜卜
+                </button>
+                <button class="cast-chip" type="button" data-open-dossier="nbb-13-lantern">
+                  <img src="assets/art/species_v2/nbb-13-lantern.webp" alt="" loading="lazy" />13 灯笼卜卜
+                </button>
+              </div>
+
+              <a class="game-portal arcade-card" href="games/berry-match/index.html">
+                <img src="assets/art/species_v2/nbb-17-berry.webp" alt="17 草莓奶油卜卜" width="56" height="56" loading="lazy" />
+                <span class="game-portal-body">
+                  <span class="game-portal-tag">PLAYABLE MINI-GAME · 02 / 03</span>
+                  <span class="game-portal-title">草莓奶油卜卜 · 星光蛋糕屋</span>
+                  <span class="game-portal-desc">完成甜品订单赢 +6 步，合成星核彩虹蛋糕</span>
+                </span>
+                <span class="game-portal-go" aria-hidden="true">▶</span>
+              </a>
+
+              <div class="beat-actions">
+                <button class="btn btn--ghost" type="button" data-open-codex="eastern">东方国风族</button>
+                <button class="btn btn--ghost" type="button" data-open-codex="gourmet">美味甜品族 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 04 · 星雨霓巷与森海秘境（街头潮玩 × 自然森海族）
+           ================================================================ -->
+      <section class="chapter" id="ch-rain" data-chapter="ch-rain" data-particle="rain" style="--beat-accent:#84EAFF;" aria-labelledby="ch04Title">
+        <div class="chapter-sticky">
+          <!-- Plane 0: Bioluminescent Forest & Wet Cobblestone Rain Lane -->
+          <div class="plane plane--bg" data-depth="bg" data-dir="-1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch04-bg-m.webp" />
+              <img src="assets/parallax/ch04-bg.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <!-- Plane 2: Recessed Forest & Vinyl Companions -->
+          <div class="plane plane--cast-back" data-depth="cast-back" data-dir="1">
+            <figure class="actor actor--float actor--ch04-jelly">
+              <img src="assets/art/species_v2/nbb-26-jelly.webp" alt="26 水母卜卜" width="720" height="720" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="actor actor--ch04-vinyl">
+              <img src="assets/art/species_v2/nbb-42-vinyl.webp" alt="42 黑胶DJ卜卜" width="720" height="720" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+
+          <!-- Plane 3: Focal Hero — 43 Raincoat Nebubu with Wet Cobblestone Reflection -->
+          <div class="plane plane--cast-hero" data-depth="cast-hero" data-dir="1">
+            <figure class="actor actor--reflected actor--ch04-raincoat">
+              <img src="assets/art/species_v2/nbb-43-raincoat.webp" alt="43 雨衣卜卜" width="720" height="720" loading="lazy" decoding="async" />
+              <img class="actor-reflection" src="assets/art/species_v2/nbb-43-raincoat.webp" alt="" aria-hidden="true" loading="lazy" />
+              <span class="tail-star" style="--tail-x:82%;--tail-y:53%;--tail-rgb:132 234 255;"></span>
+            </figure>
+          </div>
+
+          <!-- Sightline Scrim (Deep Sea-Teal Left Mist) -->
+          <div class="sightline-scrim sightline-scrim--teal-left" aria-hidden="true"></div>
+
+          <!-- Plane 4: Foreground Translucent PVC Umbrella & Bioluminescent Fern Fronds -->
+          <div class="plane plane--fg" data-depth="fg" data-dir="-1" aria-hidden="true">
+            <img class="fg-umbrella" src="cards/raincoat/umbrella.webp" alt="" loading="lazy" decoding="async" />
+            <svg class="fg-ferns-svg" viewBox="0 0 360 220" fill="none">
+              <path d="M-16 232C40 162 96 116 178 96C128 136 92 174 52 232Z" fill="#0B2E36" opacity="0.92" />
+              <path d="M22 232C86 184 152 152 246 146C180 180 132 204 86 232Z" fill="#10444C" opacity="0.86" />
+              <circle cx="172" cy="98" r="5" fill="#84EAFF" opacity="0.85" />
+              <circle cx="242" cy="146" r="4" fill="#F8DA92" opacity="0.8" />
+              <circle cx="122" cy="144" r="3.5" fill="#84EAFF" opacity="0.7" />
+            </svg>
+          </div>
+
+          <!-- Left-Aligned Editorial Beat & Dual Interactive Gateways -->
+          <div class="beat-layer beat-layer--left">
+            <div class="beat-content" data-depth="beat">
+              <span class="beat-kicker">CHAPTER 04 · 星雨霓巷 · STREET & NATURE</span>
+              <h2 class="beat-title" id="ch04Title">青石映雨滴，<br />林间起电音</h2>
+              <p class="beat-sub">
+                微雨落进萤光森林边缘的青石巷，雨衣卜卜撑着透明伞接住发光星雨，街角黑胶 DJ 卜卜把 128 BPM 的节拍放进潮湿的夜风里。
+              </p>
+
+              <div class="game-portal-stack">
+                <a class="game-portal arcade-card" href="games/vinyl-beat/index.html" style="--beat-accent:#FF6CC4;">
+                  <img src="assets/art/species_v2/nbb-42-vinyl.webp" alt="42 黑胶DJ卜卜" width="56" height="56" loading="lazy" />
+                  <span class="game-portal-body">
+                    <span class="game-portal-tag">PLAYABLE MINI-GAME · 03 / 03</span>
+                    <span class="game-portal-title">黑胶DJ卜卜 · 星光打碟</span>
+                    <span class="game-portal-desc">内置电音原声，D/F/J/K 与触屏四轨引爆音浪</span>
+                  </span>
+                  <span class="game-portal-go" aria-hidden="true">▶</span>
+                </a>
+
+                <a class="game-portal" href="cards/raincoat/index.html" style="--beat-accent:#84EAFF;">
+                  <img src="assets/art/species_v2/nbb-43-raincoat.webp" alt="43 雨衣卜卜" width="56" height="56" loading="lazy" />
+                  <span class="game-portal-body">
+                    <span class="game-portal-tag">INTERACTIVE CARD · 互动卡片</span>
+                    <span class="game-portal-title">雨衣卜卜 · 接住星雨</span>
+                    <span class="game-portal-desc">左右轻滑透明雨伞，在雨巷里接满五滴星雨</span>
+                  </span>
+                  <span class="game-portal-go" aria-hidden="true">✦</span>
+                </a>
+              </div>
+
+              <div class="beat-actions">
+                <a class="btn btn--accent" href="games/index.html">进入游乐场大厅 ↗</a>
+                <button class="btn btn--ghost" type="button" data-open-codex="street">街头 / 森海族</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 05 · 64 灵魂微缩剧场（星穹观月殿 · 实时交互舞台）
+           ================================================================ -->
+      <section class="chapter chapter--theater" id="ch-theater" data-chapter="ch-theater" data-particle="sanctuary" aria-labelledby="stageName">
+        <div class="chapter-sticky" id="stage">
+          <!-- Plane 0: Grand Moonlit Circular Observatory Study -->
+          <div class="plane plane--bg" data-depth="bg" data-dir="1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch05-bg-m.webp" />
+              <img src="assets/parallax/ch05-bg.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <!-- Plane 1: Transparent Floating Walnut & Brass Constellation Dais -->
+          <div class="plane plane--mid" data-depth="mid" data-dir="-1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch05-mid-m.webp" />
+              <img class="ch05-mid-img" src="assets/parallax/ch05-mid.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <!-- Dynamic Species Ambient Lighting & Sightline Scrim -->
+          <div class="sightline-scrim sightline-scrim--theater" id="stageAmbient" aria-hidden="true"></div>
+
+          <!-- Live 64-Soul Interactive Stage HUD & Physics Subject -->
+          <div class="theater-shell" id="stageViewport">
+            <div class="stage-top-hud">
+              <div>
+                <span class="stage-counter tabular" id="stageCounter">01 / 64</span>
+                <span class="stage-tribe" id="stageTribe">星际与赛博族 · 微信小游戏</span>
+              </div>
+              <div class="stage-top-actions">
+                <button class="hud-btn" id="stageShuffleBtn" type="button">SHUFFLE ↻</button>
+                <button class="hud-btn" id="stageFortuneBtn" type="button">今日签 ✦</button>
+                <button class="hud-btn hud-btn--solid" type="button" data-open-codex="all">全图鉴 64</button>
+              </div>
+            </div>
+
+            <div class="stage-center">
+              <div class="stage-wm" id="stageWm" aria-hidden="true">01</div>
+              <div class="stage-figure-wrap" id="stageFigureWrap" title="点击互动弹跳 / 左右拖拽切换">
+                <canvas id="sparkCanvas"></canvas>
+                <img class="stage-figure" id="stageImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="01 宇航卜卜" />
+              </div>
+            </div>
+
+            <div class="stage-bot-hud">
+              <div>
+                <h2 class="stage-name">
+                  <span id="stageName">宇航卜卜</span><span class="stage-en" id="stageEn">ASTRO</span>
+                </h2>
+                <p class="stage-quote" id="stageQuote">“舱门已开启，系好星光安全带，准备跳往下一颗小行星！”</p>
+              </div>
+              <div class="stage-right-hud">
+                <span class="stage-dna" id="stageDna">月尘银灰 × 宇航亮橘 · 1.0×</span>
+                <div class="stage-nav-btns">
+                  <button class="stage-nav-btn" id="stagePrevBtn" type="button" aria-label="上一只">←</button>
+                  <button class="stage-nav-btn" id="stageNextBtn" type="button" aria-label="下一只">→</button>
+                  <button class="stage-nav-btn" id="stageSpecBtn" type="button">SPEC +</button>
+                  <a class="stage-nav-btn" id="stageLiveBtn" href="#" style="display:none;align-items:center;">LIVE ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-scrubber" id="stageScrubber" aria-hidden="true">
+            <div class="stage-scrubber-fill" id="stageScrubberFill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CHAPTER 06 · 尾声：星光镜海（生态入口、本命测试与收尾）
+           ================================================================ -->
+      <section class="chapter chapter--finale" id="ch-finale" data-chapter="ch-finale" data-particle="mirror" aria-labelledby="finaleTitle">
+        <div class="chapter-sticky">
+          <!-- Plane 0: Infinite Mirror Starlight Sea -->
+          <div class="plane plane--bg" data-depth="bg" data-dir="1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/parallax/ch06-bg-m.webp" />
+              <img src="assets/parallax/ch06-bg.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+
+          <div class="sightline-scrim sightline-scrim--finale" aria-hidden="true"></div>
+
+          <div class="finale-content" data-depth="beat">
+            <span class="chapter-eyebrow"><i></i>CHAPTER 06 · MIRROR STARLIGHT SEA<i></i></span>
+            <h2 class="finale-title" id="finaleTitle">在星光镜海边，<br />认领你的日常陪伴搭子</h2>
+            <p class="finale-sub">
+              64 只性格各异的星卜卜，覆盖微信小游戏、轻量陪伴小程序与桌面日常。不需要催促，总有一只安静守在你的频率里。
+            </p>
+
+            <div class="portal-grid">
+              <button class="portal-tile portal-tile--featured" id="finaleQuizBtn" type="button">
+                <div>
+                  <span class="portal-num">01 · SOUL MATCH</span>
+                  <h3>本命星卜卜测试</h3>
+                  <p>6 道轻柔直觉题，从 64 种灵魂中匹配同频搭子并生成 3:4 专属分享海报。</p>
+                </div>
+                <span class="portal-cta">开始 6 题测试 ✦</span>
+              </button>
+
+              <button class="portal-tile" id="finaleCodexBtn" type="button" data-open-codex="all">
+                <div>
+                  <span class="portal-num">02 · INDEX 64</span>
+                  <h3>64 物种全图鉴</h3>
+                  <p>按 8 大族群、48 小游戏 / 16 小程序或关键词实时检索每一只星卜卜完整档案。</p>
+                </div>
+                <span class="portal-cta">翻开全图鉴 →</span>
+              </button>
+
+              <button class="portal-tile" id="finaleFortuneBtn" type="button">
+                <div>
+                  <span class="portal-num">03 · DAILY OMEN</span>
+                  <h3>今日陪伴签</h3>
+                  <p>随机召唤今日同行星卜卜，查看专属宜忌并一键导出高清日签图。</p>
+                </div>
+                <span class="portal-cta">抽取今日签 ↻</span>
+              </button>
+
+              <a class="portal-tile" href="games/index.html">
+                <div>
+                  <span class="portal-num">04 · ARCADE HUB</span>
+                  <h3>星屿游乐场</h3>
+                  <p>即点即玩：星轨跃迁、星光蛋糕屋、星光打碟三款自研星卜卜小游戏。</p>
+                </div>
+                <span class="portal-cta">进入游乐场 ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mirrored Companion Silhouette Cast on the Starlight Sea -->
+          <div class="finale-cast-stage" data-depth="cast-hero" data-dir="-1">
+            <figure class="actor actor--reflected actor--fin-1">
+              <img src="assets/art/species_v2/nbb-57-invest.webp" alt="57 投资卜卜" width="720" height="720" loading="lazy" />
+              <img class="actor-reflection" src="assets/art/species_v2/nbb-57-invest.webp" alt="" aria-hidden="true" loading="lazy" />
+            </figure>
+            <figure class="actor actor--reflected actor--fin-2">
+              <img src="assets/nebubu-original-hero.webp" alt="原版星卜卜" width="728" height="920" loading="lazy" />
+              <img class="actor-reflection" src="assets/nebubu-original-hero.webp" alt="" aria-hidden="true" loading="lazy" />
+            </figure>
+            <figure class="actor actor--reflected actor--fin-3">
+              <img src="assets/art/species_v2/nbb-58-diary.webp" alt="58 日记卜卜" width="720" height="720" loading="lazy" />
+              <img class="actor-reflection" src="assets/art/species_v2/nbb-58-diary.webp" alt="" aria-hidden="true" loading="lazy" />
+            </figure>
+            <figure class="actor actor--reflected actor--fin-4">
+              <img src="assets/art/species_v2/nbb-64-architect.webp" alt="64 星筑师卜卜" width="720" height="720" loading="lazy" />
+              <img class="actor-reflection" src="assets/art/species_v2/nbb-64-architect.webp" alt="" aria-hidden="true" loading="lazy" />
+            </figure>
+          </div>
+
+          <footer class="world-footer" id="footer">
+            <span>© <span id="year"></span> NEBUBU · 星卜卜 · 64 SOULS · ONE TAIL STAR</span>
+            <div class="footer-links">
+              <a class="footer-link" href="games/index.html">GAMES ↗</a>
+              <a class="footer-link" href="https://invest.gnar127.com/" target="_blank" rel="noreferrer">INVEST ↗</a>
+              <a class="footer-link" href="diary/index.html">DIARY ↗</a>
+              <a class="footer-link" href="https://api.gnar127.com/" target="_blank" rel="noreferrer">API ↗</a>
+              <button class="footer-copy" id="copyWechatBtn" type="button">WECHAT: NEBUBU</button>
+              <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+              <a class="footer-credit" href="gnar127/index.html" title="开发者 gnar127 的个人作品集">by gnar127 ↗</a>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Floating Pill Bar -->
+    <nav class="mobile-bar" id="mobileBar" aria-label="移动端快捷导航">
+      <a class="is-active" href="#ch-arrival" data-bar="ch-arrival">星屿</a>
+      <a href="#ch-theater" data-bar="ch-theater">剧场</a>
+      <a href="games/index.html" data-bar="games">小游戏</a>
+      <button type="button" id="mobileCodexBtn" data-open-codex="all">图鉴 64</button>
+    </nav>
+
+    <!-- ================================================================
+         OVERLAY 1: FULL-SCREEN 64-SPECIES CODEX DRAWER (#codexDrawer)
+         ================================================================ -->
+    <aside class="codex-drawer" id="codexDrawer" role="dialog" aria-modal="true" aria-labelledby="codexHeading" aria-hidden="true">
+      <div class="codex-header">
+        <div class="codex-title-wrap">
+          <h2 class="codex-title" id="codexHeading">NEBUBU <span>INDEX 64</span></h2>
+          <span class="index-count tabular" id="indexCount">64 / 64 · ALL COMPLETE</span>
+        </div>
+        <button class="hud-btn" id="codexCloseBtn" type="button">CLOSE ×</button>
+      </div>
+
+      <div class="codex-scroll" id="codexScroll">
+        <div class="filter-bar">
+          <div class="tribe-scroll-wrap" id="tribeScrollWrap">
+            <div class="tribe-tabs" id="tribeTabs" role="tablist" aria-label="按族群筛选"></div>
+          </div>
+          <div class="index-tools">
+            <div class="track-tabs" id="trackTabs" role="group" aria-label="按产品形态筛选">
+              <button class="track-tab is-active" type="button" data-track="all" aria-pressed="true">ALL</button>
+              <button class="track-tab" type="button" data-track="minigame" aria-pressed="false">小游戏 48</button>
+              <button class="track-tab" type="button" data-track="miniprogram" aria-pressed="false">小程序 16</button>
+            </div>
+            <input
+              class="species-search"
+              id="speciesSearch"
+              type="search"
+              placeholder="搜名字 / 配色 / 场景…"
+              aria-label="搜索星卜卜"
+            />
+          </div>
+        </div>
+
+        <div class="index-grid" id="indexGrid"></div>
+      </div>
+    </aside>
+
+    <!-- ================================================================
+         OVERLAY 2: ON-DEMAND PROMO FILM DIALOG
+         ================================================================ -->
+    <dialog class="film-dialog" id="heroFilmDialog" aria-labelledby="heroFilmTitle">
+      <div class="film-dialog-head">
+        <h2 id="heroFilmTitle">星卜卜宣传片</h2>
+        <form method="dialog"><button class="hud-btn" type="submit">关闭 ×</button></form>
+      </div>
+      <video class="film-video" id="heroFilmVideo" src="assets/nebubu-promo.mp4" data-poster="assets/nebubu-promo-poster.jpg" controls playsinline preload="none"></video>
+    </dialog>
+
+    <!-- ================================================================
+         OVERLAY 3: FULL-SCREEN EDITORIAL CHARACTER DOSSIER (#dossier)
+         ================================================================ -->
+    <aside class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" aria-hidden="true">
+      <div class="dossier-top">
+        <span id="dossierCode">NBB-01 / 64</span>
+        <div class="dossier-top-actions">
+          <button id="dossierPrevBtn" type="button">← PREV</button>
+          <button id="dossierNextBtn" type="button">NEXT →</button>
+          <button id="dossierCloseBtn" type="button">CLOSE ×</button>
+        </div>
+      </div>
+
+      <div class="dossier-body" id="dossierBody">
+        <div class="dossier-visual" id="dossierVisual">
+          <div class="dossier-wm" id="dossierWm" aria-hidden="true">01</div>
+          <img id="dossierImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="星卜卜高清展示" />
+        </div>
+
+        <div class="dossier-specs">
+          <h2 class="dossier-title" id="dossierTitle">01 宇航卜卜</h2>
+          <div class="dossier-en" id="dossierEn">ASTRO · 好奇收藏派</div>
+          <p class="dossier-quote" id="dossierQuote">“舱门已开启！”</p>
+
+          <div class="spec-table">
+            <div class="spec-row"><span class="spec-key">COLOR DNA</span><span id="dossierDna">月尘银灰 × 宇航亮橘</span></div>
+            <div class="spec-row"><span class="spec-key">SCALE</span><span id="dossierScale">1.0×</span></div>
+            <div class="spec-row"><span class="spec-key">TRIBE</span><span id="dossierTribe">星际与赛博族 · 星轨空港</span></div>
+            <div class="spec-row"><span class="spec-key">ROLE</span><span id="dossierRole">星际跳跃 / 失重闯关小游戏</span></div>
+            <div class="spec-row"><span class="spec-key">OUTFIT</span><span id="dossierVisualSpec">全套珠光白橙太空服</span></div>
+          </div>
+
+          <div class="stat-bars">
+            <div class="stat-line"><span>活力</span><div class="stat-track"><div class="stat-fill" id="dBarE" style="width:76%"></div></div><span class="tabular" id="dValE">76</span></div>
+            <div class="stat-line"><span>理性</span><div class="stat-track"><div class="stat-fill" id="dBarL" style="width:64%"></div></div><span class="tabular" id="dValL">64</span></div>
+            <div class="stat-line"><span>治愈</span><div class="stat-track"><div class="stat-fill" id="dBarC" style="width:78%"></div></div><span class="tabular" id="dValC">78</span></div>
+          </div>
+
+          <div class="dossier-siblings" id="dossierSiblings">
+            <span class="dossier-siblings-label" id="dossierSiblingsLabel">SAME TRIBE · 同族伙伴</span>
+            <div class="dossier-sibling-strip" id="dossierSiblingStrip"></div>
+          </div>
+
+          <div class="dossier-cta">
+            <a class="dossier-btn" id="dossierAction" href="#ch-theater">VIEW ON STAGE ↑</a>
+            <button class="dossier-btn-ghost" id="dossierShareBtn" type="button">SHARE LINK ✦</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================================================================
+         OVERLAY 4: DAILY COMPANION FORTUNE MODAL (#fortuneModal)
+         ================================================================ -->
+    <div class="fortune-backdrop" id="fortuneModal" role="dialog" aria-modal="true" aria-labelledby="fortuneName" aria-hidden="true">
+      <div class="fortune-card" id="fortuneCard">
+        <div class="fortune-head">
+          <span>
+            <svg class="fortune-star-mini" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F8DA92" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+            <span id="fortuneDate">DAILY COMPANION · 今日陪伴签</span>
+          </span>
+          <button class="fortune-close" id="fortuneCloseBtn" type="button">CLOSE ×</button>
+        </div>
+        <div class="fortune-art" id="fortuneArt">
+          <img id="fortuneImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="今日星卜卜搭子" />
+        </div>
+        <div class="fortune-body">
+          <div class="fortune-kicker" id="fortuneKicker">NBB-01 · 好奇收藏派</div>
+          <h3 class="fortune-name" id="fortuneName">宇航卜卜</h3>
+          <p class="fortune-quote" id="fortuneQuote">“舱门已开启，系好星光安全带，准备跳往下一颗小行星！”</p>
+          <div class="fortune-omen" id="fortuneOmen"></div>
+        </div>
+        <div class="fortune-actions">
+          <button class="fortune-btn is-primary" id="fortuneSaveBtn" type="button">保存分享签图 ↓</button>
+          <button class="fortune-btn" id="fortuneRedrawBtn" type="button">再抽一签 ↻</button>
+          <button class="fortune-btn" id="fortuneOpenDossierBtn" type="button">查看完整档案 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         OVERLAY 5: 6-QUESTION SOUL-MATCH QUIZ MODAL (#quizModal)
+         ================================================================ -->
+    <div class="quiz-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizHeaderTitle" aria-hidden="true">
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-head">
+          <span id="quizHeaderTitle">
+            <svg class="fortune-star-mini" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F8DA92" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+            SOUL MATCH · 测测你的本命星卜卜
+          </span>
+          <button class="fortune-close" id="quizCloseBtn" type="button">CLOSE ×</button>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div class="quiz-body" id="quizStepView">
+          <div class="quiz-step-bar">
+            <span id="quizStepCounter">QUESTION 01 / 06</span>
+            <button class="quiz-back-btn" id="quizBackBtn" type="button" hidden>← 上一题</button>
+          </div>
+          <h3 class="quiz-q-title" id="quizQTitle"></h3>
+          <p class="quiz-q-sub" id="quizQSub"></p>
+          <div class="quiz-opts" id="quizOpts"></div>
+        </div>
+
+        <div class="quiz-scan-view" id="quizScanView" hidden>
+          <svg class="quiz-scan-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#F8DA92" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z" />
+            <circle cx="12" cy="12" r="2.4" fill="#FFF8DC" />
+          </svg>
+          <div class="mono" style="font-size:0.78rem;color:var(--cyan);">STAR-CORE RESONANCE SCANNING…</div>
+          <div style="font-size:0.9rem;color:var(--ink-soft);">正在从 64 种灵魂中匹配与你同频的尾尖星核</div>
+        </div>
+
+        <div class="quiz-body" id="quizResultView" hidden>
+          <div class="quiz-nick-row">
+            <input class="quiz-nick-input" id="quizNickname" type="text" maxlength="16" placeholder="输入昵称印在海报上（可选）" aria-label="输入你的昵称" />
+          </div>
+          <div class="quiz-hero-box" id="quizHeroBox">
+            <div class="quiz-result-wm" id="quizResultWm" aria-hidden="true">01</div>
+            <img class="quiz-result-img" id="quizResultImg" src="assets/art/species_v2/nbb-01-astro.webp" alt="你的本命星卜卜" />
+          </div>
+          <div class="quiz-sync-strip">
+            <span id="quizSyncScore">灵魂契合度 <strong>96.8%</strong></span>
+            <span id="quizTribeBadge">星际与赛博族 · 好奇收藏派</span>
+          </div>
+          <div class="quiz-result-owner" id="quizResultOwner">你的本命星卜卜</div>
+          <h3 class="quiz-result-name">
+            <span id="quizResultName">宇航卜卜</span><span class="quiz-result-code" id="quizResultCode">NBB-01</span>
+          </h3>
+          <p class="quiz-result-quote" id="quizResultQuote"></p>
+          <div class="stat-bars">
+            <div class="stat-line"><span>活力</span><div class="stat-track"><div class="stat-fill" id="qBarE"></div></div><span class="tabular" id="qValE">0</span></div>
+            <div class="stat-line"><span>理性</span><div class="stat-track"><div class="stat-fill" id="qBarL"></div></div><span class="tabular" id="qValL">0</span></div>
+            <div class="stat-line"><span>治愈</span><div class="stat-track"><div class="stat-fill" id="qBarC"></div></div><span class="tabular" id="qValC">0</span></div>
+          </div>
+          <div class="quiz-insight" id="quizInsight"></div>
+          <div class="quiz-besties" id="quizBesties"></div>
+          <div class="quiz-actions">
+            <button class="quiz-btn is-primary" id="quizPosterBtn" type="button">生成并保存 3:4 专属海报 ↓</button>
+            <button class="quiz-btn" id="quizShareBtn" type="button">复制分享文案 ✦</button>
+            <button class="quiz-btn" id="quizDossierBtn" type="button">查看完整档案 →</button>
+            <button class="quiz-btn" id="quizRetryBtn" type="button" style="grid-column:1/-1;">再测一次 ↻</button>
+          </div>
+          <div class="quiz-poster-wrap" id="quizPosterWrap" hidden>
+            <p class="quiz-poster-hint" id="quizPosterHint">海报已生成 ✓ 手机端可长按下方图片保存 / 发小红书</p>
+            <img class="quiz-poster-preview" id="quizPosterPreview" alt="本命星卜卜 3:4 分享海报" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="world-data.js"></script>
+    <script src="world.js"></script>
+  </body>
+</html>

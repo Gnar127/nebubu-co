@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#060913" />
+    <title>星屿游乐场 · NEBUBU ARCADE — 3 款可试玩星卜卜小游戏</title>
+    <meta
+      name="description"
+      content="星卜卜宇宙游乐场：与宇航卜卜、草莓奶油卜卜、黑胶DJ卜卜一起，立即试玩 3 款专属机制的星卜卜原创小游戏。"
+    />
+    <link rel="icon" type="image/png" href="../assets/logo-128.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Quicksand:wght@600;700&family=ZCOOL+KuaiLe&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      .hub-main {
+        width: min(1140px, 100%);
+        margin: 0 auto;
+        padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 28px) 60px;
+      }
+
+      .hub-hero {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto clamp(28px, 4.5vw, 44px);
+      }
+
+      .hub-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        background: rgba(103, 232, 249, 0.08);
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--cyan);
+        margin-bottom: 14px;
+      }
+
+      .hub-hero h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3.1rem);
+        line-height: 1.12;
+        letter-spacing: 0.02em;
+      }
+
+      .hub-hero p {
+        margin: 14px auto 0;
+        font-size: 0.96rem;
+        line-height: 1.68;
+        color: var(--ink-soft);
+      }
+
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(16px, 2.4vw, 24px);
+      }
+
+      .game-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border-radius: 26px;
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, rgba(16, 23, 48, 0.88), rgba(8, 12, 26, 0.95));
+        padding: 22px 20px 20px;
+        overflow: hidden;
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+      }
+
+      .game-card::before {
+        content: "";
+        position: absolute;
+        inset: -30% -20% auto;
+        height: 220px;
+        background: radial-gradient(circle at 50% 40%, var(--card-glow), transparent 68%);
+        pointer-events: none;
+      }
+
+      .game-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--card-accent);
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+      }
+
+      .card-top {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .card-code {
+        font-family: var(--font-display);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--card-accent);
+      }
+
+      .card-tribe {
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      .card-stage {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        height: 196px;
+        margin: 10px 0 8px;
+      }
+
+      .card-stage img {
+        width: 174px;
+        height: 174px;
+        object-fit: contain;
+        filter: drop-shadow(0 18px 28px var(--card-glow));
+        transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .game-card:hover .card-stage img {
+        transform: translateY(-8px) scale(1.06);
+      }
+
+      .card-body {
+        position: relative;
+        z-index: 1;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-genre {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--cyan);
+        letter-spacing: 0.04em;
+      }
+
+      .card-body h2 {
+        margin: 4px 0 6px;
+        font-family: var(--font-display);
+        font-size: 1.48rem;
+        line-height: 1.2;
+      }
+
+      .card-sub {
+        margin: 0 0 12px;
+        font-size: 0.84rem;
+        line-height: 1.6;
+        color: var(--ink-soft);
+      }
+
+      .card-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0 0 16px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .card-features li {
+        padding: 4px 9px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        font-size: 0.72rem;
+        color: var(--ink-soft);
+      }
+
+      .card-footer {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .best-pill {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .best-pill span {
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--ink-mute);
+        text-transform: uppercase;
+      }
+
+      .best-pill strong {
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-variant-numeric: tabular-nums;
+        color: var(--gold);
+      }
+
+      .play-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--card-accent), var(--gold));
+        color: #080b16;
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 700;
+        white-space: nowrap;
+        box-shadow: 0 10px 26px var(--card-glow);
+        transition: transform 160ms ease, filter 160ms ease;
+      }
+
+      .play-cta:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+      }
+
+      .hub-foot {
+        margin-top: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        font-size: 0.82rem;
+        color: var(--ink-mute);
+      }
+
+      @media (max-width: 960px) {
+        .games-grid {
+          grid-template-columns: 1fr;
+          max-width: 520px;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="arcade-shell">
+      <header class="arcade-topbar">
+        <div class="arcade-left">
+          <a class="back-pill" href="../index.html">← 返回星卜卜宇宙</a>
+          <div class="game-badge">
+            <img src="../assets/logo-128.png" alt="NEBUBU" />
+            <span>星屿游乐场 · NEBUBU ARCADE</span>
+          </div>
+        </div>
+        <div class="arcade-right">
+          <a class="icon-btn" href="../index.html#index">查看 64 只图鉴</a>
+        </div>
+      </header>
+
+      <main class="hub-main">
+        <section class="hub-hero">
+          <div class="hub-kicker">✦ NEBUBU PLAYABLE ARCADE · 03 GAMES LIVE</div>
+          <h1>选一只星卜卜，直接开玩</h1>
+          <p>
+            来自 3 大族群的 3 位代表星卜卜，带着各自专属机制与合成原声正式营业——点击卡片即可在浏览器零延迟畅玩，所有最高分都会自动保存在本地。
+          </p>
+        </section>
+
+        <section class="games-grid" aria-label="可试玩星卜卜小游戏列表">
+          <article
+            class="game-card"
+            style="--card-accent: #ff8a3d; --card-glow: rgba(255, 138, 61, 0.34)"
+          >
+            <div class="card-top">
+              <span class="card-code">NBB-01 · ASTRO</span>
+              <span class="card-tribe">星际与赛博族</span>
+            </div>
+            <div class="card-stage">
+              <img src="../assets/art/species_v2/nbb-01-astro.webp" alt="01 宇航卜卜" />
+            </div>
+            <div class="card-body">
+              <span class="card-genre">星际跳跃 / 失重闯关</span>
+              <h2>星轨跃迁</h2>
+              <p class="card-sub">
+                操控宇航卜卜环绕小行星公转，看准虚线切线方向一键弹射，拾取星核穿越金星护盾与碎裂冰晶星！
+              </p>
+              <ul class="card-features">
+                <li>单指 / 空格发射</li>
+                <li>冰晶星 &amp; 金星护盾</li>
+                <li>无尽星域连击</li>
+              </ul>
+              <div class="card-footer">
+                <div class="best-pill">
+                  <span>LOCAL BEST</span>
+                  <strong id="bestAstro">0</strong>
+                </div>
+                <a class="play-cta" href="astro-hop/index.html">开始游玩 ▶</a>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="game-card"
+            style="--card-accent: #ff7aa8; --card-glow: rgba(255, 122, 168, 0.34)"
+          >
+            <div class="card-top">
+              <span class="card-code">NBB-17 · BERRY</span>
+              <span class="card-tribe">美味与甜品族</span>
+            </div>
+            <div class="card-stage">
+              <img src="../assets/art/species_v2/nbb-17-berry.webp" alt="17 草莓奶油卜卜" />
+            </div>
+            <div class="card-body">
+              <span class="card-genre">甜品三消 / 蛋糕店经营</span>
+              <h2>星光蛋糕屋</h2>
+              <p class="card-sub">
+                帮草莓奶油卜卜完成蜜糖烘焙街的客人订单！4 连生成奶油花边炮，5 连/L/T 合成星核彩虹蛋糕，每完成一桌奖励 +6 步！
+              </p>
+              <ul class="card-features">
+                <li>6 款手绘矢量甜品</li>
+                <li>奶油炮 &amp; 彩虹蛋糕</li>
+                <li>多桌订单续步</li>
+              </ul>
+              <div class="card-footer">
+                <div class="best-pill">
+                  <span>LOCAL BEST</span>
+                  <strong id="bestBerry">0</strong>
+                </div>
+                <a class="play-cta" href="berry-match/index.html">开始游玩 ▶</a>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="game-card"
+            style="--card-accent: #ff3cac; --card-glow: rgba(255, 60, 172, 0.36)"
+          >
+            <div class="card-top">
+              <span class="card-code">NBB-42 · SPIN</span>
+              <span class="card-tribe">街头与潮玩族</span>
+            </div>
+            <div class="card-stage">
+              <img src="../assets/art/species_v2/nbb-42-vinyl.webp" alt="42 黑胶DJ卜卜" />
+            </div>
+            <div class="card-body">
+              <span class="card-genre">音乐节奏点按</span>
+              <h2>128 BPM 星光打碟</h2>
+              <p class="card-sub">
+                内置实时合成 128 BPM 星光电音原声！键盘 D/F/J/K 或触屏四轨打碟，跟上 Build-up 与 Drop 触发 FEVER ×4 霓虹音浪！
+              </p>
+              <ul class="card-features">
+                <li>112 / 128 / 144 BPM</li>
+                <li>实时合成电音鼓点</li>
+                <li>FEVER ×4 &amp; S+ 评级</li>
+              </ul>
+              <div class="card-footer">
+                <div class="best-pill">
+                  <span>LOCAL BEST</span>
+                  <strong id="bestVinyl">0</strong>
+                </div>
+                <a class="play-cta" href="vinyl-beat/index.html">开始游玩 ▶</a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <footer class="hub-foot">
+          <span>NEBUBU · 星屿游乐场 — 全端键盘与触屏适配 · 离线可玩</span>
+          <a class="back-pill" href="../index.html#index">前往完整 64 只星卜卜图鉴 ↗</a>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      (() => {
+        const readBest = (key) => {
+          try {
+            return String(Number(localStorage.getItem(key) || 0));
+          } catch {
+            return "0";
+          }
+        };
+        document.getElementById("bestAstro").textContent = readBest("nebubu_astro_hop_best_v1");
+        document.getElementById("bestBerry").textContent = readBest("nebubu_berry_match_best_v1");
+        document.getElementById("bestVinyl").textContent = readBest("nebubu_vinyl_beat_best_v1");
+      })();
+    </script>
+  </body>
+</html>

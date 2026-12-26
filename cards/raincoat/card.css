@@ -1,0 +1,74 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: #10252e;
+  color: #fcf5dd;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -35px;
+  background: linear-gradient(#10232ec9, #0a1c24eb), url("lane.webp") center / cover;
+  filter: blur(25px);
+  pointer-events: none;
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 470px);
+  height: min(840px, 94svh);
+  border-radius: 28px;
+  background: #294755 url("lane.webp") center / cover;
+  box-shadow: 0 24px 80px #06131999, 0 0 0 1px #c6e9e72e;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: linear-gradient(180deg, #0b243ccd, transparent 35%, transparent 74%, #082533e8);
+}
+header, footer { position: absolute; z-index: 2; pointer-events: none; }
+header { inset: max(27px, env(safe-area-inset-top)) 7% auto; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.brand span { color: #ffdc78; font-size: 19px; }
+.brand i { width: 14px; height: 1px; background: #f7f6e3a8; }
+h1 { margin: 12px 0 14px; font: 800 clamp(38px, 8vw, 54px)/1.1 "Songti SC", "STSong", "SimSun", serif; letter-spacing: .05em; }
+.progress { display: inline-flex; align-items: center; gap: 6px; font: 600 15px/1.3 system-ui; color: #d0e3e9; font-variant-numeric: tabular-nums; }
+.progress strong { color: #fff7d6; font-size: 19px; }
+.mini-drop { width: 11px; height: 15px; background: #a7edea; border-radius: 80% 20% 66% 35%; transform: rotate(-35deg); margin-right: 3px; }
+button { cursor: pointer; color: inherit; font: inherit; pointer-events: auto; }
+#pause { position: absolute; right: -6px; top: -5px; width: 44px; height: 44px; background: #0d283985; border: 1px solid #dfecd955; border-radius: 50%; }
+.playfield { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: ew-resize; }
+.playfield:focus-visible { outline: 3px solid #b5eeeb; outline-offset: -5px; }
+.umbrella, .cat { position: absolute; left: 0; pointer-events: none; }
+.umbrella { top: 53%; width: 43%; height: auto; }
+.cat { bottom: 12%; height: 25%; }
+.cat::before {
+  content: "";
+  position: absolute;
+  inset: 95% 18% -2% 9%;
+  border-radius: 50%;
+  background: #10243994;
+  filter: blur(3px);
+}
+.cat img { display: block; height: 100%; width: auto; filter: drop-shadow(0 6px 4px #13283866); }
+.tail { position: absolute; width: 27%; aspect-ratio: 1; left: 89%; top: 50%; border-radius: 50%; background: radial-gradient(circle,#d1fffaaf,#5ce4fe44 42%,transparent 70%); translate: -50% -50%; animation: breathe 4.8s ease-in-out infinite alternate; }
+@keyframes breathe { from {opacity:.26;scale:.8} to {opacity:.85;scale:1.16} }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+footer { left: 0; right: 0; bottom: max(17px, env(safe-area-inset-bottom)); text-align: center; }
+footer p { margin: 0 0 7px; color: #f3f4e9; font-size: 14px; letter-spacing: .08em; text-shadow: 0 1px 6px #142837; }
+.grip { display: inline-flex; gap: 8px; align-items: center; color: #e9eddfaa; }
+.grip i { width: 52px; height: 3px; border-radius: 4px; background: #e1ebdba1; }
+.again { min-height: 42px; border: 0; border-radius: 24px; background: #ffdc79; color: #25343b; padding: 0 20px; font-weight: bold; }
+[hidden], [data-state="finished"] .grip { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+@media (max-width: 520px) { .card { height: 100svh; border-radius: 0; width: 100%; } }
+@media (max-height: 550px) and (min-aspect-ratio: 1/1) { .card { width: min(100%, 62svh); height: 100svh; } header { top: 10px; } h1 { font-size: 27px; margin: 3px 0; } footer { bottom: 5px; } footer p { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .tail { animation: none; opacity: .5; } }

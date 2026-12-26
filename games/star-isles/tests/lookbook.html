@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../assets/hub/badge.svg">
+<title>星卜卜 · 造型手册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#29354a;background:#f9f5ec;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(96%,1140px,146vh);margin:0 auto;padding:2.8vh 0}
+header,nav,footer{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+header{justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #283753}
+h1{font:850 clamp(19px,2.6vw,28px)/1.3 system-ui;margin:0;letter-spacing:.02em}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #b8b6ac;border-radius:7px;padding:7px 12px;min-height:42px}
+button[aria-pressed=true]{color:#fff;background:#253551;border-color:#253551}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #bd5c25;outline-offset:2px}
+@media (hover:hover){button:hover{border-color:#2f4057;background-color:#e7decc;color:#243349}}
+#cast{font-weight:700;max-width:56vw}
+article{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 12px;gap:2px}
+figure{margin:0;position:relative;aspect-ratio:1;min-width:0;background:#fefbf4;overflow:hidden}
+figure+figure{background:#dee9ed}
+figcaption{position:absolute;top:3%;left:4%;font-size:14px;color:#4e6271;pointer-events:none}
+img,canvas{width:100%;height:100%;display:block;object-fit:contain}
+img[src*=original]{padding:9%}
+canvas{cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+section{display:flex;gap:22px;align-items:baseline;padding:6px 4px 16px}
+h2{font-size:clamp(18px,2vw,23px);margin:0;white-space:nowrap}
+p{margin:0}
+footer{border-top:1px solid #b8b6ac;padding-top:17px}
+small{font-size:14px;color:#526372}
+@media(max-width:650px){
+main{width:94%;padding-top:14px}
+header{justify-content:center}nav,footer{gap:6px}
+section{display:block;padding-bottom:12px}
+p{font-size:14px;margin-top:6px}
+button,select{font-size:14px;padding:6px 10px}
+figcaption{font-size:12px}
+article{margin:12px 0}
+@media(max-aspect-ratio:3/4){
+article{grid-template-columns:1fr;justify-items:center;gap:4px}
+figure{width:min(92vw,25svh);box-shadow:0 0 0 100vmax #fefbf4;clip-path:inset(0 -100vmax)}
+figure+figure{width:min(92vw,30svh);box-shadow:0 0 0 100vmax #dee9ed}
+main{overflow:hidden}
+header{gap:6px}
+}
+}
+</style>
+<main>
+<header><h1>NEBUBU　造型手册</h1>
+<nav><button id="prev" aria-label="上一只">←</button><select id="cast" aria-label="选择角色"></select><button id="next" aria-label="下一只">→</button></nav></header>
+<article>
+<figure><img id="art" alt="角色原画"><figcaption>原画</figcaption></figure>
+<figure><canvas tabindex="0" aria-label="拖动旋转角色"></canvas><figcaption id="level"></figcaption></figure>
+</article>
+<section aria-live="polite"><h2></h2><p></p></section>
+<footer>
+<nav><button data-angle="0">正面</button><button data-angle="-90">左侧</button><button data-angle="90">右侧</button><button data-angle="180">背面</button>
+<button id="turn" aria-pressed="false">旋转</button></nav>
+<nav><select id="action" aria-label="动作"><option value="idle">站立</option><option value="walk">走路</option><option value="wave">打招呼</option><option value="work">工作</option><option value="sleep">休息</option></select>
+<button id="pause" aria-pressed="false">暂停</button>
+<button id="world" aria-pressed="false">街景模型</button></nav>
+<small>拖动模型看不同角度，方向键切换角色</small>
+</footer></main>
+<script>/* bundle */</script></html>

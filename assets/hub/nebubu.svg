@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 690 282">
+<title>NEBUBU 星卜卜</title>
+<defs>
+  <path id="b" d="M5 94V8Q5 4 14 4H42C79 4 80 47 43 47H10H44C86 47 83 94 45 94Z"/>
+  <path id="u" d="M4 5V56C4 111 72 111 72 56V5"/>
+  <path id="spark" d="M0-42Q3-43 6-30C10-13 13-9 30-4Q42 0 30 4C13 9 10 13 6 30Q0 57-6 30C-10 13-13 9-30 4Q-42 0-30-4C-13-9-10-13-6-30Q-3-43 0-42Z"/>
+  <g id="letters" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 98V6L70 97V5" transform="translate(43 67) rotate(-10)"/>
+    <path d="M64 5H2V96H66M2 50H54" transform="translate(154 46) rotate(-6)"/>
+    <use xlink:href="#b" transform="translate(259 33) rotate(-2)"/>
+    <use xlink:href="#u" transform="translate(368 32) rotate(2)"/>
+    <use xlink:href="#b" transform="translate(479 40) rotate(6)"/>
+    <use xlink:href="#u" transform="translate(593 56) rotate(10)"/>
+  </g>
+  <g id="zh" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M219 178H280V209H219ZM219 193H278 M224 220L214 236M221 227H286M222 243H281M250 219V260M210 260H290"/>
+    <path d="M336 177V257 M337 204L391 225" transform="rotate(-3 350 222)"/>
+    <path d="M426 177V257 M427 204L481 225" transform="rotate(4 439 222)"/>
+  </g>
+</defs>
+<use xlink:href="#letters" y="12" stroke="#114aaa" stroke-width="46"/>
+<use xlink:href="#letters" stroke="#1156c2" stroke-width="46"/>
+<use xlink:href="#letters" y="6" stroke="#93d9ff" stroke-width="28"/>
+<use xlink:href="#letters" stroke="#fffdf2" stroke-width="28"/>
+<use xlink:href="#zh" y="6" stroke="#114aaa" stroke-width="24"/>
+<use xlink:href="#zh" stroke="#1156c2" stroke-width="24"/>
+<use xlink:href="#zh" y="2.6" stroke="#9ae3ff" stroke-width="10.6"/>
+<use xlink:href="#zh" stroke="#fffdf2" stroke-width="10.6"/>
+<g stroke-linejoin="round">
+  <use xlink:href="#spark" fill="#ffdb58" stroke="#1354ba" stroke-width="9" transform="translate(153 222) scale(.75) rotate(-10)"/>
+  <use xlink:href="#spark" fill="#ffdb58" stroke="#1354ba" stroke-width="9" transform="translate(539 222) scale(.75) rotate(10)"/>
+  <use xlink:href="#spark" fill="#fffde8" transform="translate(107 229) scale(.27) rotate(15)"/>
+  <use xlink:href="#spark" fill="#fffde8" transform="translate(585 229) scale(.27) rotate(-15)"/>
+</g>
+</svg>

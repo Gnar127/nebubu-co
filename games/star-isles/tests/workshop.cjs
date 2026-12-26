@@ -1,0 +1,142 @@
+const {out,load,executable,edge}=require('./env.cjs')
+const fs=require('node:fs'), path=require('node:path'),assert=require('node:assert/strict')
+const {pathToFileURL}=require('url'),{chromium}=load('playwright-core')
+const entry=pathToFileURL(path.resolve('games/star-isles/index.html')).href+'#test'
+const canon=JSON.parse(fs.readFileSync('data/species-64.json','utf8')).species.map(s=>s.name)
+;(async()=>{
+  const browser=await chromium.launch({executablePath:executable(edge),headless:true,args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling']})
+  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'})
+  const errors=[],warnings=[]
+  const p=await ctx.newPage()
+  p.on('pageerror',e=>{errors.push(e.message);console.log('pageerror',e.message)})
+  p.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());else if(msg.type()==='warning')warnings.push(msg.text().slice(0,200))})
+  p.setDefaultTimeout(30000)
+  await p.goto(entry)
+  await p.waitForFunction(()=>window.testIsles&&document.querySelector('#loading').hidden)
+  const initial=await p.evaluate(()=>window.testIsles.state)
+  assert.equal(initial.seen.length,0)
+  console.log('Loaded',JSON.stringify(initial))
+  const talk=async n=>await p.evaluate(n=>{const t=window.testIsles;t.engine.travel(Math.floor((n-1)/8));t.act('talk'+n)},n)
+  const button=id=>p.locator('#panel button[data-act="'+id+'"]')
+  const {smallTalk}=await import('../talk.js')
+  const words=()=>p.locator('dialog.speech[open] .caption').textContent()
+  const speech=smallTalk(17,10,false)
+  await talk(17)
+  assert.equal(await words(),speech.line)
+  assert.equal(await button('ask17').textContent(),speech.ask)
+  await button('ask17').tap()
+  assert.equal(await words(),speech.answer)
+  await button('details17').tap()
+  await button('prev').tap()
+  assert.equal(await words(),speech.answer)
+  await button('close').tap()
+  await talk(17)
+  assert.equal(await words(),smallTalk(17,10,true).line)
+  await p.evaluate(()=>testIsles.act('hour23'))
+  await talk(17)
+  assert.equal(await words(),smallTalk(17,23,true).line)
+  await p.evaluate(()=>testIsles.act('hour10'))
+  await talk(17)
+  await button('help17').tap()
+  await p.screenshot({path:path.join(out,'berry.png')})
+  const next=async()=>p.locator('#panel .wk-guide').getAttribute('data-next')
+  let key=await next()
+  await p.locator('#panel .wk-key').nth((+key+1)%3).tap()
+  assert.equal(await next(),key)
+  for(let j=0;j<3;j++)await p.locator('#panel .wk-key').nth(+(await next())).tap()
+  await button('visit32').tap()
+  await talk(32)
+  await button('give17').tap()
+  await button('talk32').tap()
+  console.log('First quest tapped, handing off to 32')
+  const chunk=async(count,n)=>p.evaluate(({count,n,canon})=>{
+    const t=window.testIsles,{engine,state,act,life}=t;
+    const q=s=>document.querySelector('#panel '+s)
+    const get=id=>q('button[data-act="'+id+'"]')
+    const check=(val,m)=>{if(!val)throw Error(n+': '+m+' | '+q('.sheet')?.textContent?.slice(-100))}
+    const click=id=>{const b=get(id);check(b,'missing '+id);b.click()}
+    const rows=[];
+    let maxOverflow=0, maxHeight=0
+    const panel=document.getElementById('panel')
+    for(let c=0;c<count;c++){
+      const row=life[n-1]
+      if(!get('help'+n)){
+        engine.travel(Math.floor((n-1)/8)); act('talk'+n)
+      }
+      check(q('.face h3').textContent===canon[n-1],'sender mismatch')
+      click('help'+n)
+      check(q('h2').textContent===row.act,'wrong task name')
+      let steps=0
+      const group=Math.floor((n-1)/8)
+      while(q('.workshop')&&steps<6){
+        const guide=q('.wk-guide')
+        const free=Array.from(document.querySelectorAll('#panel .wk-key:not(:disabled)'))
+        let key
+        if(group===0)key=free[0]
+        else if(group===3)key=free.find(b=>b.dataset.symbol===guide.dataset.symbol)
+        else if(group===4){
+          const selected=free.find(b=>b.classList.contains('wk-lit'))
+          key=selected?free.find(b=>b!==selected&&b.dataset.symbol===selected.dataset.symbol):free[0]
+        }else if(group===6)key=q('.wk-key[data-key="'+(steps<2?1:0)+'"]')
+        else key=q('.wk-key[data-key="'+guide.dataset.next+'"]')
+        check(key,'no answer at step '+steps)
+        maxOverflow=Math.max(maxOverflow,panel.scrollWidth-panel.clientWidth)
+        maxHeight=Math.max(maxHeight,panel.scrollHeight)
+        key.click(); steps++
+      }
+      check(steps>=2&&steps<=5,'invalid steps '+steps)
+      check(q('.caption').textContent===row.give,'request text mismatch')
+      check(state.helped.includes(n)&&!state.sent.includes(n),'pending state invalid')
+      check(document.getElementById('letters').textContent==='1','pending marker')
+      click('visit'+row.to)
+      engine.travel(Math.floor((row.to-1)/8));act('talk'+row.to)
+      check(q('.face h3').textContent===canon[row.to-1],'recipient mismatch')
+      check(q('.sheet').textContent.includes(row.item),'item missing')
+      click('give'+n)
+      check(q('.caption').textContent.includes(row.thanks),'wrong receipt')
+      check(!document.getElementById('letters').textContent,'mail still pending')
+      check(state.sent.includes(n),'delivery not saved')
+      click('talk'+row.to)
+      rows.push({n,to:row.to,task:row.act,steps})
+      n=row.to
+    }
+    return {next:n,rows,maxOverflow,maxHeight,sent:state.sent.length}
+  },{count,n,canon})
+  let n=32;const batches=[]
+  for(let i=0;i<7;i++){const r=await chunk(9,n);batches.push(r);n=r.next;console.log('Delivered',r.sent,'next',n)}
+  assert.equal(n,17)
+  await p.evaluate(()=>window.testIsles.act('letters'))
+  assert.equal(await p.locator('button[data-act^=receipt]').count(),64)
+  console.log('Complete:',await p.locator('#panel .sheet p').first().textContent())
+  await p.screenshot({path:path.join(out,'complete.png')})
+  const before=await p.evaluate(()=>window.testIsles.state)
+  for (const f of ['seen','helped','sent']) assert.equal(new Set(before[f]).size,64)
+  await p.reload();await p.waitForFunction(()=>window.testIsles&&document.querySelector('#loading').hidden)
+  const after=await p.evaluate(()=>window.testIsles.state)
+  for(const f of ['seen','helped','sent','visited'])assert.deepEqual(before[f],after[f])
+  await p.waitForFunction(()=>testIsles.sites.every(s=>s.store.children.length>1))
+  assert.equal(await p.evaluate(()=>testIsles.life.every(j=>testIsles.sites[j.to-1].store.children.at(-1).name===j.item)),true)
+  await p.locator('#tools [data-act=letters]').tap()
+  assert.equal(await p.locator('button[data-act^=receipt]').count(),64)
+  await button('receipt17').tap()
+  assert.ok((await p.locator('#panel .caption').textContent()).includes(await p.evaluate(()=>testIsles.life[16].thanks)))
+  await talk(17)
+  await button('help17').tap()
+  for(let j=0;j<3;j++)await p.locator('#panel .wk-key').nth(+(await next())).tap()
+  assert.equal(await p.locator('#panel h2').textContent(),'谢谢你又来帮忙')
+  assert.equal(await p.locator('#panel button[data-act^=visit]').count(),0)
+  const stateAfterReplay=await p.evaluate(()=>window.testIsles.state)
+  for(const f of ['seen','helped','sent'])assert.deepEqual(before[f],stateAfterReplay[f])
+  console.log('Replay does not duplicate items or deliveries')
+  await p.evaluate(()=>testIsles.act('fly8'))
+  await p.waitForTimeout(650)
+  await p.screenshot({path:path.join(out,'orbit.png')})
+  await p.evaluate(()=>testIsles.act('fly3'))
+  await p.waitForTimeout(500)
+  await p.screenshot({path:path.join(out,'mementos.png')})
+  const report={batches,before,after,errors,warnings}
+  fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(report,null,2))
+  console.log('Reload persisted 64, 64, 64; widths',batches.map(b=>b.maxOverflow),'heights',batches.map(b=>b.maxHeight),'warnings',warnings.slice(0,3),'errors',errors)
+  await browser.close()
+  assert.equal(errors.length,0)
+})().catch(e=>{console.error(e);process.exit(1)})

@@ -104,7 +104,7 @@
       "worldSpec": "主场担任「星际跳跃 / 失重闯关小游戏」独立图标与引导主角；客场可作为全宇宙其他小游戏与小程序的替换皮肤/主题包；栖息于星轨空港。",
       "artPng": "assets/art/species_v2/nbb-01-astro.webp",
       "artWebp": "assets/art/species_v2/nbb-01-astro.webp",
-      "liveHref": null,
+      "liveHref": "games/astro-hop/index.html",
       "prompt": "a 1.0x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D short velvety plush fur in cool moon-dust silver-grey, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in vibrant NASA tangerine-orange: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) upright rounded cat ears; slender silver-grey plush cat tail, ALWAYS terminating in glowing fiery tangerine-orange four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a full puffy pearlescent-white and vibrant orange spacesuit with metallic joints, gold star chest patch, and a wide open-front clear bubble space helmet with ear domes so the silver-grey face and orange forehead markings stay completely clear. curious weightless space-hop pose with bright cobalt starlit eyes. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
       "hasArt": true
     },
@@ -728,7 +728,7 @@
       "worldSpec": "主场担任「甜品三消 / 蛋糕店经营」独立图标与引导主角；客场可作为全宇宙其他小游戏与小程序的替换皮肤/主题包；栖息于蜜糖烘焙街。",
       "artPng": "assets/art/species_v2/nbb-17-berry.webp",
       "artWebp": "assets/art/species_v2/nbb-17-berry.webp",
-      "liveHref": null,
+      "liveHref": "games/berry-match/index.html",
       "prompt": "a 0.75x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D short velvety plush fur in pastel strawberry-pink, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in creamy-white: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) folded lop cat ears; short fluffy pink plush cat tail, ALWAYS terminating in ruby-pink four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in whipped-cream ruffled lace strawberry shortcake dress and glossy red strawberry beret. sweet playful tip-toe pose. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
       "hasArt": true
     },
@@ -1703,7 +1703,7 @@
       "worldSpec": "主场担任「音乐节奏点按小游戏」独立图标与引导主角；客场可作为全宇宙其他小游戏与小程序的替换皮肤/主题包；栖息于霓虹滑板场。",
       "artPng": "assets/art/species_v2/nbb-42-vinyl.webp",
       "artWebp": "assets/art/species_v2/nbb-42-vinyl.webp",
-      "liveHref": null,
+      "liveHref": "games/vinyl-beat/index.html",
       "prompt": "a 1.15x scale chibi galaxy-cat character named Nebubu. CORE SPECIES ANCHORS (MUST FOLLOW): 1) The cat's own skin MUST be soft 3D sleek velvety plush fur in electric neon magenta-pink, NEVER ceramic, metal, or transparent skin. 2) Keep the visible classic Nebubu marking layout in deep midnight purple-black: a scalloped patch on the forehead, two small oval eyebrow dots, and small cheek markings where not covered by clothing. 3) Enormous oval eyes with bright luminescent star-shaped highlights, cute feline mouth, and soft circular cheek blush marks beneath outer eye corners. 4) upright cat ears wearing oversized glowing LED DJ headphones; neon-pink plush tail, ALWAYS terminating in glowing neon electric-pink four-pointed crystal star. FULL OUTFIT & CHARACTER DIFFERENTIATION: Dressed in a glossy iridescent cyber-streetwear puffer vest over black tee, cool tinted visor glasses, standing behind a mini glowing vinyl turntable scratching a star-patterned record. energetic rhythmic DJ groove pose with excited open grin. Soft studio lighting on a clean light warm cream off-white background (#FAF6EC) matching a soft cream card, gentle ground shadow, centered square 1:1 composition with generous empty margin. STRICTLY NO text, NO letters, NO numbers, NO words, NO logo, NO watermark, NO border, NO frame.",
       "hasArt": true
     },

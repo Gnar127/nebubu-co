@@ -2,7 +2,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4'};
+const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.mp3':'audio/mpeg','.woff2':'font/woff2'};
 const server = http.createServer((req,res) => {
   let file;
   try { file = path.resolve(root, '.' + decodeURIComponent(new URL(req.url,'http://localhost').pathname)); }
@@ -23,4 +23,5 @@ const server = http.createServer((req,res) => {
   res.writeHead(range ? 206 : 200, headers);
   if (req.method === 'HEAD') res.end(); else fs.createReadStream(file,{start,end}).pipe(res);
 });
-server.listen(8765,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:8765'));
+module.exports=server;
+if(require.main===module)server.listen(8765,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:8765'));

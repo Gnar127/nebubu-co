@@ -1,4 +1,16 @@
-# gnar127 · AI 作品集
+# NEBUBU 星卜卜
+
+[星卜卜主站](index.html) 包含实时三维角色、八座星屿、游戏乐园、64 只居民图鉴与星光剧场。原版长卷保留在[星屿绘本](story.html)。
+
+- [主站维护、素材来源与验证](scripts/hub/README.md)
+- [星屿大世界操作指南](games/star-isles/README.md)
+- [星光镜海居民录](games/star-isles/Residents.md)
+
+使用 `node scripts/preview.cjs` 启动本机静态预览。主站运行时无需安装依赖。
+
+## gnar127 · AI 作品集
+
+作品集入口位于 [gnar127/index.html](gnar127/index.html)。以下是作品集与其他子站的原有说明。
 
 `gnar127.com` 是独立开发者 gnar127 的作品集和所有产品的统一分发入口。nebubu 是吉祥物；现有 Nebubu Invest、Nebubu Diary 和 Nebubu API 产品名继续保留。
 
@@ -14,7 +26,7 @@ node scripts/preview.cjs
 
 ## 内容维护
 
-- `index.html`：主站介绍、导航、关于与原版 nebubu 宣传片。
+- `gnar127/index.html`：作品集介绍、导航、关于与原版 nebubu 宣传片。
 - `styles.css`：响应式布局和视觉样式。
 - `projects.js`：七个项目的简介、封面、状态、宣传片、入口和仓库链接。
 - `app.js`：分类筛选、视频播放互斥、网页宣传片展开与收起。

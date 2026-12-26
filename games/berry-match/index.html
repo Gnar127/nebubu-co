@@ -1,0 +1,1989 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#060913" />
+    <title>草莓奶油卜卜 · 星光蛋糕屋 — NEBUBU MINI-GAME 02</title>
+    <link rel="icon" type="image/png" href="../../assets/logo-128.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Quicksand:wght@600;700&family=ZCOOL+KuaiLe&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared.css" />
+    <style>
+      :root {
+        --accent: #ff7aa8;
+        --cream: #fff2e8;
+        --berry-glow: rgba(255, 122, 168, 0.34);
+      }
+
+      .arcade-shell {
+        background:
+          radial-gradient(circle at 18% 6%, rgba(255, 122, 168, 0.14), transparent 44%),
+          radial-gradient(circle at 86% 94%, rgba(255, 224, 130, 0.1), transparent 46%),
+          radial-gradient(circle at 50% 50%, rgba(114, 65, 162, 0.08), transparent 60%),
+          var(--bg);
+      }
+
+      .patisserie-main {
+        display: grid;
+        place-items: center;
+        padding: 12px 12px 20px;
+        min-height: calc(100svh - 56px);
+      }
+
+      .patisserie-frame {
+        position: relative;
+        width: min(520px, 100%);
+        border-radius: 26px;
+        border: 1px solid rgba(255, 170, 200, 0.3);
+        background: linear-gradient(180deg, rgba(22, 14, 38, 0.94), rgba(10, 12, 28, 0.96));
+        padding: 14px;
+        box-shadow:
+          0 28px 80px rgba(0, 0, 0, 0.62),
+          0 0 0 1px rgba(255, 122, 168, 0.12) inset;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow: hidden;
+      }
+
+      /* Mascot & live bakery speech row */
+      .chef-bar {
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 176, 204, 0.22);
+        background: linear-gradient(135deg, rgba(255, 122, 168, 0.12), rgba(255, 224, 130, 0.06));
+      }
+
+      .chef-avatar-wrap {
+        position: relative;
+        width: 74px;
+        height: 74px;
+        display: grid;
+        place-items: center;
+      }
+
+      .chef-avatar-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 152, 188, 0.34), transparent 72%);
+      }
+
+      .chef-avatar {
+        position: relative;
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+        filter: drop-shadow(0 8px 14px rgba(255, 122, 168, 0.34));
+        transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .chef-avatar.is-happy {
+        animation: chefBounce 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @keyframes chefBounce {
+        0% { transform: scale(1) translateY(0); }
+        35% { transform: scale(1.14) translateY(-8px) rotate(-4deg); }
+        70% { transform: scale(0.95) translateY(1px) rotate(3deg); }
+        100% { transform: scale(1) translateY(0); }
+      }
+
+      .chef-meta {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .chef-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .stage-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(255, 122, 168, 0.18);
+        border: 1px solid rgba(255, 176, 204, 0.36);
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #ffd5e4;
+        letter-spacing: 0.04em;
+      }
+
+      .chef-quote {
+        margin: 0;
+        font-size: 0.8rem;
+        line-height: 1.42;
+        color: var(--cream);
+        min-height: 2.2em;
+      }
+
+      /* Stats + Order ticket row */
+      .hud-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .hud-row .stat-chip {
+        min-width: 0;
+        padding: 6px 6px;
+        border-color: rgba(255, 176, 204, 0.2);
+        background: rgba(14, 11, 30, 0.84);
+      }
+
+      .hud-row .stat-chip.is-moves strong {
+        color: var(--gold);
+      }
+
+      .hud-row .stat-chip.is-low {
+        border-color: rgba(255, 92, 128, 0.7);
+        background: rgba(120, 22, 54, 0.42);
+        animation: lowPulse 0.9s ease-in-out infinite;
+      }
+
+      .hud-row .stat-chip.is-low strong {
+        color: #ff6b8b;
+      }
+
+      @keyframes lowPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.04); }
+      }
+
+      .order-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 224, 130, 0.26);
+        background: rgba(15, 12, 32, 0.82);
+        flex-wrap: wrap;
+      }
+
+      .order-label {
+        font-family: var(--font-display);
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      .order-goals {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .goal-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px 4px 6px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+      }
+
+      .goal-pill canvas {
+        width: 24px;
+        height: 24px;
+        display: block;
+      }
+
+      .goal-pill.is-done {
+        border-color: rgba(110, 231, 183, 0.6);
+        background: rgba(16, 185, 129, 0.2);
+        color: #86efac;
+      }
+
+      .goal-pill.is-bump {
+        transform: scale(1.1);
+      }
+
+      /* Square interactive Match-3 board */
+      .board-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 176, 204, 0.26);
+        background:
+          radial-gradient(circle at 50% 0%, rgba(255, 122, 168, 0.12), transparent 55%),
+          #0c081a;
+        overflow: hidden;
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45) inset;
+      }
+
+      #boardCanvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+
+      .board-toast {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-8px) scale(0.92);
+        z-index: 12;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: rgba(255, 122, 168, 0.92);
+        color: #160919;
+        font-family: var(--font-display);
+        font-size: 0.84rem;
+        font-weight: 700;
+        box-shadow: 0 8px 24px rgba(255, 122, 168, 0.42);
+        opacity: 0;
+        pointer-events: none;
+        white-space: nowrap;
+        transition: opacity 180ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .board-toast.is-show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+
+      .board-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.74rem;
+        color: var(--ink-soft);
+      }
+
+      .mini-action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 176, 204, 0.28);
+        background: rgba(255, 122, 168, 0.1);
+        color: #ffd5e4;
+        font-size: 0.73rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background 150ms ease, border-color 150ms ease;
+      }
+
+      .mini-action-btn:hover {
+        background: rgba(255, 122, 168, 0.22);
+        border-color: rgba(255, 176, 204, 0.55);
+      }
+
+      /* Overlays */
+      .overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+        background: radial-gradient(circle at 50% 38%, rgba(42, 18, 56, 0.92), rgba(8, 7, 20, 0.96));
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .overlay[hidden] {
+        display: none;
+      }
+
+      .overlay-mascot {
+        width: 146px;
+        height: 146px;
+        object-fit: contain;
+        filter: drop-shadow(0 16px 32px rgba(255, 122, 168, 0.4));
+        animation: berryFloat 2.9s ease-in-out infinite;
+      }
+
+      @keyframes berryFloat {
+        0%, 100% { transform: translateY(0) rotate(-2deg); }
+        50% { transform: translateY(-9px) rotate(2deg); }
+      }
+
+      .overlay-kicker {
+        margin: 8px 0 4px;
+        font-family: var(--font-display);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #ffb4cf;
+      }
+
+      .overlay h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.65rem, 5vw, 2.2rem);
+        line-height: 1.15;
+      }
+
+      .overlay-quote {
+        margin: 10px 0 18px;
+        max-width: 340px;
+        font-size: 0.86rem;
+        line-height: 1.6;
+        color: var(--ink-soft);
+      }
+
+      .legend-grid {
+        width: 100%;
+        max-width: 360px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .legend-item {
+        padding: 9px 6px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 176, 204, 0.24);
+        background: rgba(16, 11, 32, 0.78);
+        font-size: 0.72rem;
+        color: var(--ink-soft);
+      }
+
+      .legend-item b {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 0.82rem;
+        color: #ffe4ee;
+      }
+
+      .result-stats {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 12px 0 20px;
+        flex-wrap: wrap;
+      }
+
+      .overlay-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .primary-btn {
+        box-shadow: 0 10px 30px rgba(255, 122, 168, 0.34);
+      }
+
+      @media (max-width: 440px) {
+        .patisserie-frame {
+          padding: 10px;
+          border-radius: 20px;
+        }
+        .chef-bar {
+          grid-template-columns: 60px minmax(0, 1fr);
+          padding: 6px 8px;
+        }
+        .chef-avatar-wrap,
+        .chef-avatar {
+          width: 60px;
+          height: 60px;
+        }
+        .chef-quote {
+          font-size: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="arcade-shell">
+      <header class="arcade-topbar">
+        <div class="arcade-left">
+          <a class="back-pill" href="../../index.html#arcade">← 星卜卜宇宙</a>
+          <div class="game-badge">
+            <img src="../../assets/art/species_v2/nbb-17-berry.webp" alt="草莓奶油卜卜" />
+            <span>17 草莓奶油卜卜 · 星光蛋糕屋</span>
+          </div>
+        </div>
+        <div class="arcade-right">
+          <nav class="arcade-switcher" aria-label="切换星卜卜小游戏">
+            <a href="../astro-hop/index.html">01 星轨跃迁</a>
+            <a class="is-current" href="index.html">17 星光蛋糕屋</a>
+            <a href="../vinyl-beat/index.html">42 星光打碟</a>
+          </nav>
+          <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true">音效 开</button>
+          <a class="icon-btn" href="../index.html">游乐场</a>
+        </div>
+      </header>
+
+      <main class="patisserie-main">
+        <div class="patisserie-frame">
+          <section class="chef-bar" aria-label="草莓奶油卜卜烘焙台">
+            <div class="chef-avatar-wrap">
+              <img class="chef-avatar" id="chefAvatar" src="../../assets/art/species_v2/nbb-17-berry.webp" alt="草莓奶油卜卜" />
+            </div>
+            <div class="chef-meta">
+              <div class="chef-title-row">
+                <span class="stage-tag" id="stageTag">第 1 桌 · 蜜糖烘焙街</span>
+                <button class="mini-action-btn" id="hintBtn" type="button">✦ 提示一步</button>
+              </div>
+              <p class="chef-quote" id="chefQuote">“刚裱好最后一道奶油花边！甜度百分百，不许说不好吃哦！”</p>
+            </div>
+          </section>
+
+          <section class="hud-row" aria-label="游戏数据">
+            <div class="stat-chip"><span>SCORE</span><strong id="scoreVal">0</strong></div>
+            <div class="stat-chip"><span>BEST</span><strong id="bestVal">0</strong></div>
+            <div class="stat-chip is-moves" id="movesChip"><span>MOVES</span><strong id="movesVal">24</strong></div>
+            <div class="stat-chip"><span>ORDERS</span><strong id="ordersVal">0</strong></div>
+          </section>
+
+          <section class="order-strip" aria-label="当前甜品订单">
+            <span class="order-label">✦ 烘焙订单 (+6步)</span>
+            <div class="order-goals" id="orderGoals"></div>
+          </section>
+
+          <div class="board-wrap">
+            <canvas id="boardCanvas" aria-label="星光蛋糕屋 7x7 甜品三消棋盘"></canvas>
+            <div class="board-toast" id="boardToast">SWEET COMBO ×2 ✦</div>
+          </div>
+
+          <div class="board-footer">
+            <span>滑动或点选两枚相邻甜品交换消除</span>
+            <button class="mini-action-btn" id="restartMiniBtn" type="button">重开本局 ↻</button>
+          </div>
+
+          <section class="overlay" id="startOverlay" aria-label="开始营业">
+            <img class="overlay-mascot" src="../../assets/art/species_v2/nbb-17-berry.webp" alt="草莓奶油卜卜" />
+            <p class="overlay-kicker">NBB-17 · BERRY SWEET MATCH</p>
+            <h1>星光蛋糕屋</h1>
+            <p class="overlay-quote">“刚裱好最后一道奶油花边！帮我完成客人的甜品订单，每完成一桌都会奖励 +6 步哦！”</p>
+            <div class="legend-grid">
+              <div class="legend-item"><b>🍓 3连甜品</b>完成订单攒分</div>
+              <div class="legend-item"><b>🧁 4连奶油炮</b>整行/整列清屏</div>
+              <div class="legend-item"><b>🎂 5连星核蛋糕</b>消除全盘同款</div>
+            </div>
+            <div class="overlay-actions">
+              <button class="primary-btn" id="startBtn" type="button">开始营业 ✦</button>
+              <a class="ghost-btn" href="../index.html">换一只卜卜</a>
+            </div>
+          </section>
+
+          <section class="overlay" id="overOverlay" hidden aria-label="今日打烊结算">
+            <img class="overlay-mascot" src="../../assets/art/species_v2/nbb-17-berry.webp" alt="草莓奶油卜卜" />
+            <p class="overlay-kicker" id="overKicker">BAKERY SHIFT COMPLETE</p>
+            <h1 id="overTitle">今日蛋糕全部售罄！</h1>
+            <p class="overlay-quote" id="overQuote">奶油香气飘满整条蜜糖烘焙街，明天再来刷新甜度纪录吧！</p>
+            <div class="result-stats">
+              <div class="stat-chip"><span>本局得分</span><strong id="finalScore">0</strong></div>
+              <div class="stat-chip"><span>最高记录</span><strong id="finalBest">0</strong></div>
+              <div class="stat-chip"><span>完成订单</span><strong id="finalOrders">0</strong></div>
+              <div class="stat-chip"><span>最高连消</span><strong id="finalCascade">0</strong></div>
+            </div>
+            <div class="overlay-actions">
+              <button class="primary-btn" id="restartBtn" type="button">再来一局 ↻</button>
+              <a class="ghost-btn" href="../vinyl-beat/index.html">试玩 42 星光打碟 →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const GRID = 7;
+        const KINDS = 6;
+        const STORAGE_KEY = "nebubu_berry_match_best_v1";
+
+        const DESSERTS = [
+          { name: "草莓塔", color: "#ff5c8a", accent: "#ffbfd4", glow: "rgba(255, 92, 138, 0.45)" },
+          { name: "奶油泡芙", color: "#f6c177", accent: "#fff6e5", glow: "rgba(246, 193, 119, 0.42)" },
+          { name: "焦糖布丁", color: "#ffd866", accent: "#9e4b28", glow: "rgba(255, 216, 102, 0.44)" },
+          { name: "抹茶马卡龙", color: "#58d69c", accent: "#d9ffec", glow: "rgba(88, 214, 156, 0.42)" },
+          { name: "蓝莓星饼", color: "#6ba4ff", accent: "#dbeaff", glow: "rgba(107, 164, 255, 0.45)" },
+          { name: "蜜糖华夫", color: "#ff9b6a", accent: "#fff0c4", glow: "rgba(255, 155, 106, 0.42)" },
+        ];
+
+        const CHEF_LINES = {
+          start: "“刚裱好最后一道奶油花边！甜度百分百，不许说不好吃哦！”",
+          combo: [
+            "“哇——奶油连消好丝滑！客人眼睛都亮起来啦！”",
+            "“双重糖霜暴击！这就是星光蛋糕屋的秘密配方！”",
+            "“停不下来啦！整条蜜糖烘焙街都飘满草莓香！”",
+          ],
+          special: "“星光奶油炮出炉！快把它滑出去清屏吧！”",
+          rainbow: "“传说中的星核彩虹蛋糕诞生！随便交换任意甜品都会全盘引爆！”",
+          order: "“叮咚！这桌订单五星好评送达，额外奖励 +6 步！”",
+          low: "“步数不多啦，优先凑齐上方订单就能拿到 +6 步补给哦！”",
+          shuffle: "“桌上的甜品摆满啦，我帮你重新摆一盘！”",
+        };
+
+        const canvas = document.getElementById("boardCanvas");
+        const ctx = canvas.getContext("2d");
+        const scoreVal = document.getElementById("scoreVal");
+        const bestVal = document.getElementById("bestVal");
+        const movesVal = document.getElementById("movesVal");
+        const movesChip = document.getElementById("movesChip");
+        const ordersVal = document.getElementById("ordersVal");
+        const stageTag = document.getElementById("stageTag");
+        const chefQuote = document.getElementById("chefQuote");
+        const chefAvatar = document.getElementById("chefAvatar");
+        const orderGoalsEl = document.getElementById("orderGoals");
+        const boardToast = document.getElementById("boardToast");
+        const startOverlay = document.getElementById("startOverlay");
+        const overOverlay = document.getElementById("overOverlay");
+        const soundBtn = document.getElementById("soundBtn");
+
+        let bestScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
+        bestVal.textContent = String(bestScore);
+
+        // Procedural Web Audio synth (pentatonic marimba chimes)
+        let audioCtx = null;
+        let soundOn = true;
+        const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+        function ensureAudio() {
+          if (!soundOn) return null;
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          return audioCtx;
+        }
+
+        function playChime(freq, dur = 0.14, type = "triangle", vol = 0.14, delay = 0) {
+          const ac = ensureAudio();
+          if (!ac) return;
+          const t0 = ac.currentTime + delay;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+          osc.connect(gain).connect(ac.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.02);
+        }
+
+        function sfxSwap() {
+          playChime(392, 0.07, "sine", 0.09);
+          playChime(523, 0.08, "sine", 0.08, 0.04);
+        }
+
+        function sfxInvalid() {
+          playChime(230, 0.1, "triangle", 0.1);
+          playChime(185, 0.12, "triangle", 0.09, 0.06);
+        }
+
+        function sfxMatch(cascadeIdx, hasSpecial) {
+          const base = PENTATONIC[Math.min(PENTATONIC.length - 1, cascadeIdx)];
+          playChime(base, 0.17, "triangle", 0.15, 0);
+          playChime(base * 1.25, 0.16, "sine", 0.11, 0.04);
+          if (hasSpecial) {
+            playChime(base * 1.5, 0.24, "sine", 0.13, 0.08);
+            playChime(base * 2, 0.28, "triangle", 0.1, 0.12);
+          }
+        }
+
+        function sfxOrderDone() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            playChime(f, 0.24, "triangle", 0.14, idx * 0.065);
+          });
+        }
+
+        soundBtn.addEventListener("click", () => {
+          soundOn = !soundOn;
+          soundBtn.setAttribute("aria-pressed", String(soundOn));
+          soundBtn.textContent = soundOn ? "音效 开" : "音效 关";
+          if (soundOn) playChime(659.25, 0.12, "sine", 0.1);
+        });
+
+        // Sizing
+        let boardPx = 420;
+        let padPx = 10;
+        let cellPx = 56;
+        let dpr = 1;
+
+        function resizeCanvas() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          boardPx = Math.max(260, Math.floor(rect.width));
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(boardPx * dpr);
+          canvas.height = Math.round(boardPx * dpr);
+          padPx = Math.max(8, Math.round(boardPx * 0.025));
+          cellPx = (boardPx - padPx * 2) / GRID;
+        }
+
+        // Vector dessert drawing (reused for both board canvas and order mini icons!)
+        function drawStar4(c, x, y, r, color) {
+          c.save();
+          c.translate(x, y);
+          c.fillStyle = color;
+          c.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.34;
+            const a = (i * Math.PI) / 4;
+            const px = Math.cos(a) * rad;
+            const py = Math.sin(a) * rad;
+            if (i === 0) c.moveTo(px, py);
+            else c.lineTo(px, py);
+          }
+          c.closePath();
+          c.fill();
+          c.restore();
+        }
+
+        function drawDessert(c, kind, special, cx, cy, size, time) {
+          const r = size * 0.37;
+          c.save();
+          c.translate(cx, cy);
+
+          // Rainbow Star-Core Cake overrides base dessert art
+          if (special === "star") {
+            const pulse = 1 + Math.sin(time * 6) * 0.05;
+            c.scale(pulse, pulse);
+            const aura = c.createRadialGradient(0, 0, r * 0.1, 0, 0, r * 1.25);
+            aura.addColorStop(0, "rgba(255, 224, 130, 0.55)");
+            aura.addColorStop(0.55, "rgba(255, 122, 168, 0.25)");
+            aura.addColorStop(1, "rgba(103, 232, 249, 0)");
+            c.fillStyle = aura;
+            c.beginPath();
+            c.arc(0, 0, r * 1.25, 0, Math.PI * 2);
+            c.fill();
+
+            // Layered cake base
+            const tiers = ["#ff7aa8", "#ffe082", "#67e8f9"];
+            tiers.forEach((col, i) => {
+              const y = r * 0.42 - i * r * 0.34;
+              const w = r * (1.02 - i * 0.14);
+              c.fillStyle = col;
+              c.beginPath();
+              c.roundRect(-w, y - r * 0.18, w * 2, r * 0.36, r * 0.16);
+              c.fill();
+            });
+            // Whipped cream top
+            c.fillStyle = "#fff9f4";
+            c.beginPath();
+            c.arc(-r * 0.35, -r * 0.42, r * 0.22, 0, Math.PI * 2);
+            c.arc(0, -r * 0.52, r * 0.27, 0, Math.PI * 2);
+            c.arc(r * 0.35, -r * 0.42, r * 0.22, 0, Math.PI * 2);
+            c.fill();
+
+            c.rotate(time * 1.6);
+            drawStar4(c, 0, -r * 0.05, r * 0.56, "#ffffff");
+            drawStar4(c, 0, -r * 0.05, r * 0.34, "#ffe082");
+            c.restore();
+            return;
+          }
+
+          // Subtle cushion glow behind tile
+          const info = DESSERTS[kind];
+          const bgGlow = c.createRadialGradient(0, r * 0.1, 1, 0, r * 0.1, r * 1.15);
+          bgGlow.addColorStop(0, info.glow);
+          bgGlow.addColorStop(1, "rgba(0,0,0,0)");
+          c.fillStyle = bgGlow;
+          c.beginPath();
+          c.arc(0, r * 0.1, r * 1.15, 0, Math.PI * 2);
+          c.fill();
+
+          if (kind === 0) {
+            // Strawberry Tart
+            c.fillStyle = "#e09a5b";
+            c.beginPath();
+            c.moveTo(-r * 0.85, r * 0.16);
+            c.lineTo(r * 0.85, r * 0.16);
+            c.lineTo(r * 0.62, r * 0.78);
+            c.lineTo(-r * 0.62, r * 0.78);
+            c.closePath();
+            c.fill();
+
+            // Whipped cream fringe
+            c.fillStyle = "#fff6f0";
+            for (let i = -2; i <= 2; i++) {
+              c.beginPath();
+              c.arc(i * r * 0.32, r * 0.15, r * 0.24, 0, Math.PI * 2);
+              c.fill();
+            }
+
+            // Glossy strawberry dome
+            const g = c.createLinearGradient(-r * 0.5, -r * 0.8, r * 0.6, r * 0.3);
+            g.addColorStop(0, "#ff7aa8");
+            g.addColorStop(0.55, "#ff3c73");
+            g.addColorStop(1, "#c81d52");
+            c.fillStyle = g;
+            c.beginPath();
+            c.moveTo(0, -r * 0.88);
+            c.bezierCurveTo(r * 0.82, -r * 0.62, r * 0.74, r * 0.22, 0, r * 0.25);
+            c.bezierCurveTo(-r * 0.74, r * 0.22, -r * 0.82, -r * 0.62, 0, -r * 0.88);
+            c.fill();
+
+            // Seeds & leaf crown
+            c.fillStyle = "#ffe599";
+            [[-0.25, -0.25], [0.22, -0.2], [0, 0.02], [-0.18, 0.04], [0.24, 0.03]].forEach(([sx, sy]) => {
+              c.beginPath();
+              c.ellipse(sx * r, sy * r, r * 0.055, r * 0.085, 0.2, 0, Math.PI * 2);
+              c.fill();
+            });
+            c.fillStyle = "#5ee09b";
+            c.beginPath();
+            c.ellipse(-r * 0.2, -r * 0.78, r * 0.24, r * 0.1, -0.4, 0, Math.PI * 2);
+            c.ellipse(r * 0.2, -r * 0.78, r * 0.24, r * 0.1, 0.4, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = "rgba(255,255,255,0.48)";
+            c.beginPath();
+            c.ellipse(-r * 0.24, -r * 0.42, r * 0.14, r * 0.24, 0.3, 0, Math.PI * 2);
+            c.fill();
+          } else if (kind === 1) {
+            // Cream Puff
+            const g = c.createRadialGradient(-r * 0.25, -r * 0.3, r * 0.1, 0, 0, r * 1.05);
+            g.addColorStop(0, "#ffe4b5");
+            g.addColorStop(0.65, "#ebb068");
+            g.addColorStop(1, "#b87433");
+            c.fillStyle = g;
+            c.beginPath();
+            c.ellipse(0, r * 0.12, r * 0.9, r * 0.68, 0, 0, Math.PI * 2);
+            c.fill();
+
+            // Cream seam
+            c.fillStyle = "#fff9f0";
+            for (let i = -2; i <= 2; i++) {
+              c.beginPath();
+              c.arc(i * r * 0.33, r * 0.06, r * 0.24, 0, Math.PI * 2);
+              c.fill();
+            }
+            // Top pastry lid
+            c.fillStyle = g;
+            c.beginPath();
+            c.ellipse(0, -r * 0.18, r * 0.84, r * 0.52, 0, Math.PI, Math.PI * 2);
+            c.fill();
+            // Powdered sugar swirl
+            c.strokeStyle = "rgba(255, 255, 255, 0.78)";
+            c.lineWidth = Math.max(1.5, r * 0.11);
+            c.lineCap = "round";
+            c.beginPath();
+            c.arc(0, -r * 0.34, r * 0.32, Math.PI * 1.15, Math.PI * 1.85);
+            c.stroke();
+            drawStar4(c, 0, -r * 0.54, r * 0.24, "#fff6dc");
+          } else if (kind === 2) {
+            // Caramel Pudding
+            const g = c.createLinearGradient(0, -r * 0.7, 0, r * 0.8);
+            g.addColorStop(0, "#fff2a6");
+            g.addColorStop(0.6, "#ffd257");
+            g.addColorStop(1, "#e6a32e");
+            c.fillStyle = g;
+            c.beginPath();
+            c.moveTo(-r * 0.86, r * 0.68);
+            c.quadraticCurveTo(-r * 0.76, -r * 0.66, 0, -r * 0.72);
+            c.quadraticCurveTo(r * 0.76, -r * 0.66, r * 0.86, r * 0.68);
+            c.closePath();
+            c.fill();
+
+            // Glossy caramel sauce hat
+            c.fillStyle = "#8a381c";
+            c.beginPath();
+            c.moveTo(-r * 0.62, -r * 0.24);
+            c.quadraticCurveTo(-r * 0.52, -r * 0.76, 0, -r * 0.76);
+            c.quadraticCurveTo(r * 0.52, -r * 0.76, r * 0.62, -r * 0.24);
+            c.quadraticCurveTo(r * 0.36, -r * 0.02, r * 0.18, -r * 0.25);
+            c.quadraticCurveTo(0, -r * 0.04, -r * 0.22, -r * 0.26);
+            c.quadraticCurveTo(-r * 0.42, -r * 0.08, -r * 0.62, -r * 0.24);
+            c.fill();
+
+            // Specular & cherry
+            c.fillStyle = "#ff4f79";
+            c.beginPath();
+            c.arc(0, -r * 0.74, r * 0.2, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = "rgba(255,255,255,0.65)";
+            c.beginPath();
+            c.arc(-r * 0.06, -r * 0.8, r * 0.06, 0, Math.PI * 2);
+            c.fill();
+            // Dish plate
+            c.fillStyle = "rgba(255, 245, 232, 0.85)";
+            c.beginPath();
+            c.ellipse(0, r * 0.72, r * 0.96, r * 0.16, 0, 0, Math.PI * 2);
+            c.fill();
+          } else if (kind === 3) {
+            // Matcha Macaron
+            const gTop = c.createLinearGradient(0, -r * 0.75, 0, 0);
+            gTop.addColorStop(0, "#8ff2c0");
+            gTop.addColorStop(1, "#35b47a");
+            c.fillStyle = gTop;
+            c.beginPath();
+            c.roundRect(-r * 0.9, -r * 0.66, r * 1.8, r * 0.58, [r * 0.48, r * 0.48, r * 0.16, r * 0.16]);
+            c.fill();
+
+            // Cream layer
+            c.fillStyle = "#f7fff9";
+            c.beginPath();
+            c.roundRect(-r * 0.84, -r * 0.12, r * 1.68, r * 0.34, r * 0.18);
+            c.fill();
+
+            // Bottom shell
+            c.fillStyle = "#2b9e69";
+            c.beginPath();
+            c.roundRect(-r * 0.88, r * 0.18, r * 1.76, r * 0.46, [r * 0.14, r * 0.14, r * 0.44, r * 0.44]);
+            c.fill();
+
+            // Highlight
+            c.fillStyle = "rgba(255,255,255,0.5)";
+            c.beginPath();
+            c.ellipse(-r * 0.32, -r * 0.44, r * 0.3, r * 0.1, -0.15, 0, Math.PI * 2);
+            c.fill();
+            drawStar4(c, r * 0.36, -r * 0.36, r * 0.18, "#e6fff3");
+          } else if (kind === 4) {
+            // Blueberry Star Cookie
+            const g = c.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.1, 0, 0, r * 1.05);
+            g.addColorStop(0, "#a8cdff");
+            g.addColorStop(0.55, "#598ef7");
+            g.addColorStop(1, "#2f53b5");
+            c.fillStyle = g;
+            c.beginPath();
+            for (let i = 0; i < 10; i++) {
+              const rad = i % 2 === 0 ? r * 0.98 : r * 0.56;
+              const a = -Math.PI / 2 + (i * Math.PI) / 5;
+              const px = Math.cos(a) * rad;
+              const py = Math.sin(a) * rad;
+              if (i === 0) c.moveTo(px, py);
+              else c.lineTo(px, py);
+            }
+            c.closePath();
+            c.fill();
+
+            // Lilac icing inner star
+            c.strokeStyle = "rgba(232, 244, 255, 0.86)";
+            c.lineWidth = Math.max(1.5, r * 0.12);
+            c.stroke();
+            drawStar4(c, 0, 0, r * 0.42, "#ffffff");
+          } else {
+            // Honey Waffle
+            const g = c.createLinearGradient(-r, -r, r, r);
+            g.addColorStop(0, "#ffc288");
+            g.addColorStop(0.55, "#f0894a");
+            g.addColorStop(1, "#c95b26");
+            c.fillStyle = g;
+            c.beginPath();
+            c.roundRect(-r * 0.82, -r * 0.82, r * 1.64, r * 1.64, r * 0.38);
+            c.fill();
+
+            // Waffle pockets
+            c.fillStyle = "rgba(122, 43, 12, 0.34)";
+            const gap = r * 0.44;
+            for (let gx = -1; gx <= 1; gx++) {
+              for (let gy = -1; gy <= 1; gy++) {
+                c.beginPath();
+                c.roundRect(gx * gap - r * 0.13, gy * gap - r * 0.13, r * 0.26, r * 0.26, r * 0.06);
+                c.fill();
+              }
+            }
+            // Melting butter + honey shine
+            c.fillStyle = "#fff1a8";
+            c.beginPath();
+            c.roundRect(-r * 0.28, -r * 0.28, r * 0.56, r * 0.56, r * 0.14);
+            c.fill();
+            c.fillStyle = "rgba(255,255,255,0.65)";
+            c.beginPath();
+            c.arc(-r * 0.08, -r * 0.08, r * 0.09, 0, Math.PI * 2);
+            c.fill();
+          }
+
+          // Special Stripe Blaster overlay (Cream Frosting Ribbon + Arrows)
+          if (special === "row" || special === "col") {
+            const pulse = 0.72 + Math.sin(time * 7) * 0.25;
+            c.save();
+            if (special === "col") c.rotate(Math.PI / 2);
+            c.strokeStyle = `rgba(255, 255, 255, ${pulse})`;
+            c.lineWidth = Math.max(2.2, r * 0.22);
+            c.lineCap = "round";
+            c.beginPath();
+            c.moveTo(-r * 0.96, 0);
+            c.lineTo(r * 0.96, 0);
+            c.stroke();
+
+            c.fillStyle = "#ffe082";
+            // Left & right chevrons
+            [-1, 1].forEach((dir) => {
+              c.beginPath();
+              c.moveTo(dir * r * 1.08, 0);
+              c.lineTo(dir * r * 0.72, -r * 0.32);
+              c.lineTo(dir * r * 0.72, r * 0.32);
+              c.closePath();
+              c.fill();
+            });
+            c.restore();
+          }
+
+          c.restore();
+        }
+
+        // Game state
+        let grid = [];
+        let nextTileId = 1;
+        let state = "title"; // title | idle | swapping | reverting | resolving | falling | over
+        let score = 0;
+        let moves = 24;
+        let ordersDone = 0;
+        let stage = 1;
+        let maxCascade = 0;
+        let currentCascade = 0;
+        let orderGoals = []; // [{ kind, target, count }]
+
+        let selected = null; // { r, c }
+        let pointerDownCell = null;
+        let pointerStartPos = null;
+        let activeSwap = null; // { a, b, t, dur, revert }
+        let hintPair = null; // [{r,c}, {r,c}]
+        let idleTime = 0;
+
+        let particles = [];
+        let beams = []; // { type: 'row'|'col'|'bolt', ... }
+        let floatTexts = [];
+        let toastTimer = null;
+
+        function setChefSpeech(text, bounce = false) {
+          chefQuote.textContent = text;
+          if (bounce) {
+            chefAvatar.classList.remove("is-happy");
+            void chefAvatar.offsetWidth;
+            chefAvatar.classList.add("is-happy");
+          }
+        }
+
+        function showToast(text) {
+          boardToast.textContent = text;
+          boardToast.classList.add("is-show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => boardToast.classList.remove("is-show"), 1150);
+        }
+
+        function makeTile(kind, r, c, special = null, startY = r) {
+          return {
+            id: nextTileId++,
+            kind,
+            special,
+            r,
+            c,
+            x: c,
+            y: startY,
+            scale: 1,
+            alpha: 1,
+          };
+        }
+
+        function createOrderForStage(stageNum) {
+          const indices = [0, 1, 2, 3, 4, 5];
+          // Fisher-Yates pick 2 distinct dessert kinds (3 on stage >= 4)
+          for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indices[i], indices[j]] = [indices[j], indices[i]];
+          }
+          const goalCount = stageNum >= 4 ? 3 : 2;
+          const baseQty = Math.min(18, 7 + stageNum * 2);
+          orderGoals = indices.slice(0, goalCount).map((kind, i) => ({
+            kind,
+            target: baseQty + (i === 0 ? 1 : 0),
+            count: 0,
+          }));
+          stageTag.textContent = `第 ${stageNum} 桌 · 蜜糖烘焙街`;
+          renderOrderUI();
+        }
+
+        function renderOrderUI(bumpedKind = -1) {
+          orderGoalsEl.innerHTML = "";
+          orderGoals.forEach((g) => {
+            const pill = document.createElement("div");
+            const done = g.count >= g.target;
+            pill.className = "goal-pill" + (done ? " is-done" : "") + (g.kind === bumpedKind ? " is-bump" : "");
+            const mini = document.createElement("canvas");
+            mini.width = 48;
+            mini.height = 48;
+            const mctx = mini.getContext("2d");
+            drawDessert(mctx, g.kind, null, 24, 24, 44, 0);
+            pill.appendChild(mini);
+            const txt = document.createElement("span");
+            txt.textContent = done ? "✓ 完成" : `${g.count}/${g.target}`;
+            pill.appendChild(txt);
+            orderGoalsEl.appendChild(pill);
+          });
+        }
+
+        function updateHUD() {
+          scoreVal.textContent = String(score);
+          if (score > bestScore) {
+            bestScore = score;
+            localStorage.setItem(STORAGE_KEY, String(bestScore));
+          }
+          bestVal.textContent = String(bestScore);
+          movesVal.textContent = String(Math.max(0, moves));
+          ordersVal.textContent = String(ordersDone);
+          movesChip.classList.toggle("is-low", moves > 0 && moves <= 5);
+        }
+
+        function createsInitialMatch(board, r, c, kind) {
+          if (c >= 2 && board[r][c - 1]?.kind === kind && board[r][c - 2]?.kind === kind) return true;
+          if (r >= 2 && board[r - 1][c]?.kind === kind && board[r - 2][c]?.kind === kind) return true;
+          return false;
+        }
+
+        function buildBoard() {
+          for (let attempt = 0; attempt < 40; attempt++) {
+            const b = Array.from({ length: GRID }, () => Array(GRID).fill(null));
+            for (let r = 0; r < GRID; r++) {
+              for (let c = 0; c < GRID; c++) {
+                let kind = Math.floor(Math.random() * KINDS);
+                let tries = 0;
+                while (createsInitialMatch(b, r, c, kind) && tries < 12) {
+                  kind = (kind + 1) % KINDS;
+                  tries++;
+                }
+                b[r][c] = makeTile(kind, r, c, null, r - GRID * 0.45 - Math.random() * 1.4);
+              }
+            }
+            grid = b;
+            if (findValidMove()) return;
+          }
+        }
+
+        function findMatchesOn(board) {
+          const runs = [];
+          // Horizontal runs
+          for (let r = 0; r < GRID; r++) {
+            let c = 0;
+            while (c < GRID) {
+              const t = board[r][c];
+              if (!t || t.special === "star") {
+                c++;
+                continue;
+              }
+              let end = c + 1;
+              while (end < GRID && board[r][end] && board[r][end].special !== "star" && board[r][end].kind === t.kind) {
+                end++;
+              }
+              if (end - c >= 3) {
+                const cells = [];
+                for (let x = c; x < end; x++) cells.push({ r, c: x });
+                runs.push({ dir: "h", kind: t.kind, cells });
+              }
+              c = end;
+            }
+          }
+          // Vertical runs
+          for (let c = 0; c < GRID; c++) {
+            let r = 0;
+            while (r < GRID) {
+              const t = board[r][c];
+              if (!t || t.special === "star") {
+                r++;
+                continue;
+              }
+              let end = r + 1;
+              while (end < GRID && board[end][c] && board[end][c].special !== "star" && board[end][c].kind === t.kind) {
+                end++;
+              }
+              if (end - r >= 3) {
+                const cells = [];
+                for (let y = r; y < end; y++) cells.push({ r: y, c });
+                runs.push({ dir: "v", kind: t.kind, cells });
+              }
+              r = end;
+            }
+          }
+          return runs;
+        }
+
+        function findValidMove() {
+          // Any rainbow star cake next to any tile is a valid move!
+          for (let r = 0; r < GRID; r++) {
+            for (let c = 0; c < GRID; c++) {
+              const t = grid[r][c];
+              if (!t) continue;
+              if (c + 1 < GRID && grid[r][c + 1]) {
+                const n = grid[r][c + 1];
+                if (t.special === "star" || n.special === "star" || (t.special && n.special)) {
+                  return [{ r, c }, { r, c: c + 1 }];
+                }
+                grid[r][c] = n;
+                grid[r][c + 1] = t;
+                const ok = findMatchesOn(grid).length > 0;
+                grid[r][c] = t;
+                grid[r][c + 1] = n;
+                if (ok) return [{ r, c }, { r, c: c + 1 }];
+              }
+              if (r + 1 < GRID && grid[r + 1][c]) {
+                const n = grid[r + 1][c];
+                if (t.special === "star" || n.special === "star" || (t.special && n.special)) {
+                  return [{ r, c }, { r: r + 1, c }];
+                }
+                grid[r][c] = n;
+                grid[r + 1][c] = t;
+                const ok = findMatchesOn(grid).length > 0;
+                grid[r][c] = t;
+                grid[r + 1][c] = n;
+                if (ok) return [{ r, c }, { r: r + 1, c }];
+              }
+            }
+          }
+          return null;
+        }
+
+        function reshuffleBoard() {
+          const normalTiles = [];
+          for (let r = 0; r < GRID; r++) {
+            for (let c = 0; c < GRID; c++) {
+              if (grid[r][c] && !grid[r][c].special) normalTiles.push(grid[r][c]);
+            }
+          }
+          for (let attempt = 0; attempt < 25; attempt++) {
+            for (let i = normalTiles.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              const tmpKind = normalTiles[i].kind;
+              normalTiles[i].kind = normalTiles[j].kind;
+              normalTiles[j].kind = tmpKind;
+            }
+            if (findMatchesOn(grid).length === 0 && findValidMove()) {
+              showToast("重新摆盘 ✦");
+              setChefSpeech(CHEF_LINES.shuffle, true);
+              return;
+            }
+          }
+          // Fallback: guarantee one horizontal matchable pair
+          if (grid[3][1] && grid[3][2] && grid[2][3]) {
+            const k = grid[3][1].kind;
+            grid[3][2].kind = k;
+            grid[2][3].kind = k;
+          }
+          showToast("重新摆盘 ✦");
+        }
+
+        function cellCenter(c, r) {
+          return {
+            x: padPx + (c + 0.5) * cellPx,
+            y: padPx + (r + 0.5) * cellPx,
+          };
+        }
+
+        function spawnParticles(c, r, color, count = 10) {
+          const p = cellCenter(c, r);
+          for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 45 + Math.random() * 140;
+            particles.push({
+              x: p.x,
+              y: p.y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 26,
+              size: 2.5 + Math.random() * 4.5,
+              color: i % 3 === 0 ? "#ffffff" : color,
+              life: 0,
+              maxLife: 0.36 + Math.random() * 0.28,
+            });
+          }
+        }
+
+        function spawnFloatText(c, r, text, color = "#ffe082") {
+          const p = cellCenter(c, r);
+          floatTexts.push({ x: p.x, y: p.y, text, color, life: 0, maxLife: 0.8 });
+        }
+
+        function spawnBeam(kind, indexOrFrom, toPos = null, color = "#ff99bf") {
+          beams.push({ kind, indexOrFrom, toPos, color, life: 0, maxLife: 0.34 });
+        }
+
+        function startSwap(a, b) {
+          if (state !== "idle") return;
+          const dr = Math.abs(a.r - b.r);
+          const dc = Math.abs(a.c - b.c);
+          if (dr + dc !== 1) return;
+
+          selected = null;
+          hintPair = null;
+          idleTime = 0;
+
+          const tileA = grid[a.r][a.c];
+          const tileB = grid[b.r][b.c];
+          if (!tileA || !tileB) return;
+
+          sfxSwap();
+          grid[a.r][a.c] = tileB;
+          grid[b.r][b.c] = tileA;
+          tileB.r = a.r;
+          tileB.c = a.c;
+          tileA.r = b.r;
+          tileA.c = b.c;
+
+          // Check if special combo or normal match
+          const isSpecialCombo =
+            tileA.special === "star" ||
+            tileB.special === "star" ||
+            (tileA.special && tileB.special);
+          const runs = findMatchesOn(grid);
+          const valid = isSpecialCombo || runs.length > 0;
+
+          activeSwap = {
+            a,
+            b,
+            tileA,
+            tileB,
+            t: 0,
+            dur: 0.16,
+            valid,
+            isSpecialCombo,
+          };
+          state = "swapping";
+        }
+
+        function executeSpecialCombo(tileA, tileB) {
+          const clearSet = new Set();
+          const keyOf = (r, c) => `${r},${c}`;
+          const queue = [];
+
+          const mark = (r, c) => {
+            if (r < 0 || r >= GRID || c < 0 || c >= GRID || !grid[r][c]) return;
+            const k = keyOf(r, c);
+            if (!clearSet.has(k)) {
+              clearSet.add(k);
+              queue.push({ r, c });
+            }
+          };
+
+          if (tileA.special === "star" && tileB.special === "star") {
+            // Double rainbow cake clears entire board!
+            for (let r = 0; r < GRID; r++) {
+              for (let c = 0; c < GRID; c++) mark(r, c);
+            }
+            showToast("双星核甜品雨 · 全盘清屏 ✦");
+            setChefSpeech("“双星核彩虹蛋糕大爆发！全店甜品瞬间一扫而空！”", true);
+          } else if (tileA.special === "star" || tileB.special === "star") {
+            const starTile = tileA.special === "star" ? tileA : tileB;
+            const otherTile = starTile === tileA ? tileB : tileA;
+            const targetKind = otherTile.kind;
+            mark(starTile.r, starTile.c);
+            mark(otherTile.r, otherTile.c);
+            const fromPos = cellCenter(starTile.c, starTile.r);
+            for (let r = 0; r < GRID; r++) {
+              for (let c = 0; c < GRID; c++) {
+                const t = grid[r][c];
+                if (t && t.kind === targetKind) {
+                  if (otherTile.special === "row" || otherTile.special === "col") {
+                    t.special = Math.random() < 0.5 ? "row" : "col";
+                  }
+                  spawnBeam("bolt", fromPos, cellCenter(c, r), DESSERTS[targetKind].color);
+                  mark(r, c);
+                }
+              }
+            }
+            showToast(`星核消除 · 全盘${DESSERTS[targetKind].name} ✦`);
+            setChefSpeech(CHEF_LINES.combo[1], true);
+          } else {
+            // Two stripe blasters → Cross Blast!
+            const cr = tileA.r;
+            const cc = tileA.c;
+            spawnBeam("row", cr, null, "#ffe082");
+            spawnBeam("col", cc, null, "#ff99bf");
+            for (let x = 0; x < GRID; x++) mark(cr, x);
+            for (let y = 0; y < GRID; y++) mark(y, cc);
+            showToast("十字奶油花边炮 ✦");
+            setChefSpeech(CHEF_LINES.special, true);
+          }
+
+          expandChainDetonations(clearSet, queue);
+          commitClear(clearSet, []);
+        }
+
+        function expandChainDetonations(clearSet, queue) {
+          const keyOf = (r, c) => `${r},${c}`;
+          const processedSpecials = new Set();
+
+          while (queue.length > 0) {
+            const { r, c } = queue.shift();
+            const k = keyOf(r, c);
+            if (processedSpecials.has(k)) continue;
+            processedSpecials.add(k);
+
+            const t = grid[r][c];
+            if (!t || !t.special) continue;
+
+            if (t.special === "row") {
+              spawnBeam("row", r, null, DESSERTS[t.kind].color);
+              for (let x = 0; x < GRID; x++) {
+                const nk = keyOf(r, x);
+                if (grid[r][x] && !clearSet.has(nk)) {
+                  clearSet.add(nk);
+                  queue.push({ r, c: x });
+                }
+              }
+            } else if (t.special === "col") {
+              spawnBeam("col", c, null, DESSERTS[t.kind].color);
+              for (let y = 0; y < GRID; y++) {
+                const nk = keyOf(y, c);
+                if (grid[y][c] && !clearSet.has(nk)) {
+                  clearSet.add(nk);
+                  queue.push({ r: y, c });
+                }
+              }
+            } else if (t.special === "star") {
+              // Triggered by a beam → blast most numerous dessert kind
+              const counts = new Array(KINDS).fill(0);
+              for (let ry = 0; ry < GRID; ry++) {
+                for (let cx = 0; cx < GRID; cx++) {
+                  if (grid[ry][cx] && !grid[ry][cx].special) counts[grid[ry][cx].kind]++;
+                }
+              }
+              const bestKind = counts.indexOf(Math.max(...counts));
+              const fromPos = cellCenter(c, r);
+              for (let ry = 0; ry < GRID; ry++) {
+                for (let cx = 0; cx < GRID; cx++) {
+                  const nk = keyOf(ry, cx);
+                  if (grid[ry][cx] && grid[ry][cx].kind === bestKind && !clearSet.has(nk)) {
+                    spawnBeam("bolt", fromPos, cellCenter(cx, ry), DESSERTS[bestKind].color);
+                    clearSet.add(nk);
+                    queue.push({ r: ry, c: cx });
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        function resolveMatches(swapHintCells = []) {
+          const runs = findMatchesOn(grid);
+          if (runs.length === 0) {
+            finishCascade();
+            return;
+          }
+
+          currentCascade++;
+          if (currentCascade > maxCascade) maxCascade = currentCascade;
+
+          // Group intersecting runs of same kind into clusters so L/T shapes spawn Star-Core Rainbow Cake
+          const visitedRun = new Array(runs.length).fill(false);
+          const clusters = [];
+          const runCellSet = runs.map((run) => new Set(run.cells.map((p) => `${p.r},${p.c}`)));
+
+          for (let i = 0; i < runs.length; i++) {
+            if (visitedRun[i]) continue;
+            visitedRun[i] = true;
+            const clusterRuns = [runs[i]];
+            const cellMap = new Map();
+            runs[i].cells.forEach((p) => cellMap.set(`${p.r},${p.c}`, p));
+
+            let changed = true;
+            while (changed) {
+              changed = false;
+              for (let j = 0; j < runs.length; j++) {
+                if (visitedRun[j] || runs[j].kind !== runs[i].kind) continue;
+                const overlaps = runs[j].cells.some((p) => cellMap.has(`${p.r},${p.c}`));
+                if (overlaps) {
+                  visitedRun[j] = true;
+                  clusterRuns.push(runs[j]);
+                  runs[j].cells.forEach((p) => cellMap.set(`${p.r},${p.c}`, p));
+                  changed = true;
+                }
+              }
+            }
+            clusters.push({
+              kind: runs[i].kind,
+              runs: clusterRuns,
+              cells: Array.from(cellMap.values()),
+            });
+          }
+
+          const clearSet = new Set();
+          const queue = [];
+          const spawns = []; // { r, c, kind, special }
+
+          clusters.forEach((cl) => {
+            const hasH = cl.runs.some((r) => r.dir === "h");
+            const hasV = cl.runs.some((r) => r.dir === "v");
+            const maxRun = Math.max(...cl.runs.map((r) => r.cells.length));
+
+            let spawnSpecial = null;
+            if (maxRun >= 5 || (hasH && hasV)) {
+              spawnSpecial = "star";
+            } else if (maxRun === 4) {
+              spawnSpecial = cl.runs[0].dir === "h" ? "col" : "row";
+            }
+
+            // Pick pivot cell (prefer one of the swapped tiles)
+            let pivot = cl.cells[Math.floor(cl.cells.length / 2)];
+            for (const sc of swapHintCells) {
+              if (cl.cells.some((p) => p.r === sc.r && p.c === sc.c)) {
+                pivot = sc;
+                break;
+              }
+            }
+
+            if (spawnSpecial) {
+              spawns.push({ r: pivot.r, c: pivot.c, kind: cl.kind, special: spawnSpecial });
+            }
+
+            cl.cells.forEach((p) => {
+              const k = `${p.r},${p.c}`;
+              if (!clearSet.has(k)) {
+                clearSet.add(k);
+                queue.push(p);
+              }
+            });
+          });
+
+          expandChainDetonations(clearSet, queue);
+          commitClear(clearSet, spawns);
+        }
+
+        function commitClear(clearSet, spawns) {
+          const spawnMap = new Map(spawns.map((s) => [`${s.r},${s.c}`, s]));
+          let clearedCount = 0;
+          let sumR = 0;
+          let sumC = 0;
+          let bumpedKind = -1;
+
+          clearSet.forEach((key) => {
+            const [r, c] = key.split(",").map(Number);
+            const t = grid[r][c];
+            if (!t) return;
+            clearedCount++;
+            sumR += r;
+            sumC += c;
+            spawnParticles(c, r, DESSERTS[t.kind].color, t.special ? 16 : 9);
+
+            // Track order progress
+            for (const goal of orderGoals) {
+              if (goal.kind === t.kind && goal.count < goal.target) {
+                goal.count++;
+                bumpedKind = t.kind;
+              }
+            }
+            grid[r][c] = null;
+          });
+
+          // Place newly forged special tiles
+          let forgedStar = false;
+          let forgedStripe = false;
+          spawnMap.forEach((sp) => {
+            grid[sp.r][sp.c] = makeTile(sp.kind, sp.r, sp.c, sp.special, sp.r);
+            grid[sp.r][sp.c].scale = 0.2;
+            if (sp.special === "star") forgedStar = true;
+            else forgedStripe = true;
+          });
+
+          const mult = Math.min(5, currentCascade);
+          const pts = clearedCount * 35 * mult + (spawns.length * 120);
+          score += pts;
+
+          if (clearedCount > 0) {
+            const avgR = sumR / clearedCount;
+            const avgC = sumC / clearedCount;
+            spawnFloatText(avgC, avgR, `+${pts}`, mult >= 2 ? "#ff99bf" : "#ffe082");
+          }
+
+          sfxMatch(currentCascade - 1, forgedStar || forgedStripe || clearedCount >= 6);
+
+          if (forgedStar) {
+            showToast("🎂 星核彩虹蛋糕出炉 ✦");
+            setChefSpeech(CHEF_LINES.rainbow, true);
+          } else if (forgedStripe) {
+            showToast("🧁 奶油花边炮生成 ✦");
+            setChefSpeech(CHEF_LINES.special, true);
+          } else if (currentCascade >= 2) {
+            showToast(`SWEET CASCADE ×${currentCascade} ✦`);
+            setChefSpeech(CHEF_LINES.combo[(currentCascade - 2) % CHEF_LINES.combo.length], true);
+          }
+
+          renderOrderUI(bumpedKind);
+          checkOrderComplete();
+          updateHUD();
+          collapseAndRefill();
+        }
+
+        function checkOrderComplete() {
+          if (orderGoals.length === 0) return;
+          const allDone = orderGoals.every((g) => g.count >= g.target);
+          if (!allDone) return;
+
+          ordersDone++;
+          const bonusPts = 320 * stage;
+          score += bonusPts;
+          moves = Math.min(35, moves + 6);
+          stage++;
+          sfxOrderDone();
+          showToast(`第 ${stage - 1} 桌完成！+6 步 & +${bonusPts}`);
+          setChefSpeech(CHEF_LINES.order, true);
+
+          // Celebratory sparkle across top of board
+          for (let c = 0; c < GRID; c++) {
+            spawnParticles(c, 0, "#ffe082", 6);
+          }
+          createOrderForStage(stage);
+          updateHUD();
+        }
+
+        function collapseAndRefill() {
+          for (let c = 0; c < GRID; c++) {
+            let writeRow = GRID - 1;
+            for (let r = GRID - 1; r >= 0; r--) {
+              if (grid[r][c]) {
+                const t = grid[r][c];
+                grid[r][c] = null;
+                grid[writeRow][c] = t;
+                t.r = writeRow;
+                t.c = c;
+                writeRow--;
+              }
+            }
+            let spawnOffset = 1;
+            for (let r = writeRow; r >= 0; r--) {
+              const kind = Math.floor(Math.random() * KINDS);
+              grid[r][c] = makeTile(kind, r, c, null, -spawnOffset * 1.08);
+              spawnOffset++;
+            }
+          }
+          state = "falling";
+        }
+
+        function finishCascade() {
+          currentCascade = 0;
+          if (moves <= 0) {
+            triggerGameOver();
+            return;
+          }
+          if (moves <= 5) {
+            setChefSpeech(CHEF_LINES.low, false);
+          }
+          if (!findValidMove()) {
+            reshuffleBoard();
+          }
+          state = "idle";
+          idleTime = 0;
+        }
+
+        function triggerGameOver() {
+          state = "over";
+          updateHUD();
+          document.getElementById("finalScore").textContent = String(score);
+          document.getElementById("finalBest").textContent = String(bestScore);
+          document.getElementById("finalOrders").textContent = String(ordersDone);
+          document.getElementById("finalCascade").textContent = `${maxCascade}×`;
+          document.getElementById("overTitle").textContent =
+            ordersDone >= 4 ? "三星星光烘焙主厨！" : ordersDone >= 2 ? "今日蛋糕全部售罄！" : "甜蜜开张成功！";
+          overOverlay.hidden = false;
+        }
+
+        function startNewGame() {
+          ensureAudio();
+          score = 0;
+          moves = 24;
+          ordersDone = 0;
+          stage = 1;
+          maxCascade = 0;
+          currentCascade = 0;
+          selected = null;
+          hintPair = null;
+          idleTime = 0;
+          particles = [];
+          beams = [];
+          floatTexts = [];
+
+          createOrderForStage(1);
+          buildBoard();
+          updateHUD();
+          setChefSpeech(CHEF_LINES.start, true);
+          startOverlay.hidden = true;
+          overOverlay.hidden = true;
+          state = "falling";
+          sfxOrderDone();
+        }
+
+        // Pointer input (both tap-to-swap and swipe-to-swap)
+        function eventToCell(e) {
+          const rect = canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const c = Math.floor((x - padPx) / cellPx);
+          const r = Math.floor((y - padPx) / cellPx);
+          if (r < 0 || r >= GRID || c < 0 || c >= GRID) return null;
+          return { r, c, x, y };
+        }
+
+        canvas.addEventListener("pointerdown", (e) => {
+          if (state !== "idle") return;
+          ensureAudio();
+          const hit = eventToCell(e);
+          if (!hit) return;
+          pointerDownCell = { r: hit.r, c: hit.c };
+          pointerStartPos = { x: hit.x, y: hit.y };
+
+          if (selected) {
+            if (selected.r === hit.r && selected.c === hit.c) {
+              selected = null;
+            } else if (Math.abs(selected.r - hit.r) + Math.abs(selected.c - hit.c) === 1) {
+              const from = selected;
+              pointerDownCell = null;
+              startSwap(from, { r: hit.r, c: hit.c });
+            } else {
+              selected = { r: hit.r, c: hit.c };
+              playChime(520, 0.05, "sine", 0.07);
+            }
+          } else {
+            selected = { r: hit.r, c: hit.c };
+            playChime(520, 0.05, "sine", 0.07);
+          }
+        });
+
+        canvas.addEventListener("pointermove", (e) => {
+          if (state !== "idle" || !pointerDownCell || !pointerStartPos) return;
+          const rect = canvas.getBoundingClientRect();
+          const dx = e.clientX - rect.left - pointerStartPos.x;
+          const dy = e.clientY - rect.top - pointerStartPos.y;
+          const threshold = cellPx * 0.3;
+          if (Math.hypot(dx, dy) < threshold) return;
+
+          let nr = pointerDownCell.r;
+          let nc = pointerDownCell.c;
+          if (Math.abs(dx) > Math.abs(dy)) nc += dx > 0 ? 1 : -1;
+          else nr += dy > 0 ? 1 : -1;
+
+          const from = pointerDownCell;
+          pointerDownCell = null;
+          pointerStartPos = null;
+          if (nr >= 0 && nr < GRID && nc >= 0 && nc < GRID) {
+            startSwap(from, { r: nr, c: nc });
+          }
+        });
+
+        window.addEventListener("pointerup", () => {
+          pointerDownCell = null;
+          pointerStartPos = null;
+        });
+
+        document.getElementById("startBtn").addEventListener("click", startNewGame);
+        document.getElementById("restartBtn").addEventListener("click", startNewGame);
+        document.getElementById("restartMiniBtn").addEventListener("click", () => {
+          if (state !== "title") startNewGame();
+        });
+        document.getElementById("hintBtn").addEventListener("click", () => {
+          if (state !== "idle") return;
+          hintPair = findValidMove();
+          if (hintPair) playChime(784, 0.1, "sine", 0.09);
+        });
+
+        // Main animation loop
+        let lastTs = performance.now();
+        let clock = 0;
+
+        function update(dt) {
+          clock += dt;
+
+          // Update particles
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.life += dt;
+            if (p.life >= p.maxLife) {
+              particles.splice(i, 1);
+              continue;
+            }
+            p.vy += 320 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+          }
+
+          // Update beams
+          for (let i = beams.length - 1; i >= 0; i--) {
+            beams[i].life += dt;
+            if (beams[i].life >= beams[i].maxLife) beams.splice(i, 1);
+          }
+
+          // Update floating score texts
+          for (let i = floatTexts.length - 1; i >= 0; i--) {
+            const ft = floatTexts[i];
+            ft.life += dt;
+            ft.y -= 36 * dt;
+            if (ft.life >= ft.maxLife) floatTexts.splice(i, 1);
+          }
+
+          // Scale pop-in for newly spawned specials
+          for (let r = 0; r < GRID; r++) {
+            for (let c = 0; c < GRID; c++) {
+              const t = grid[r]?.[c];
+              if (t && t.scale < 1) {
+                t.scale = Math.min(1, t.scale + dt * 5.2);
+              }
+            }
+          }
+
+          if (state === "swapping" && activeSwap) {
+            activeSwap.t += dt;
+            const u = Math.min(1, activeSwap.t / activeSwap.dur);
+            const ease = 1 - Math.pow(1 - u, 3);
+            const { a, b, tileA, tileB } = activeSwap;
+            tileA.x = a.c + (b.c - a.c) * ease;
+            tileA.y = a.r + (b.r - a.r) * ease;
+            tileB.x = b.c + (a.c - b.c) * ease;
+            tileB.y = b.r + (a.r - b.r) * ease;
+
+            if (u >= 1) {
+              if (activeSwap.valid) {
+                tileA.x = tileA.c;
+                tileA.y = tileA.r;
+                tileB.x = tileB.c;
+                tileB.y = tileB.r;
+                moves--;
+                updateHUD();
+                const swapCells = [a, b];
+                const isSpec = activeSwap.isSpecialCombo;
+                activeSwap = null;
+                currentCascade = 0;
+                if (isSpec) {
+                  currentCascade = 1;
+                  if (maxCascade < 1) maxCascade = 1;
+                  executeSpecialCombo(tileA, tileB);
+                } else {
+                  resolveMatches(swapCells);
+                }
+              } else {
+                // Revert invalid swap
+                sfxInvalid();
+                grid[a.r][a.c] = tileA;
+                grid[b.r][b.c] = tileB;
+                tileA.r = a.r;
+                tileA.c = a.c;
+                tileB.r = b.r;
+                tileB.c = b.c;
+                activeSwap.t = 0;
+                state = "reverting";
+              }
+            }
+          } else if (state === "reverting" && activeSwap) {
+            activeSwap.t += dt;
+            const u = Math.min(1, activeSwap.t / activeSwap.dur);
+            const ease = 1 - Math.pow(1 - u, 3);
+            const { a, b, tileA, tileB } = activeSwap;
+            tileA.x = b.c + (a.c - b.c) * ease;
+            tileA.y = b.r + (a.r - b.r) * ease;
+            tileB.x = a.c + (b.c - a.c) * ease;
+            tileB.y = a.r + (b.r - a.r) * ease;
+            if (u >= 1) {
+              tileA.x = tileA.c;
+              tileA.y = tileA.r;
+              tileB.x = tileB.c;
+              tileB.y = tileB.r;
+              activeSwap = null;
+              state = "idle";
+            }
+          } else if (state === "falling") {
+            let moving = false;
+            const speed = 13.5 * dt;
+            for (let r = 0; r < GRID; r++) {
+              for (let c = 0; c < GRID; c++) {
+                const t = grid[r][c];
+                if (!t) continue;
+                if (t.y < r) {
+                  t.y = Math.min(r, t.y + speed);
+                  moving = true;
+                }
+                if (Math.abs(t.x - c) > 0.001) {
+                  t.x = c;
+                }
+              }
+            }
+            if (!moving) {
+              if (findMatchesOn(grid).length > 0) {
+                resolveMatches([]);
+              } else {
+                finishCascade();
+              }
+            }
+          } else if (state === "idle") {
+            idleTime += dt;
+            if (idleTime > 4.2 && !hintPair) {
+              hintPair = findValidMove();
+            }
+          }
+        }
+
+        function draw() {
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, boardPx, boardPx);
+
+          // Draw patisserie slot grid
+          for (let r = 0; r < GRID; r++) {
+            for (let c = 0; c < GRID; c++) {
+              const x = padPx + c * cellPx;
+              const y = padPx + r * cellPx;
+              const alt = (r + c) % 2 === 0;
+              ctx.fillStyle = alt ? "rgba(255, 210, 230, 0.055)" : "rgba(255, 255, 255, 0.024)";
+              ctx.beginPath();
+              ctx.roundRect(x + 2.5, y + 2.5, cellPx - 5, cellPx - 5, Math.max(8, cellPx * 0.2));
+              ctx.fill();
+            }
+          }
+
+          // Hint highlight
+          if (hintPair && state === "idle") {
+            const pulse = 0.45 + Math.sin(clock * 6.5) * 0.3;
+            ctx.save();
+            ctx.strokeStyle = `rgba(255, 224, 130, ${pulse})`;
+            ctx.lineWidth = 2.6;
+            hintPair.forEach((cell) => {
+              const x = padPx + cell.c * cellPx;
+              const y = padPx + cell.r * cellPx;
+              ctx.beginPath();
+              ctx.roundRect(x + 3.5, y + 3.5, cellPx - 7, cellPx - 7, Math.max(8, cellPx * 0.2));
+              ctx.stroke();
+            });
+            ctx.restore();
+          }
+
+          // Selected highlight
+          if (selected && state === "idle") {
+            const x = padPx + selected.c * cellPx;
+            const y = padPx + selected.r * cellPx;
+            ctx.save();
+            ctx.fillStyle = "rgba(255, 122, 168, 0.22)";
+            ctx.strokeStyle = "#ff9bc0";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(x + 3, y + 3, cellPx - 6, cellPx - 6, Math.max(8, cellPx * 0.2));
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Draw tiles
+          for (let r = 0; r < GRID; r++) {
+            for (let c = 0; c < GRID; c++) {
+              const t = grid[r]?.[c];
+              if (!t) continue;
+              const cx = padPx + (t.x + 0.5) * cellPx;
+              const cy = padPx + (t.y + 0.5) * cellPx;
+              const isSel = selected && selected.r === r && selected.c === c && state === "idle";
+              const extraScale = isSel ? 1.09 + Math.sin(clock * 8) * 0.03 : 1;
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.scale(t.scale * extraScale, t.scale * extraScale);
+              drawDessert(ctx, t.kind, t.special, 0, 0, cellPx, clock);
+              ctx.restore();
+            }
+          }
+
+          // Draw cream beams & starbolts
+          beams.forEach((b) => {
+            const alpha = Math.max(0, 1 - b.life / b.maxLife);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            if (b.kind === "row") {
+              const cy = padPx + (b.indexOrFrom + 0.5) * cellPx;
+              const h = cellPx * (0.45 + 0.4 * (1 - alpha));
+              const grad = ctx.createLinearGradient(0, cy - h, 0, cy + h);
+              grad.addColorStop(0, "rgba(255,255,255,0)");
+              grad.addColorStop(0.5, "#fff8f4");
+              grad.addColorStop(1, "rgba(255,255,255,0)");
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, cy - h, boardPx, h * 2);
+            } else if (b.kind === "col") {
+              const cx = padPx + (b.indexOrFrom + 0.5) * cellPx;
+              const w = cellPx * (0.45 + 0.4 * (1 - alpha));
+              const grad = ctx.createLinearGradient(cx - w, 0, cx + w, 0);
+              grad.addColorStop(0, "rgba(255,255,255,0)");
+              grad.addColorStop(0.5, "#fff8f4");
+              grad.addColorStop(1, "rgba(255,255,255,0)");
+              ctx.fillStyle = grad;
+              ctx.fillRect(cx - w, 0, w * 2, boardPx);
+            } else if (b.kind === "bolt" && b.toPos) {
+              ctx.strokeStyle = b.color;
+              ctx.lineWidth = 5 * alpha + 1.5;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              ctx.moveTo(b.indexOrFrom.x, b.indexOrFrom.y);
+              ctx.lineTo(b.toPos.x, b.toPos.y);
+              ctx.stroke();
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 2 * alpha;
+              ctx.stroke();
+            }
+            ctx.restore();
+          });
+
+          // Draw particles
+          particles.forEach((p) => {
+            const alpha = Math.max(0, 1 - p.life / p.maxLife);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * alpha, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+
+          // Draw floating score popups
+          floatTexts.forEach((ft) => {
+            const alpha = Math.max(0, 1 - ft.life / ft.maxLife);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.font = `700 ${Math.round(cellPx * 0.34)}px Fredoka, sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "rgba(10, 8, 22, 0.85)";
+            ctx.strokeText(ft.text, ft.x, ft.y);
+            ctx.fillStyle = ft.color;
+            ctx.fillText(ft.text, ft.x, ft.y);
+            ctx.restore();
+          });
+
+          ctx.restore();
+        }
+
+        function loop(ts) {
+          const dt = Math.min(0.05, (ts - lastTs) / 1000);
+          lastTs = ts;
+          update(dt);
+          draw();
+          requestAnimationFrame(loop);
+        }
+
+        resizeCanvas();
+        buildBoard();
+        createOrderForStage(1);
+        window.addEventListener("resize", resizeCanvas);
+        requestAnimationFrame(loop);
+      })();
+    </script>
+  </body>
+</html>
