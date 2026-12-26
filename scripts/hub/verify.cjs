@@ -52,9 +52,24 @@ async function check(browser,home,noGL=false){
   await p.waitForFunction(()=>location.hash==='')
   await p.tap('#sound')
   assert.equal(await p.getAttribute('#sound','aria-pressed'),'true')
+  await p.tap('#burger');await p.tap('#links a[href="#cinema"]')
+  const oldLayout=await p.addStyleTag({content:'#reels *{aspect-ratio:auto!important}'})
+  await p.waitForFunction(()=>[...document.querySelectorAll('#reels img')].every(img=>img.naturalWidth>0))
+  const cards=await p.locator('#reels a').evaluateAll(items=>items.map(el=>el.getBoundingClientRect().height))
+  assert.equal(cards.length,3)
+  assert.ok(cards.every(h=>h>=138),'collapsed movie posters: '+cards)
+  await snap('cinema-mobile')
+  await oldLayout.evaluate(node=>node.remove())
   for(const n of [0,1,2]){
     await p.locator('#reels [data-movie="'+n+'"]').tap()
-    await p.waitForFunction(()=>document.getElementById('movie').currentTime>0)
+    await p.waitForFunction(()=>{
+      const v=document.getElementById('movie')
+      return v.videoWidth>0&&v.readyState>=2&&v.currentTime>.15&&document.getElementById('filmCover').hidden
+    })
+    assert.equal(await p.getAttribute('#openFilm','href'),await p.locator('#movie').evaluate(v=>v.src))
+    const box=await p.locator('#movie').boundingBox()
+    assert.ok(box.width>300&&box.height>180&&box.y>0&&box.y+box.height<=844,'movie outside mobile viewport')
+    await snap('cinema-film-'+n)
     await p.tap('#media .bar button')
     await p.waitForFunction(()=>document.getElementById('movie').paused)
   }

@@ -13,11 +13,11 @@
   <link rel="icon" href="assets/hub/badge.svg">
   <link rel="preload" as="image" media="(orientation: landscape)" href="assets/hub/sky.webp">
   <link rel="preload" as="image" media="(orientation: portrait)" href="assets/hub/sky-mobile.webp">
-  <link rel="stylesheet" href="hub/site.css">
+  <link rel="stylesheet" href="hub/site.css?v=cinema2">
   <link rel="stylesheet" href="hub/library.css">
   <script defer src="world-data.js"></script>
   <script defer src="hub/library.js"></script>
-  <script defer src="hub/site.js"></script>
+  <script defer src="hub/site.js?v=cinema2"></script>
   <script defer src="hub/stage.js"></script>
 </head>
 <body>
@@ -138,7 +138,20 @@
   <section id="cinema" class="section" aria-labelledby="film-title">
     <div class="wrap">
       <div class="intro"><p class="flag">STARLIGHT CINEMA</p><h2 id="film-title">星光剧场</h2></div>
-      <div id="reels"></div>
+      <div id="reels">
+        <a data-movie="0" href="assets/hub/bakery.mp4?v=cinema2" data-width="1280" data-height="720">
+          <img src="assets/hub/bakery.webp" fetchpriority="low" alt="">
+          <i><svg aria-hidden="true"><use href="#i-play"/></svg></i><b>蜜糖烘焙街</b><small>00:12</small>
+        </a>
+        <a data-movie="1" href="assets/hub/friends.mp4?v=cinema2" data-width="720" data-height="1280">
+          <img src="assets/hub/friends.webp" fetchpriority="low" alt="">
+          <i><svg aria-hidden="true"><use href="#i-play"/></svg></i><b>新伙伴集结</b><small>00:12</small>
+        </a>
+        <a data-movie="2" href="assets/nebubu-promo.mp4?v=cinema2" data-width="768" data-height="1344">
+          <img src="assets/nebubu-promo-poster.jpg" fetchpriority="low" alt="">
+          <i><svg aria-hidden="true"><use href="#i-play"/></svg></i><b>初见星卜卜</b><small>00:15</small>
+        </a>
+      </div>
     </div>
   </section>
 </main>
@@ -152,8 +165,12 @@
   </div>
 </footer>
 <dialog id="media" aria-labelledby="clipTitle">
-  <div class="bar"><span id="clipTitle">星光剧场</span><button class="round" aria-label="关闭"><svg><use href="#i-cross"/></svg></button></div>
-  <video id="movie" controls preload="none" playsinline webkit-playsinline></video>
+  <div class="bar"><span id="clipTitle">星光剧场</span><a id="openFilm" hidden>直接打开</a><button class="round" aria-label="关闭" autofocus><svg><use href="#i-cross"/></svg></button></div>
+  <div id="player" hidden>
+    <video id="movie" controls preload="none" playsinline webkit-playsinline></video>
+    <div id="filmCover" hidden><img alt=""><span role="status">正在加载…</span></div>
+    <button id="retryFilm" hidden>点此播放</button>
+  </div>
   <section id="screens" hidden aria-label="星卜卜防卫队开发画面">
     <img alt="" id="gameStill">
     <div class="still-pager"><button class="prev round" aria-label="上一张"><svg><use href="#i-right"/></svg></button><span aria-live="polite" id="photoName"></span><button class="next round" aria-label="下一张"><svg><use href="#i-right"/></svg></button></div>

@@ -25,4 +25,10 @@ node scripts/hub/verify.cjs
 
 验证脚本在本机临时端口启动预览服务，覆盖桌面、手机模拟、关闭 WebGL 的降级路径、角色切换、八岛、图鉴和媒体。需要本机 Chrome 或 Edge，可通过 PORTFOLIO_BROWSER 指定 Chromium 可执行文件。输出写入 .verification/hub。
 
-旧版绘本、作品集和原小游戏的回归测试为 `node scripts/verify.cjs`。请先启动本机预览。主站和小游戏均沿用仓库静态托管配置，运行构建和验证命令不会部署。
+旧版绘本、作品集和原小游戏的回归测试为 `node scripts/verify.cjs`。请先启动本机预览。运行构建和验证命令不会部署。
+
+## 星光剧场
+
+首页直接包含三张封面和视频链接。支持对话框的浏览器会在页内播放。Cloudflare 仅对 wrangler.jsonc 列出的三支短片优先运行 [分段响应脚本](../cinema-worker.mjs)，其余页面保留静态托管。部署构建自动运行 `node scripts/hub/film-sizes.cjs`，以便静态资源缺少长度响应头时也能正确处理视频请求。
+
+本地验证可启动 `wrangler dev --local --port 8773`，再运行 `node scripts/hub/check-films.cjs`。发布后用 `node scripts/hub/check-films.cjs https://gnar127.com` 核对实际返回的分段内容。

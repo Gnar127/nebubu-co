@@ -116,13 +116,9 @@ if('IntersectionObserver' in window){
   const paradeIO=new IntersectionObserver(([e])=>$('parade').classList.toggle('rail-off',!e.isIntersecting))
   paradeIO.observe($('parade'))
 }
-const movies=[
-  ['蜜糖烘焙街','assets/hub/bakery.webp','assets/hub/bakery.mp4','00:12'],
-  ['新伙伴集结','assets/hub/friends.webp','assets/hub/friends.mp4','00:12'],
-  ['初见星卜卜','assets/nebubu-promo-poster.jpg','assets/nebubu-promo.mp4','00:15']
-]
-$('reels').innerHTML=movies.map(([title,poster,src,duration],i)=>'<button data-movie="'+i+'"><img loading="lazy" src="'+poster+'" alt=""><i>'+icon('play')+'</i><b>'+title+'</b><small>'+duration+'</small></button>').join('')
+const movies=$('reels').querySelectorAll('a[data-movie]')
 const sound=$('sound'),media=$('media'),video=$('movie')
+const player=$('player'),direct=$('openFilm'),retry=$('retryFilm'),cover=$('filmCover')
 let music,playing=false
 function musicUI(on){
   playing=on
@@ -153,7 +149,7 @@ function showScreen(i){
 }
 $('toBay').onclick=()=>select(3)
 for(const b of document.querySelectorAll('[data-screen]'))b.onclick=()=>{
-  music?.pause();$('howto').hidden=video.hidden=true
+  music?.pause();$('howto').hidden=player.hidden=direct.hidden=true
   $('screens').hidden=false
   $('clipTitle').textContent='星卜卜防卫队 · 开发中画面'
   showScreen(+b.dataset.screen);media.showModal()
@@ -170,27 +166,58 @@ media.onkeydown=e=>{
     e.preventDefault();showScreen(viewed+(e.key==='ArrowRight'?1:-1))
   }
 }
-function display(i){
-  $('screens').hidden=true
-  music?.pause()
-  const film=i!==-1
-  $('howto').hidden=film;video.hidden=!film
-  $('clipTitle').textContent=film?movies[i][0]:'喵喵冲锋队'
-  media.showModal()
-  if(film){
-    video.src=movies[i][2]
-    video.play().catch(()=>{if(video.error&&media.open)notify('短片加载失败，请稍后重试')})
-  }else $('howto').querySelector('img').src='assets/rush/gameplay.jpg'
+function offerRetry(){
+  if(!media.open||player.hidden||!video.paused)return
+  cover.hidden=true
+  retry.textContent=video.error?'加载失败，点此重试':'点此播放'
+  retry.hidden=false
 }
-for(const b of document.querySelectorAll('[data-movie]'))b.onclick=()=>display(+b.dataset.movie)
-$('tutorial').onclick=()=>display(-1)
+function playFilm(){
+  retry.hidden=true
+  if(video.error)video.load()
+  const play=video.play()
+  play?.catch(error=>{if(error.name!=='AbortError')offerRetry()})
+}
+video.addEventListener('error',offerRetry)
+video.addEventListener('playing',()=>{retry.hidden=cover.hidden=true})
+video.addEventListener('pause',()=>{if(!cover.hidden)offerRetry()})
+retry.onclick=playFilm
+function display(film){
+  music?.pause()
+  $('screens').hidden=retry.hidden=true
+  $('howto').hidden=!!film;player.hidden=direct.hidden=!film
+  $('clipTitle').textContent=film?film.querySelector('b').textContent:'喵喵冲锋队'
+  if(film){
+    direct.href=film.href
+    video.poster=film.querySelector('img').src
+    cover.querySelector('img').src=video.poster
+    cover.hidden=false
+    video.width=Number(film.dataset.width);video.height=Number(film.dataset.height)
+    player.style.setProperty('--ratio',video.width/video.height)
+    video.src=film.href
+  }else $('howto').querySelector('img').src='assets/rush/gameplay.jpg'
+  media.showModal()
+  if(film)playFilm()
+}
+for(const b of document.querySelectorAll('[data-movie]'))b.onclick=e=>{
+  const film=movies[+b.dataset.movie]
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  if(typeof media.showModal!=='function'){
+    if(b.tagName!=='A')location.href=film.href
+    return
+  }
+  display(film)
+  e.preventDefault()
+}
+$('tutorial').onclick=()=>display(null)
 media.querySelector('.bar button').onclick=()=>media.close()
-media.onclose=()=>{if(media.open)return;video.pause();video.removeAttribute('src');video.load();resume()}
+media.onclose=()=>{if(media.open)return;cover.hidden=true;video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();resume()}
+addEventListener('pageshow',()=>{if(!player.hidden&&media.open&&video.paused)offerRetry()})
 media.onclick=e=>{
   const r=media.getBoundingClientRect()
   if(e.target===media&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))media.close()
 }
-const aliases={'#ch-arrival':'home','#ch-cosmos':'islands','#ch-bazaar':'islands','#ch-rain':'islands','#ch-theater':'friends','#ch-finale':'friends'}
+const aliases={'#ch-arrival':'home','#ch-cosmos':'islands','#ch-bazaar':'islands','#ch-rain':'islands','#ch-theater':'cinema','#ch-finale':'friends'}
 function oldRoutes(){const id=aliases[location.hash];if(id)$(id).scrollIntoView({behavior:'instant'})}
 addEventListener('hashchange',oldRoutes);oldRoutes()
 })()
